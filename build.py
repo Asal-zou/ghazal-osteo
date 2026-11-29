@@ -15,7 +15,24 @@ LINKEDIN = "https://fr.linkedin.com/in/ghazal-zooashkiany"
 GOOGLE = "https://www.google.com/maps/search/?api=1&query=Ghazal+Zooashkiany+ost%C3%A9opathe+Bergheim"
 PHONE, PHONE_INTL, PHONE_HREF = "06 24 63 86 02", "+33 6 24 63 86 02", "tel:+33624638602"
 ROOT = os.path.dirname(os.path.abspath(__file__))
-LANGS = ["fr", "en"]
+LANGS = ["fr", "en", "fa"]
+
+
+# ---------------------------------------------------------------- inline translation helper
+# L(french, english): picks the French text, the English text, or the Persian
+# translation of the English text (from FA, in fa_content.py) for the current page.
+CUR = "fr"
+MISSING = set()
+def L(fr_val, en_val):
+    if CUR == "fr": return fr_val
+    if CUR == "en": return en_val
+    def t(x):
+        if isinstance(x, str):
+            if x not in FA: MISSING.add(x)
+            return FA.get(x, x)
+        if isinstance(x, (list, tuple)): return type(x)(t(i) for i in x)
+        return x
+    return t(en_val)
 
 # ---------------------------------------------------------------- icons
 P = {
@@ -40,8 +57,11 @@ P = {
  "menu": '<path d="M3 6h18M3 12h18M3 18h18"/>',
  "star": '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
 }
+def ph(lang):
+    return {"fr": PHONE, "en": PHONE_INTL}.get(lang, f'<bdi dir="ltr">{PHONE_INTL}</bdi>')
+
 def ico(name, cls="ico"):
-    return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P[name]}</svg>'
+    return f'<svg class="{cls} ico-{name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P[name]}</svg>'
 IG_SVG = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
 LI_SVG = '<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>'
 SOCIAL = (f'<div class="socials"><a class="social" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{IG_SVG}</a>'
@@ -273,6 +293,10 @@ CARE_BODY = {
  },
 }
 
+# ---------------------------------------------------------------- Persian
+from fa_content import FA, UI_FA, T_FA, CARE_FA, FAQ_GENERAL_FA
+UI["fa"], T["fa"], CARE_BODY["fa"] = UI_FA, T_FA, CARE_FA
+
 # ---------------------------------------------------------------- helpers
 def url(lang, slug):
     path = "" if slug == "index" else f"{slug}.html"
@@ -370,9 +394,9 @@ def header(lang, slug):
     sub = "".join(f'<li><a href="{rel(lang, s, lang)}">{t[s]["nav"]}</a></li>' for s in CARE)
     forwho_active = " active" if slug in CARE else ""
     others = [l for l in LANGS if l != lang]
-    switch = "".join(f'<li><a class="lang" href="{rel(l, slug, lang)}" hreflang="{l}" lang="{l}">{ {"fr":"FR","en":"EN","fa":"فا"}[l] }</a></li>' for l in others)
+    switch = "".join(f'<li><a class="lang" href="{rel(l, slug, lang)}" hreflang="{l}" lang="{l}">{ {"fr":"FR","en":"EN","fa":"فارسی"}[l] }</a></li>' for l in others)
     return f"""<div class="topbar"><div class="wrap">
-  <a href="{PHONE_HREF}">{ico('phone')}{PHONE if lang == 'fr' else PHONE_INTL}</a>
+  <a href="{PHONE_HREF}">{ico('phone')}{ph(lang)}</a>
   <span class="hide-sm">{ico('clock')}{u['hours_short']}</span>
   <span class="hide-sm">{ico('pin')}{u['addr_short']}</span>
 </div></div>
@@ -401,14 +425,14 @@ def footer(lang):
 <section class="cta"><div class="wrap">
   <div><h2>{u['cta_title']}</h2><p>{u['cta_text']}</p></div>
   <div class="actions"><a class="btn light" href="{DOCTOLIB}" target="_blank" rel="noopener">{ico('calendar')}Doctolib</a>
-  <a class="btn outline-light" href="{PHONE_HREF}">{ico('phone')}{PHONE if lang == 'fr' else PHONE_INTL}</a></div>
+  <a class="btn outline-light" href="{PHONE_HREF}">{ico('phone')}{ph(lang)}</a></div>
 </div></section>
 <footer class="site"><div class="wrap">
   <div class="fgrid">
     <div><h4>Ghazal Zooashkiany</h4><p>{u['f_about']}</p><div style="margin-top:1rem">{SOCIAL}</div></div>
     <div><h4>{u['f_pages']}</h4><ul>{pages}</ul></div>
     <div><h4>{u['f_care']}</h4><ul>{care}</ul></div>
-    <div><h4>{u['f_contact']}</h4><ul><li>1 Rue des Artisans<br>68750 Bergheim</li><li><a href="{PHONE_HREF}">{PHONE if lang == 'fr' else PHONE_INTL}</a></li><li>{u['hours_short']}</li><li><a href="{DOCTOLIB}" target="_blank" rel="noopener">Doctolib</a></li></ul></div>
+    <div><h4>{u['f_contact']}</h4><ul><li>1 Rue des Artisans<br>68750 Bergheim</li><li><a href="{PHONE_HREF}">{ph(lang)}</a></li><li>{u['hours_short']}</li><li><a href="{DOCTOLIB}" target="_blank" rel="noopener">Doctolib</a></li></ul></div>
   </div>
   <div class="fbottom"><span>© {UPDATED[:4]} Ghazal Zooashkiany – {u['tagline']}</span><a href="{up}mentions-legales.html">{u['legal']}</a></div>
 </div></footer>
@@ -436,8 +460,9 @@ def care_cards(lang, exclude=None):
     short = {
       "fr": {"nourrissons-enfants":"Inconforts, asymétries posturales, en complément du suivi pédiatrique.","grossesse-post-partum":"Tensions du dos, du bassin et post-partum, avec des techniques douces.","dos-cou-adultes":"Lombalgies, cervicalgies, tensions musculaires et gênes articulaires.","sportifs":"Mobilité, tensions, récupération et prévention.","machoire-atm":"Serrement des dents, craquements et tensions de la mâchoire.","consultations-tarifs":"Visites à domicile à Bergheim, Ribeauvillé et environs, 75 €."},
       "en": {"nourrissons-enfants":"Discomfort and postural asymmetry, alongside paediatric care.","grossesse-post-partum":"Back, pelvis and postpartum discomfort, with gentle techniques.","dos-cou-adultes":"Lower back pain, neck pain, muscle tension and joint discomfort.","sportifs":"Mobility, tension, recovery and prevention.","machoire-atm":"Teeth clenching, clicking and jaw tension.","consultations-tarifs":"Home visits in Bergheim, Ribeauvillé and nearby, €75."},
-    }[lang]
-    home_label = {"fr": "À domicile", "en": "Home visits"}[lang]
+    }
+    short = {k: L(short["fr"][k], v) for k, v in short["en"].items()}
+    home_label = L("À domicile", "Home visits")
     cards = ""
     for s in CARE + ["consultations-tarifs"]:
         if s == exclude: continue
@@ -452,88 +477,85 @@ def body_index(lang):
     fr = lang == "fr"
     up = "" if fr else "../"
     reviews = [
-      ("C'est la meilleure ostéopathe. Elle a un côté humain remarquable. Merci à elle de s'occuper aussi bien de notre famille." if fr else
-       "She's the best osteopath. She has a remarkable human touch. Thank you for taking such good care of our family.", "Fred M."),
-      ("Si vous cherchez une ostéopathe qui sort du lot, allez à son cabinet, vous ne serez pas déçu, bien au contraire !" if fr else
-       "If you're looking for an osteopath who stands out, go to her practice, you won't be disappointed, quite the opposite!", "Aurore B."),
+      (L("C'est la meilleure ostéopathe. Elle a un côté humain remarquable. Merci à elle de s'occuper aussi bien de notre famille.", "She's the best osteopath. She has a remarkable human touch. Thank you for taking such good care of our family."), "Fred M."),
+      (L("Si vous cherchez une ostéopathe qui sort du lot, allez à son cabinet, vous ne serez pas déçu, bien au contraire !", "If you're looking for an osteopath who stands out, go to her practice, you won't be disappointed, quite the opposite!"), "Aurore B."),
     ]
-    rv = "".join(f'<div class="card review"><blockquote>{q}</blockquote><cite>{n} · {"Avis Google, novembre 2026" if fr else "Google review, November 2026 · translated from French"}</cite></div>' for q, n in reviews)
-    tags = ["Douceur", "Explications des manipulations", "Écoute", "Rendez-vous d'urgence"] if fr else ["Gentleness", "Explains each technique", "Listening", "Urgent appointments"]
+    rv = "".join(f'<div class="card review"><blockquote>{q}</blockquote><cite>{n} · {L("Avis Google, novembre 2026", "Google review, November 2026 · translated from French")}</cite></div>' for q, n in reviews)
+    tags = L(["Douceur", "Explications des manipulations", "Écoute", "Rendez-vous d'urgence"], ["Gentleness", "Explains each technique", "Listening", "Urgent appointments"])
     return f"""<section class="hero"><div class="wrap hero-grid">
   <div>
-    <p class="eyebrow">{'Cabinet d’ostéopathie · Bergheim · Haut-Rhin' if fr else 'Osteopathy practice · Bergheim · Alsace'}</p>
+    <p class="eyebrow">{L('Cabinet d’ostéopathie · Bergheim · Haut-Rhin', 'Osteopathy practice · Bergheim · Alsace')}</p>
     <h1>{t['h1']}</h1>
     <p class="lead">{t['brief']}</p>
     <div class="actions"><a class="btn" href="{DOCTOLIB}" target="_blank" rel="noopener">{ico('calendar')}{u['book']}</a>
-    <a class="btn ghost" href="{PHONE_HREF}">{ico('phone')}{PHONE if fr else PHONE_INTL}</a></div>
+    <a class="btn ghost" href="{PHONE_HREF}">{ico('phone')}{ph(lang)}</a></div>
     <div class="facts">
-      <div class="fact">{ico('award')}<span><strong>{'Ostéopathe D.O.' if fr else 'Osteopath D.O.'}</strong>COS Europe</span></div>
-      <div class="fact">{ico('clock')}<span><strong>{'Lun – Sam' if fr else 'Mon – Sat'}</strong>{'8h30 – 19h30' if fr else '8:30 – 19:30'}</span></div>
-      <div class="fact">{ico('globe')}<span><strong>FR · EN · فارسی</strong>{'Langues' if fr else 'Languages'}</span></div>
+      <div class="fact">{ico('award')}<span><strong>{L('Ostéopathe D.O.', 'Osteopath D.O.')}</strong>COS Europe</span></div>
+      <div class="fact">{ico('clock')}<span><strong>{L('Lun – Sam', 'Mon – Sat')}</strong>{L('8h30 – 19h30', '8:30 – 19:30')}</span></div>
+      <div class="fact">{ico('globe')}<span><strong>FR · EN · فارسی</strong>{L('Langues', 'Languages')}</span></div>
     </div>
   </div>
-  <div class="hero-img"><img src="{up}assets/portrait.jpg" alt="{'Ghazal Zooashkiany, ostéopathe D.O. à Bergheim' if fr else 'Ghazal Zooashkiany, osteopath D.O. in Bergheim'}" width="700" height="1244"></div>
+  <div class="hero-img"><img src="{up}assets/portrait.jpg" alt="{L('Ghazal Zooashkiany, ostéopathe D.O. à Bergheim', 'Ghazal Zooashkiany, osteopath D.O. in Bergheim')}" width="700" height="1244"></div>
 </div></section>
 
 <section id="pour-qui"><div class="wrap">
   <p class="eyebrow">{u['forwho']}</p>
-  <h2>{'Une ostéopathie adaptée à chaque âge' if fr else 'Osteopathy for every age and stage'}</h2>
-  <p class="lead">{'Choisissez votre situation pour découvrir comment se déroule la prise en charge.' if fr else 'Choose your situation to see how care works.'}</p>
+  <h2>{L('Une ostéopathie adaptée à chaque âge', 'Osteopathy for every age and stage')}</h2>
+  <p class="lead">{L('Choisissez votre situation pour découvrir comment se déroule la prise en charge.', 'Choose your situation to see how care works.')}</p>
   <div class="grid g3">{care_cards(lang)}</div>
 </div></section>
 
 <section class="blush"><div class="wrap split">
-  <img src="{up}assets/salle-de-soin.jpg" alt="{'Salle de soin du cabinet d’ostéopathie à Bergheim' if fr else 'Treatment room at the Bergheim practice'}" loading="lazy">
+  <img src="{up}assets/salle-de-soin.jpg" alt="{L('Salle de soin du cabinet d’ostéopathie à Bergheim', 'Treatment room at the Bergheim practice')}" loading="lazy">
   <div>
-    <p class="eyebrow">{'Mon approche' if fr else 'My approach'}</p>
-    <h2>{'L’écoute, la douceur et une prise en charge personnalisée' if fr else 'Listening, gentleness and personalised care'}</h2>
-    <p>{'Chaque patient est unique. Je prends le temps de comprendre votre motif de consultation, vos antécédents et vos habitudes de vie. Mon approche est globale : je m’intéresse à la zone douloureuse, mais aussi à la posture, à la mobilité et aux tensions qui peuvent contribuer à votre inconfort.' if fr else 'Every patient is unique. I take the time to understand why you are coming, your history and your lifestyle. My approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.'}</p>
-    <ul class="checks">{''.join(f'<li>{x}</li>' for x in (['Mobilisations articulaires','Relâchement myofascial','Techniques douces','Approches viscérales et crânio-sacrées, si pertinent'] if fr else ['Joint mobilisation','Myofascial release','Gentle techniques','Visceral and craniosacral approaches, when appropriate']))}</ul>
-    <div class="actions" style="margin-top:1.6rem"><a class="btn ghost" href="{rel(lang,'osteopathie',lang)}">{'Découvrir l’ostéopathie' if fr else 'About osteopathy'} {ico('arrow')}</a></div>
+    <p class="eyebrow">{L('Mon approche', 'My approach')}</p>
+    <h2>{L('L’écoute, la douceur et une prise en charge personnalisée', 'Listening, gentleness and personalised care')}</h2>
+    <p>{L('Chaque patient est unique. Je prends le temps de comprendre votre motif de consultation, vos antécédents et vos habitudes de vie. Mon approche est globale : je m’intéresse à la zone douloureuse, mais aussi à la posture, à la mobilité et aux tensions qui peuvent contribuer à votre inconfort.', 'Every patient is unique. I take the time to understand why you are coming, your history and your lifestyle. My approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.')}</p>
+    <ul class="checks">{''.join(f'<li>{x}</li>' for x in (L(['Mobilisations articulaires','Relâchement myofascial','Techniques douces','Approches viscérales et crânio-sacrées, si pertinent'], ['Joint mobilisation','Myofascial release','Gentle techniques','Visceral and craniosacral approaches, when appropriate'])))}</ul>
+    <div class="actions" style="margin-top:1.6rem"><a class="btn ghost" href="{rel(lang,'osteopathie',lang)}">{L('Découvrir l’ostéopathie', 'About osteopathy')} {ico('arrow')}</a></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <p class="eyebrow">{'Avis patients' if fr else 'Patient reviews'}</p>
-  <h2>{'Ce que disent mes patients' if fr else 'What my patients say'}</h2>
-  <p class="lead">{'Plus de 35 avis laissés sur Google par les patients du cabinet.' if fr else 'More than 35 reviews left on Google by patients of the practice.'}</p>
+  <p class="eyebrow">{L('Avis patients', 'Patient reviews')}</p>
+  <h2>{L('Ce que disent mes patients', 'What my patients say')}</h2>
+  <p class="lead">{L('Plus de 35 avis laissés sur Google par les patients du cabinet.', 'More than 35 reviews left on Google by patients of the practice.')}</p>
   <div class="tags">{''.join(f'<span>{x}</span>' for x in tags)}</div>
   <div class="grid g2">{rv}</div>
-  <div class="actions" style="margin-top:2rem"><a class="btn ghost" href="{GOOGLE}" target="_blank" rel="noopener">{ico('star')}{'Lire tous les avis sur Google' if fr else 'Read all reviews on Google'}</a></div>
+  <div class="actions" style="margin-top:2rem"><a class="btn ghost" href="{GOOGLE}" target="_blank" rel="noopener">{ico('star')}{L('Lire tous les avis sur Google', 'Read all reviews on Google')}</a></div>
 </div></section>
 
 <section class="tint"><div class="wrap">
   <div class="grid g3" style="margin-top:0">
-    <div class="card"><div class="badge">{ico('pin')}</div><h3>{'Au cabinet' if fr else 'At the practice'}</h3><p>{'1 Rue des Artisans, Bergheim. Rez-de-chaussée, parking gratuit.' if fr else '1 Rue des Artisans, Bergheim. Ground floor, free parking.'}</p><a class="more" href="{rel(lang,'contact',lang)}">{'Plan d’accès' if fr else 'Directions'} {ico('arrow')}</a></div>
-    <div class="card"><div class="badge">{ico('home')}</div><h3>{'À domicile' if fr else 'Home visits'}</h3><p>{'Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr et environs.' if fr else 'Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr and nearby.'}</p><a class="more" href="{rel(lang,'consultations-tarifs',lang)}">{'Tarifs' if fr else 'Fees'} {ico('arrow')}</a></div>
-    <div class="card"><div class="badge">{ico('sun')}</div><h3>{'Urgence le dimanche' if fr else 'Sunday urgent care'}</h3><p>{'Créneaux possibles selon disponibilités, sur demande par téléphone.' if fr else 'Slots may be available, on request by phone.'}</p><a class="more" href="{PHONE_HREF}">{PHONE if fr else PHONE_INTL} {ico('arrow')}</a></div>
+    <div class="card"><div class="badge">{ico('pin')}</div><h3>{L('Au cabinet', 'At the practice')}</h3><p>{L('1 Rue des Artisans, Bergheim. Rez-de-chaussée, parking gratuit.', '1 Rue des Artisans, Bergheim. Ground floor, free parking.')}</p><a class="more" href="{rel(lang,'contact',lang)}">{L('Plan d’accès', 'Directions')} {ico('arrow')}</a></div>
+    <div class="card"><div class="badge">{ico('home')}</div><h3>{L('À domicile', 'Home visits')}</h3><p>{L('Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr et environs.', 'Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr and nearby.')}</p><a class="more" href="{rel(lang,'consultations-tarifs',lang)}">{L('Tarifs', 'Fees')} {ico('arrow')}</a></div>
+    <div class="card"><div class="badge">{ico('sun')}</div><h3>{L('Urgence le dimanche', 'Sunday urgent care')}</h3><p>{L('Créneaux possibles selon disponibilités, sur demande par téléphone.', 'Slots may be available, on request by phone.')}</p><a class="more" href="{PHONE_HREF}">{ph(lang)} {ico('arrow')}</a></div>
   </div>
 </div></section>
 """
 
 def body_osteo(lang):
     fr = lang == "fr"; up = "" if fr else "../"
-    tech = [("hand", "Mobilisations articulaires" if fr else "Joint mobilisation", "Pour retrouver de la mobilité et de l'aisance dans le mouvement." if fr else "To regain mobility and ease of movement."),
-            ("leaf", "Relâchement myofascial" if fr else "Myofascial release", "Pour relâcher les tensions des muscles et des tissus." if fr else "To release tension in muscles and soft tissue."),
-            ("heart", "Techniques douces" if fr else "Gentle techniques", "Adaptées à chacun, y compris aux tout-petits et aux femmes enceintes." if fr else "Suitable for everyone, including babies and pregnant women."),
-            ("activity", "Viscéral & crânio-sacré" if fr else "Visceral & craniosacral", "Lorsque cela est pertinent, en complément des autres approches." if fr else "When appropriate, alongside the other approaches.")]
-    steps = ([("L'échange","Nous faisons le point sur votre motif de consultation, vos antécédents médicaux et vos habitudes de vie."),("Le bilan","J'observe votre posture et teste la mobilité des différentes zones pour repérer les tensions."),("Le traitement","Des techniques manuelles adaptées, suivies de conseils personnalisés pour la suite.")] if fr else
-             [("Talking","We go over why you are coming, your medical history and your lifestyle."),("Assessment","I look at your posture and test the mobility of different areas to find tension."),("Treatment","Manual techniques adapted to you, followed by personalised advice.")])
+    tech = [("hand", L("Mobilisations articulaires", "Joint mobilisation"), L("Pour retrouver de la mobilité et de l'aisance dans le mouvement.", "To regain mobility and ease of movement.")),
+            ("leaf", L("Relâchement myofascial", "Myofascial release"), L("Pour relâcher les tensions des muscles et des tissus.", "To release tension in muscles and soft tissue.")),
+            ("heart", L("Techniques douces", "Gentle techniques"), L("Adaptées à chacun, y compris aux tout-petits et aux femmes enceintes.", "Suitable for everyone, including babies and pregnant women.")),
+            ("activity", L("Viscéral & crânio-sacré", "Visceral & craniosacral"), L("Lorsque cela est pertinent, en complément des autres approches.", "When appropriate, alongside the other approaches."))]
+    steps = (L([("L'échange","Nous faisons le point sur votre motif de consultation, vos antécédents médicaux et vos habitudes de vie."),("Le bilan","J'observe votre posture et teste la mobilité des différentes zones pour repérer les tensions."),("Le traitement","Des techniques manuelles adaptées, suivies de conseils personnalisés pour la suite.")], [("Talking","We go over why you are coming, your medical history and your lifestyle."),("Assessment","I look at your posture and test the mobility of different areas to find tension."),("Treatment","Manual techniques adapted to you, followed by personalised advice.")]))
     faqs = FAQ_GENERAL[lang]
     return (f"""<section><div class="wrap">
   <div class="split"><div>
-    <p class="eyebrow">{'Qu’est-ce que l’ostéopathie ?' if fr else 'What is osteopathy?'}</p>
-    <h2>{'Une thérapie manuelle centrée sur la mobilité' if fr else 'A hands-on therapy focused on mobility'}</h2>
-    <p>{'L’ostéopathie est une approche manuelle reconnue en France depuis 2002. Elle s’intéresse aux troubles fonctionnels du corps : des gênes, douleurs ou tensions sans lésion grave, liées à une perte de mobilité des articulations, des muscles, des fascias ou des viscères.' if fr else 'Osteopathy is a hands-on approach legally recognised in France since 2002. It addresses functional problems: discomfort, pain or tension without serious injury, linked to reduced mobility of joints, muscles, fascia or organs.'}</p>
-    <p>{'L’ostéopathe ne pose pas de diagnostic médical et ne prescrit pas de médicaments. Il travaille en complément de votre médecin, et vous oriente vers lui si la situation le nécessite.' if fr else 'An osteopath does not make medical diagnoses or prescribe medication. Osteopathy works alongside your doctor, and you will be referred to them if needed.'}</p>
-  </div><img src="{up}assets/salle-de-soin.jpg" alt="{'Salle de soin' if fr else 'Treatment room'}" loading="lazy"></div>
+    <p class="eyebrow">{L('Qu’est-ce que l’ostéopathie ?', 'What is osteopathy?')}</p>
+    <h2>{L('Une thérapie manuelle centrée sur la mobilité', 'A hands-on therapy focused on mobility')}</h2>
+    <p>{L('L’ostéopathie est une approche manuelle reconnue en France depuis 2002. Elle s’intéresse aux troubles fonctionnels du corps : des gênes, douleurs ou tensions sans lésion grave, liées à une perte de mobilité des articulations, des muscles, des fascias ou des viscères.', 'Osteopathy is a hands-on approach legally recognised in France since 2002. It addresses functional problems: discomfort, pain or tension without serious injury, linked to reduced mobility of joints, muscles, fascia or organs.')}</p>
+    <p>{L('L’ostéopathe ne pose pas de diagnostic médical et ne prescrit pas de médicaments. Il travaille en complément de votre médecin, et vous oriente vers lui si la situation le nécessite.', 'An osteopath does not make medical diagnoses or prescribe medication. Osteopathy works alongside your doctor, and you will be referred to them if needed.')}</p>
+  </div><img src="{up}assets/salle-de-soin.jpg" alt="{L('Salle de soin', 'Treatment room')}" loading="lazy"></div>
 </div></section>
 <section class="blush"><div class="wrap">
-  <p class="eyebrow">{'Les techniques' if fr else 'Techniques'}</p><h2>{'Des techniques adaptées à chaque patient' if fr else 'Techniques adapted to each patient'}</h2>
+  <p class="eyebrow">{L('Les techniques', 'Techniques')}</p><h2>{L('Des techniques adaptées à chaque patient', 'Techniques adapted to each patient')}</h2>
   <div class="grid g4">{''.join(f'<div class="card"><div class="badge">{ico(i)}</div><h3>{h}</h3><p>{p}</p></div>' for i, h, p in tech)}</div>
 </div></section>
 <section><div class="wrap">
-  <p class="eyebrow">{'La consultation' if fr else 'The consultation'}</p><h2>{'Comment se déroule une séance ?' if fr else 'What happens in a session?'}</h2>
+  <p class="eyebrow">{L('La consultation', 'The consultation')}</p><h2>{L('Comment se déroule une séance ?', 'What happens in a session?')}</h2>
   <div class="grid g3 steps">{''.join(f'<div class="card"><h3>{h}</h3><p>{p}</p></div>' for h, p in steps)}</div>
 </div></section>
 """ + faq_html(lang, faqs)), faqs
@@ -555,48 +577,45 @@ def body_care(lang, slug):
     c = CARE_BODY[lang][slug]; fr = lang == "fr"
     return (f"""<section><div class="wrap split" style="align-items:start">
   <div><p class="eyebrow">{T[lang][slug]['nav']}</p><h2>{c['reasons_t']}</h2><ul class="checks">{''.join(f'<li>{r}</li>' for r in c['reasons'])}</ul></div>
-  <div><p class="eyebrow">{'La séance' if fr else 'The session'}</p><h2>{'Comment ça se passe ?' if fr else 'What to expect'}</h2><p>{c['session']}</p>
-  <div class="note">{ico('info')}<span><strong>{'Bon à savoir' if fr else 'Good to know'} : </strong>{c['note']}</span></div>
+  <div><p class="eyebrow">{L('La séance', 'The session')}</p><h2>{L('Comment ça se passe ?', 'What to expect')}</h2><p>{c['session']}</p>
+  <div class="note">{ico('info')}<span><strong>{L('Bon à savoir', 'Good to know')} : </strong>{c['note']}</span></div>
   <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{DOCTOLIB}" target="_blank" rel="noopener">{ico('calendar')}{UI[lang]['book']}</a></div></div>
 </div></section>
-""" + faq_html(lang, c["faqs"]) + f"""<section><div class="wrap"><p class="eyebrow">{'Voir aussi' if fr else 'See also'}</p><h2>{'Autres consultations' if fr else 'Other consultations'}</h2><div class="grid g3">{care_cards(lang, exclude=slug)}</div></div></section>
+""" + faq_html(lang, c["faqs"]) + f"""<section><div class="wrap"><p class="eyebrow">{L('Voir aussi', 'See also')}</p><h2>{L('Autres consultations', 'Other consultations')}</h2><div class="grid g3">{care_cards(lang, exclude=slug)}</div></div></section>
 """), c["faqs"]
 
 def body_fees(lang):
     fr = lang == "fr"
-    rows = ([("Consultation au cabinet","Adultes, enfants, nourrissons · 45 min à 1 h","60 €"),("Consultation d'urgence le dimanche","Selon disponibilités, sur demande téléphonique","70 €"),("Consultation à domicile","Déplacement compris dans un rayon de 15 km","75 €")] if fr else
-            [("Consultation at the practice","Adults, children, babies · 45 min to 1 hr","€60"),("Urgent Sunday consultation","Subject to availability, on request by phone","€70"),("Home visit","Travel included within 15 km","€75")])
-    faqs = ([("Quels moyens de paiement acceptez-vous ?","Uniquement les espèces et les chèques. Les cartes bancaires ne sont pas acceptées."),
+    rows = (L([("Consultation au cabinet","Adultes, enfants, nourrissons · 45 min à 1 h","60 €"),("Consultation d'urgence le dimanche","Selon disponibilités, sur demande téléphonique","70 €"),("Consultation à domicile","Déplacement compris dans un rayon de 15 km","75 €")], [("Consultation at the practice","Adults, children, babies · 45 min to 1 hr","€60"),("Urgent Sunday consultation","Subject to availability, on request by phone","€70"),("Home visit","Travel included within 15 km","€75")]))
+    faqs = (L([("Quels moyens de paiement acceptez-vous ?","Uniquement les espèces et les chèques. Les cartes bancaires ne sont pas acceptées."),
              ("La consultation est-elle remboursée ?","Elle n'est pas remboursée par l'Assurance Maladie et la Carte Vitale n'est pas acceptée. De nombreuses mutuelles remboursent une partie des séances : une facture vous est remise."),
              ("Comment demander une visite à domicile ?","Par téléphone ou SMS au 06 24 63 86 02, en précisant votre commune et le motif de consultation."),
-             ("Comment obtenir un rendez-vous le dimanche ?","Pour une urgence, appelez le 06 24 63 86 02. Des créneaux peuvent être proposés selon les disponibilités.")] if fr else
-            [("Which payment methods do you accept?","Cash and cheque only. Cards are not accepted."),
+             ("Comment obtenir un rendez-vous le dimanche ?","Pour une urgence, appelez le 06 24 63 86 02. Des créneaux peuvent être proposés selon les disponibilités.")], [("Which payment methods do you accept?","Cash and cheque only. Cards are not accepted."),
              ("Is the consultation reimbursed?","It is not covered by the French national health insurance (Assurance Maladie) and the Carte Vitale is not accepted. Many private insurers (mutuelles) reimburse part of the cost: you receive an invoice."),
              ("How do I request a home visit?","Call or text +33 6 24 63 86 02 with your town and the reason for your visit."),
-             ("How can I get a Sunday appointment?","For urgent needs, call +33 6 24 63 86 02. Slots may be offered depending on availability.")])
-    zone = ["Bergheim","Ribeauvillé","Rodern","Rorschwihr","Mittelwihr","Saint-Hippolyte","Guémar","Ostheim"] + ([ "et environs"] if fr else ["and nearby"])
+             ("How can I get a Sunday appointment?","For urgent needs, call +33 6 24 63 86 02. Slots may be offered depending on availability.")]))
+    zone = ["Bergheim","Ribeauvillé","Rodern","Rorschwihr","Mittelwihr","Saint-Hippolyte","Guémar","Ostheim"] + (L([ "et environs"], ["and nearby"]))
     return (f"""<section><div class="wrap narrow">
-  <p class="eyebrow">{'Tarifs' if fr else 'Fees'}</p><h2>{'Honoraires' if fr else 'Consultation fees'}</h2>
+  <p class="eyebrow">{L('Tarifs', 'Fees')}</p><h2>{L('Honoraires', 'Consultation fees')}</h2>
   <div class="prices">{''.join(f'<div class="price-row"><span>{a}<small>{b}</small></span><span class="amt">{c}</span></div>' for a, b, c in rows)}</div>
-  <div class="note">{ico('info')}<span><strong>{UI[lang]['cash']}.</strong> {'Cartes bancaires non acceptées. Consultation non remboursée par l’Assurance Maladie, Carte Vitale non acceptée. Facture remise pour votre mutuelle.' if fr else 'Cards not accepted. Not covered by French national health insurance; Carte Vitale not accepted. Invoice provided for your private insurer.'}</span></div>
+  <div class="note">{ico('info')}<span><strong>{UI[lang]['cash']}.</strong> {L('Cartes bancaires non acceptées. Consultation non remboursée par l’Assurance Maladie, Carte Vitale non acceptée. Facture remise pour votre mutuelle.', 'Cards not accepted. Not covered by French national health insurance; Carte Vitale not accepted. Invoice provided for your private insurer.')}</span></div>
 </div></section>
 <section class="blush"><div class="wrap narrow">
-  <p class="eyebrow">{'À domicile' if fr else 'Home visits'}</p><h2>{'Je peux venir chez vous' if fr else 'I can come to you'}</h2>
-  <p>{'Des consultations à domicile sont possibles dans un rayon de 15 km autour du cabinet, déplacement compris. Au-delà, un supplément peut s’appliquer et vous sera précisé au préalable. Idéal pour les jeunes parents, les personnes à mobilité réduite ou les seniors.' if fr else 'Home visits are available within 15 km of the practice, travel included. Beyond that, a supplement may apply and will be agreed in advance. Ideal for new parents, people with reduced mobility and older patients.'}</p>
+  <p class="eyebrow">{L('À domicile', 'Home visits')}</p><h2>{L('Je peux venir chez vous', 'I can come to you')}</h2>
+  <p>{L('Des consultations à domicile sont possibles dans un rayon de 15 km autour du cabinet, déplacement compris. Au-delà, un supplément peut s’appliquer et vous sera précisé au préalable. Idéal pour les jeunes parents, les personnes à mobilité réduite ou les seniors.', 'Home visits are available within 15 km of the practice, travel included. Beyond that, a supplement may apply and will be agreed in advance. Ideal for new parents, people with reduced mobility and older patients.')}</p>
   <div class="zone">{''.join(f'<span>{z}</span>' for z in zone)}</div>
-  <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{PHONE_HREF}">{ico('phone')}{'Demander une visite' if fr else 'Request a home visit'}</a></div>
+  <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{PHONE_HREF}">{ico('phone')}{L('Demander une visite', 'Request a home visit')}</a></div>
 </div></section>
 """ + faq_html(lang, faqs)), faqs
 
 def body_about(lang):
     fr = lang == "fr"; up = "" if fr else "../"
-    items = (["Diplôme d'Ostéopathe D.O. – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Expérience en cabinet à Berrwiller (2025 – 2026)","Mémoire : « Santé des ostéopathes en France »","Bac+4 en éducation physique et sciences du sport – Université Alzahra, 2017","Consultations en français, anglais et persan","N° RPPS : 10111124938"] if fr else
-             ["Osteopathy diploma (D.O.) – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Clinical practice in Berrwiller (2025 – 2026)","Dissertation: “The health of osteopaths in France”","Four-year degree in physical education and sport science – Alzahra University, 2017","Consultations in English, French and Persian","RPPS no.: 10111124938"])
+    items = (L(["Diplôme d'Ostéopathe D.O. – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Expérience en cabinet à Berrwiller (2025 – 2026)","Mémoire : « Santé des ostéopathes en France »","Bac+4 en éducation physique et sciences du sport – Université Alzahra, 2017","Consultations en français, anglais et persan","N° RPPS : 10111124938"], ["Osteopathy diploma (D.O.) – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Clinical practice in Berrwiller (2025 – 2026)","Dissertation: “The health of osteopaths in France”","Four-year degree in physical education and sport science – Alzahra University, 2017","Consultations in English, French and Persian","RPPS no.: 10111124938"]))
     return f"""<section><div class="wrap split">
   <div class="hero-img" style="max-width:420px"><img src="{up}assets/portrait.jpg" alt="Ghazal Zooashkiany" loading="lazy"></div>
   <div>
-    <p class="eyebrow">{'Parcours' if fr else 'Background'}</p><h2>{'Formation et expérience' if fr else 'Training and experience'}</h2>
-    <p>{'Formée au Collège Ostéopathique de Strasbourg, j’ai choisi l’ostéopathie pour accompagner chaque patient avec écoute et douceur. Mon parcours en éducation physique et en sciences du sport nourrit mon regard sur le mouvement, la posture et la récupération.' if fr else 'Trained at the Collège Ostéopathique de Strasbourg, I chose osteopathy to care for each patient with attentiveness and gentleness. My background in physical education and sport science shapes how I look at movement, posture and recovery.'}</p>
+    <p class="eyebrow">{L('Parcours', 'Background')}</p><h2>{L('Formation et expérience', 'Training and experience')}</h2>
+    <p>{L('Formée au Collège Ostéopathique de Strasbourg, j’ai choisi l’ostéopathie pour accompagner chaque patient avec écoute et douceur. Mon parcours en éducation physique et en sciences du sport nourrit mon regard sur le mouvement, la posture et la récupération.', 'Trained at the Collège Ostéopathique de Strasbourg, I chose osteopathy to care for each patient with attentiveness and gentleness. My background in physical education and sport science shapes how I look at movement, posture and recovery.')}</p>
     <ul class="checks">{''.join(f'<li>{x}</li>' for x in items)}</ul>
     <div style="margin-top:1.4rem">{SOCIAL}</div>
   </div>
@@ -605,30 +624,31 @@ def body_about(lang):
 
 def body_contact(lang):
     fr = lang == "fr"; up = "" if fr else "../"
-    days = (["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"] if fr else ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"])
-    hrs = "8h30 – 19h30" if fr else "8:30 am – 7:30 pm"
-    table = "".join(f"<tr><td>{d}</td><td>{hrs}</td></tr>" for d in days) + f"<tr><td>{'Dimanche' if fr else 'Sunday'}</td><td>{'Urgences sur appel' if fr else 'Urgent, by phone'}</td></tr>"
+    days = (L(["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"], ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]))
+    hrs = L("8h30 – 19h30", "8:30 am – 7:30 pm")
+    table = "".join(f"<tr><td>{d}</td><td>{hrs}</td></tr>" for d in days) + f"<tr><td>{L('Dimanche', 'Sunday')}</td><td>{L('Urgences sur appel', 'Urgent, by phone')}</td></tr>"
     row = lambda i, t, v: f'<div class="info-row"><div class="badge">{ico(i)}</div><div><strong>{t}</strong>{v}</div></div>'
     return f"""<section><div class="wrap">
   <div class="contact-grid" style="margin-top:0">
     <div>
-      {row('pin', 'Adresse' if fr else 'Address', '1 Rue des Artisans<br>68750 Bergheim' + ('' if fr else ', France'))}
-      {row('phone', 'Téléphone / SMS' if fr else 'Phone / text', f'<a href="{PHONE_HREF}">{PHONE if fr else PHONE_INTL}</a>')}
-      {row('calendar', 'Rendez-vous en ligne' if fr else 'Online booking', f'<a href="{DOCTOLIB}" target="_blank" rel="noopener">Doctolib</a>')}
-      {row('home', 'Accès' if fr else 'Access', 'Rez-de-chaussée · Parking gratuit · ~5 min de Ribeauvillé' if fr else 'Ground floor · Free parking · ~5 min from Ribeauvillé')}
-      {row('clock', 'Horaires' if fr else 'Opening hours', f'<table class="hours">{table}</table>')}
-      {row('globe', 'Langues' if fr else 'Languages', 'Français · English · فارسی')}
+      {row('pin', L('Adresse', 'Address'), '1 Rue des Artisans<br>68750 Bergheim' + (L('', ', France')))}
+      {row('phone', L('Téléphone / SMS', 'Phone / text'), f'<a href="{PHONE_HREF}">{ph(lang)}</a>')}
+      {row('calendar', L('Rendez-vous en ligne', 'Online booking'), f'<a href="{DOCTOLIB}" target="_blank" rel="noopener">Doctolib</a>')}
+      {row('home', L('Accès', 'Access'), L('Rez-de-chaussée · Parking gratuit · ~5 min de Ribeauvillé', 'Ground floor · Free parking · ~5 min from Ribeauvillé'))}
+      {row('clock', L('Horaires', 'Opening hours'), f'<table class="hours">{table}</table>')}
+      {row('globe', L('Langues', 'Languages'), 'Français · English · فارسی')}
       {SOCIAL}
     </div>
-    <div class="map"><iframe loading="lazy" title="{'Plan d’accès' if fr else 'Map'}" src="https://maps.google.com/maps?q=1+Rue+des+Artisans,+68750+Bergheim&z=15&output=embed&hl={lang}"></iframe></div>
+    <div class="map"><iframe loading="lazy" title="{L('Plan d’accès', 'Map')}" src="https://maps.google.com/maps?q=1+Rue+des+Artisans,+68750+Bergheim&z=15&output=embed&hl={lang}"></iframe></div>
   </div>
-  <div class="gallery"><img src="{up}assets/salle-attente.jpg" alt="{'Salle d’attente du cabinet' if fr else 'Waiting room'}" loading="lazy"><img src="{up}assets/salle-de-soin.jpg" alt="{'Salle de soin' if fr else 'Treatment room'}" loading="lazy"></div>
+  <div class="gallery"><img src="{up}assets/salle-attente.jpg" alt="{L('Salle d’attente du cabinet', 'Waiting room')}" loading="lazy"><img src="{up}assets/salle-de-soin.jpg" alt="{L('Salle de soin', 'Treatment room')}" loading="lazy"></div>
   <p class="disclaimer">{UI[lang]['disclaimer']}</p>
 </div></section>
 """
 
 # ---------------------------------------------------------------- build
 def build_page(lang, slug):
+    global CUR; CUR = lang
     page = T[lang][slug]; faqs = None
     if slug == "index": body = body_index(lang)
     elif slug == "osteopathie": body, faqs = body_osteo(lang)
@@ -661,6 +681,8 @@ def build_extras():
     fr = T["fr"]; en = T["en"]
     links_fr = "\n".join(f"- [{fr[s]['nav']}]({url('fr', s)}): {fr[s]['desc']}" for s in allp)
     links_en = "\n".join(f"- [{en[s]['nav']}]({url('en', s)}): {en[s]['desc']}" for s in allp)
+    fa = T["fa"]
+    links_fa = "\n".join(f"- [{fa[s]['nav']}]({url('fa', s)}): {fa[s]['desc']}" for s in allp)
     llms = f"""# Ghazal Zooashkiany – Ostéopathe D.O. à Bergheim (Haut-Rhin, Alsace, France)
 
 > Cabinet d'ostéopathie de Ghazal Zooashkiany, ostéopathe D.O. diplômée du COS Europe Strasbourg (2025), RPPS 10111124938. 1 Rue des Artisans, 68750 Bergheim, près de Ribeauvillé. Nourrissons, femmes enceintes, adultes, sportifs, mâchoire (ATM). Consultations au cabinet et à domicile. Langues : français, anglais, persan.
@@ -687,6 +709,9 @@ def build_extras():
 ## Pages (English)
 {links_en}
 
+## صفحات (فارسی / Persian)
+{links_fa}
+
 ## Note
 L'ostéopathie ne se substitue pas à un diagnostic médical. En cas d'urgence médicale : 15 ou 112.
 """
@@ -696,11 +721,14 @@ L'ostéopathie ne se substitue pas à un diagnostic médical. En cas d'urgence m
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#a64b2a"/><text x="32" y="44" font-family="Georgia,serif" font-size="36" text-anchor="middle" fill="#fff">G</text></svg>')
     # 404
     open(os.path.join(ROOT, "404.html"), "w").write(
-        f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable</title><link rel="stylesheet" href="/ghazal-osteo/assets/style.css"></head><body><section><div class="wrap narrow"><h1>Page introuvable</h1><p class="lead">Cette page n’existe pas ou a été déplacée.</p><div class="actions" style="margin-top:1.5rem"><a class="btn" href="/ghazal-osteo/">Retour à l’accueil</a><a class="btn ghost" href="/ghazal-osteo/en/">English</a></div></div></section></body></html>')
+        f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable</title><link rel="stylesheet" href="/ghazal-osteo/assets/style.css"></head><body><section><div class="wrap narrow"><h1>Page introuvable</h1><p class="lead">Cette page n’existe pas ou a été déplacée.</p><div class="actions" style="margin-top:1.5rem"><a class="btn" href="/ghazal-osteo/">Retour à l’accueil</a><a class="btn ghost" href="/ghazal-osteo/en/">English</a><a class="btn ghost" href="/ghazal-osteo/fa/">فارسی</a></div></div></section></body></html>')
 
 if __name__ == "__main__":
+    MISSING.clear()
+    FAQ_GENERAL["fa"] = FAQ_GENERAL_FA
     for l in LANGS:
         for s in MAIN + CARE:
             build_page(l, s)
     build_extras()
     print("built", len(LANGS) * len(MAIN + CARE), "pages")
+    if MISSING: print("untranslated Persian phrases:", *sorted(MISSING), sep="\n  ")

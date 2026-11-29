@@ -189,3 +189,26 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
   .facts{grid-template-columns:1fr}
   .topbar .wrap{justify-content:center}
 }
+
+/* right-to-left (Persian) */
+[dir=rtl] body{font-family:Vazirmatn,Inter,system-ui,sans-serif;line-height:1.9}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .logo b,[dir=rtl] .review blockquote,[dir=rtl] .price-row .amt,[dir=rtl] .steps .card::before{font-family:Vazirmatn,system-ui,sans-serif;font-weight:700;line-height:1.5}
+[dir=rtl] h1{font-size:clamp(1.9rem,4.2vw,2.9rem)}
+[dir=rtl] h2{font-size:clamp(1.5rem,3vw,2.1rem)}
+[dir=rtl] h3{font-size:1.15rem}
+[dir=rtl] .review blockquote{font-size:1.08rem;font-weight:500;line-height:1.9}
+[dir=rtl] .review blockquote::before{content:"«"}
+[dir=rtl] .eyebrow,[dir=rtl] .brief strong,[dir=rtl] .fgrid h4,[dir=rtl] .info-row strong,[dir=rtl] .logo small{letter-spacing:0;text-transform:none}
+[dir=rtl] .brief{border-left:1px solid var(--line);border-right:4px solid var(--terra-600)}
+[dir=rtl] .checks li{padding-left:0;padding-right:30px}
+[dir=rtl] .checks li::before{left:auto;right:0}
+[dir=rtl] .steps .card::before{left:auto;right:28px}
+[dir=rtl] .sub{left:auto;right:0}
+[dir=rtl] .lang{margin-left:0;margin-right:6px}
+[dir=rtl] .menu .btn{margin-left:0;margin-right:8px}
+[dir=rtl] table.hours td:last-child{text-align:left}
+[dir=rtl] .ico-arrow{transform:scaleX(-1)}
+@media (max-width:980px){
+  [dir=rtl] .sub{padding:0 14px 0 0}
+  [dir=rtl] .menu .btn,[dir=rtl] .lang{margin:8px 0 0}
+}
