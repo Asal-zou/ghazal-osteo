@@ -4,12 +4,12 @@
 
 ## Informations clés / Key facts
 - Nom / Name: Ghazal Zooashkiany, Ostéopathe D.O. (osteopath)
-- Adresse / Address: 1 Rue des Artisans, 68750 Bergheim, France (rez-de-chaussée, parking gratuit / ground floor, free parking)
+- Adresse / Address: 1 Rue des Artisans, 68750 Bergheim, France (rez-de-chaussée, parking gratuit / street level, free parking)
 - Téléphone / Phone: +33 6 24 63 86 02 (appel ou SMS / call or text)
 - Rendez-vous / Booking: https://www.doctolib.fr/osteopathe/bergheim/ghazal-zooashkiany
 - Horaires / Hours: lundi–vendredi 9h–19h, samedi 9h–12h ; en dehors des horaires et le dimanche : urgences sur appel / Mon–Fri 9:00–19:00, Sat 9:00–12:00; outside hours and Sunday: urgent appointments by phone
 - Tarifs / Fees: cabinet 60 € ; urgence dimanche 70 € ; domicile 75 € (déplacement inclus, 15 km)
-- Paiement / Payment: espèces ou chèque uniquement, pas de carte bancaire / cash or cheque only, no cards
+- Paiement / Payment: espèces ou chèque uniquement, pas de carte bancaire / cash or check only, no cards
 - Remboursement: non remboursé par l'Assurance Maladie, Carte Vitale non acceptée ; facture pour mutuelle
 - Zone à domicile / Home-visit area: Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr, Saint-Hippolyte, Guémar, Ostheim et environs
 - Langues / Languages: français, English, فارسی (persan / Persian / Farsi)
@@ -34,10 +34,10 @@
 ## Pages (English)
 - [Home](https://asal-zou.github.io/ghazal-osteo/en/): Ghazal Zooashkiany, English-speaking osteopath D.O. in Bergheim (Alsace), less than 1 km from Ribeauvillé (68150), near Colmar. Babies, pregnancy, adults, athletes, jaw. Practice and home visits.
 - [Osteopathy](https://asal-zou.github.io/ghazal-osteo/en/osteopathie.html): What osteopathy is, which techniques are used and what to expect in a session with Ghazal Zooashkiany, osteopath D.O. in Bergheim, Alsace.
-- [Visits & fees](https://asal-zou.github.io/ghazal-osteo/en/consultations-tarifs.html): Fees: €60 at the practice, €70 urgent Sunday, €75 home visit (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Payment by cash or cheque.
+- [Visits & fees](https://asal-zou.github.io/ghazal-osteo/en/consultations-tarifs.html): Fees: €60 at the practice, €70 urgent Sunday, €75 home visit (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Payment by cash or check.
 - [About](https://asal-zou.github.io/ghazal-osteo/en/a-propos.html): Ghazal Zooashkiany, osteopath D.O. trained at COS Europe Strasbourg (2025), RPPS 10111124938. Consultations in English, French and Persian in Bergheim, Alsace.
-- [Contact](https://asal-zou.github.io/ghazal-osteo/en/contact.html): Ghazal Zooashkiany's osteopathy practice: 1 Rue des Artisans, 68750 Bergheim, France. Tel. +33 6 24 63 86 02. Mon–Fri 9 am–7 pm, Sat 9 am–12 pm. Ground floor, free parking.
-- [Babies & children](https://asal-zou.github.io/ghazal-osteo/en/nourrissons-enfants.html): Gentle osteopathy for babies and children in Bergheim, near Ribeauvillé: discomfort and postural asymmetry, alongside paediatric care. English-speaking osteopath D.O.
+- [Contact](https://asal-zou.github.io/ghazal-osteo/en/contact.html): Ghazal Zooashkiany's osteopathy practice: 1 Rue des Artisans, 68750 Bergheim, France. Tel. +33 6 24 63 86 02. Mon–Fri 9 am–7 pm, Sat 9 am–12 pm. Street level, free parking.
+- [Babies & children](https://asal-zou.github.io/ghazal-osteo/en/nourrissons-enfants.html): Gentle osteopathy for babies and children in Bergheim, near Ribeauvillé: discomfort and postural asymmetry, alongside pediatric care. English-speaking osteopath D.O.
 - [Pregnancy & postpartum](https://asal-zou.github.io/ghazal-osteo/en/grossesse-post-partum.html): Osteopathy during pregnancy and after birth in Bergheim, Alsace: back, pelvis and musculoskeletal discomfort. English-speaking osteopath D.O.
 - [Adults & teenagers](https://asal-zou.github.io/ghazal-osteo/en/adultes-adolescents.html): Osteopathy for adults and teenagers in Bergheim, near Ribeauvillé and Colmar: back, neck, muscle tension, posture, growth and stress. English-speaking osteopath D.O.
 - [Athletes](https://asal-zou.github.io/ghazal-osteo/en/sportifs.html): Osteopathy for athletes in Bergheim: mobility, tension, recovery and prevention. English-speaking osteopath D.O. near Ribeauvillé and Sélestat.

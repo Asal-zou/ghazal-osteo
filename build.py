@@ -84,12 +84,12 @@ UI = {
  "en": dict(
    tagline="Osteopath D.O. · Bergheim", book="Book an appointment", book_short="Book now",
    hours_short="Mon – Fri 9 am – 7 pm · Sat 9 am – 12 pm", addr_short="1 Rue des Artisans, 68750 Bergheim",
-   home="Home", forwho="Who is it for?", brief="In brief", updated="Updated 29 November 2026",
+   home="Home", forwho="Who is it for?", brief="In brief", updated="Updated November 29, 2026",
    cta_title="Book an appointment", cta_text="Book online on Doctolib, or call for a home visit or an urgent appointment.",
    call="Call", f_about="Osteopathy practice in Bergheim (Alsace), near Ribeauvillé. Consultations at the practice and at home. English spoken.",
    f_pages="The practice", f_care="Who is it for?", f_contact="Contact", legal="Legal notice (French)",
    faq="Frequently asked questions", more="Learn more", disclaimer="Osteopathy does not replace a medical diagnosis or necessary medical care. In a medical emergency, call 15 or 112.",
-   langname="English", menu="Menu", cash="Payment by cash or cheque",
+   langname="English", menu="Menu", cash="Payment by cash or check",
  ),
 }
 
@@ -159,17 +159,17 @@ T["en"] = {
    title="Ghazal Zooashkiany – English-speaking Osteopath D.O. in Bergheim, near Ribeauvillé",
    desc="Ghazal Zooashkiany, English-speaking osteopath D.O. in Bergheim (Alsace), less than 1 km from Ribeauvillé (68150), near Colmar. Babies, pregnancy, adults, athletes, jaw. Practice and home visits.",
    h1="English-speaking osteopath in Bergheim, Alsace",
-   brief="Ghazal Zooashkiany is an osteopath D.O., trained at COS Europe Strasbourg, practising at 1 Rue des Artisans in Bergheim (68750), near Ribeauvillé. She sees babies, pregnant women, adults and athletes, Monday to Friday 9 am to 7 pm and Saturday 9 am to 12 pm, and offers home visits nearby. Consultations in English, French and Persian."),
+   brief="Ghazal Zooashkiany is an osteopath D.O., trained at COS Europe Strasbourg, practicing at 1 Rue des Artisans in Bergheim (68750), near Ribeauvillé. She sees babies, pregnant women, adults and athletes, Monday to Friday 9 am to 7 pm and Saturday 9 am to 12 pm, and offers home visits nearby. Consultations in English, French and Persian."),
  "osteopathie": dict(nav="Osteopathy", icon="hand",
    title="Osteopathy: approach and what happens in a session – Ghazal Zooashkiany, Bergheim",
    desc="What osteopathy is, which techniques are used and what to expect in a session with Ghazal Zooashkiany, osteopath D.O. in Bergheim, Alsace.",
    h1="Osteopathy: a gentle, whole-body approach",
-   brief="Osteopathy is a hands-on approach that aims to improve the body's mobility and ease functional discomfort. At the Bergheim practice, Ghazal Zooashkiany combines joint mobilisation, myofascial release, gentle techniques and, when appropriate, visceral and craniosacral approaches. A session lasts about 45 minutes to 1 hour."),
+   brief="Osteopathy is a hands-on approach that aims to improve the body's mobility and ease functional discomfort. At the Bergheim practice, Ghazal Zooashkiany combines joint mobilization, myofascial release, gentle techniques and, when appropriate, visceral and craniosacral approaches. A session lasts about 45 minutes to 1 hour."),
  "nourrissons-enfants": dict(nav="Babies & children", icon="baby",
    title="Osteopath for babies and children in Bergheim – Ghazal Zooashkiany",
-   desc="Gentle osteopathy for babies and children in Bergheim, near Ribeauvillé: discomfort and postural asymmetry, alongside paediatric care. English-speaking osteopath D.O.",
+   desc="Gentle osteopathy for babies and children in Bergheim, near Ribeauvillé: discomfort and postural asymmetry, alongside pediatric care. English-speaking osteopath D.O.",
    h1="Osteopathy for babies and children",
-   brief="Ghazal Zooashkiany, osteopath D.O. in Bergheim, cares for babies and children using very gentle techniques, particularly for discomfort or postural asymmetry. Osteopathy works alongside paediatric follow-up, not instead of it. For babies under 6 months, French law requires a doctor's certificate confirming there is no contraindication."),
+   brief="Ghazal Zooashkiany, osteopath D.O. in Bergheim, cares for babies and children using very gentle techniques, particularly for discomfort or postural asymmetry. Osteopathy works alongside pediatric follow-up, not instead of it. For babies under 6 months, French law requires a doctor's certificate confirming there is no contraindication."),
  "grossesse-post-partum": dict(nav="Pregnancy & postpartum", icon="heart",
    title="Osteopath for pregnancy and postpartum in Bergheim – Ghazal Zooashkiany",
    desc="Osteopathy during pregnancy and after birth in Bergheim, Alsace: back, pelvis and musculoskeletal discomfort. English-speaking osteopath D.O.",
@@ -192,19 +192,19 @@ T["en"] = {
    brief="The temporomandibular joint (TMJ) connects the jaw to the skull. Teeth clenching, clicking or tension can make it uncomfortable. Ghazal Zooashkiany, osteopath D.O. in Bergheim, works on the jaw, neck and posture to ease this functional discomfort, alongside your dentist or orthodontist."),
  "consultations-tarifs": dict(nav="Visits & fees", icon="calendar",
    title="Consultations, fees and home visits – Osteopath in Bergheim",
-   desc="Fees: €60 at the practice, €70 urgent Sunday, €75 home visit (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Payment by cash or cheque.",
+   desc="Fees: €60 at the practice, €70 urgent Sunday, €75 home visit (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Payment by cash or check.",
    h1="Consultations and fees",
-   brief="A consultation at the Bergheim practice costs €60. An urgent Sunday consultation costs €70, and a home visit €75, with travel included within 15 km (Ribeauvillé, Rodern, Rorschwihr, Mittelwihr…). Payment is by cash or cheque only. You receive an invoice for your private health insurer."),
+   brief="A consultation at the Bergheim practice costs €60. An urgent Sunday consultation costs €70, and a home visit €75, with travel included within 15 km (Ribeauvillé, Rodern, Rorschwihr, Mittelwihr…). Payment is by cash or check only. You receive an invoice for your private health insurer."),
  "a-propos": dict(nav="About", icon="award",
    title="About Ghazal Zooashkiany, osteopath D.O. in Bergheim",
    desc="Ghazal Zooashkiany, osteopath D.O. trained at COS Europe Strasbourg (2025), RPPS 10111124938. Consultations in English, French and Persian in Bergheim, Alsace.",
    h1="Ghazal Zooashkiany, osteopath D.O.",
-   brief="Ghazal Zooashkiany is an osteopath D.O., trained at the Collège Ostéopathique de Strasbourg (COS Europe, 2025) and registered under RPPS number 10111124938. She practises in Bergheim (Haut-Rhin, Alsace) and consults in English, French and Persian. Her approach is built on listening, gentleness and personalised care."),
+   brief="Ghazal Zooashkiany is an osteopath D.O., trained at the Collège Ostéopathique de Strasbourg (COS Europe, 2025) and registered under RPPS number 10111124938. She practices in Bergheim (Haut-Rhin, Alsace) and consults in English, French and Persian. Her approach is built on listening, gentleness and personalized care."),
  "contact": dict(nav="Contact", icon="pin",
    title="Contact and directions – Osteopathy practice, 1 Rue des Artisans, Bergheim",
-   desc="Ghazal Zooashkiany's osteopathy practice: 1 Rue des Artisans, 68750 Bergheim, France. Tel. +33 6 24 63 86 02. Mon–Fri 9 am–7 pm, Sat 9 am–12 pm. Ground floor, free parking.",
+   desc="Ghazal Zooashkiany's osteopathy practice: 1 Rue des Artisans, 68750 Bergheim, France. Tel. +33 6 24 63 86 02. Mon–Fri 9 am–7 pm, Sat 9 am–12 pm. Street level, free parking.",
    h1="Contact and directions",
-   brief="The practice is at 1 Rue des Artisans, 68750 Bergheim, less than 1 km from the Ribeauvillé town boundary (68150). It is open Monday to Friday 9 am to 7 pm and Saturday 9 am to 12 pm; outside these hours and on Sundays, urgent appointments by phone. The practice is on the ground floor with free parking. Book on Doctolib or call/text +33 6 24 63 86 02."),
+   brief="The practice is at 1 Rue des Artisans, 68750 Bergheim, less than 1 km from the Ribeauvillé town boundary (68150). It is open Monday to Friday 9 am to 7 pm and Saturday 9 am to 12 pm; outside these hours and on Sundays, urgent appointments by phone. The practice is at street level with free parking. Book on Doctolib or call/text +33 6 24 63 86 02."),
 }
 
 # ---------------------------------------------------------------- per-page body content
@@ -257,16 +257,16 @@ CARE_BODY = {
  "en": {
   "nourrissons-enfants": dict(
     reasons_t="When to come",
-    reasons=["Unsettled baby who is uncomfortable or cries a lot","Postural asymmetry: head always turned to one side","Discomfort when breastfeeding or bottle-feeding","After a long or assisted birth","Growing children: falls, posture, tension","Comfort check-up, alongside paediatric care"],
+    reasons=["Unsettled baby who is uncomfortable or cries a lot","Postural asymmetry: head always turned to one side","Discomfort when breastfeeding or bottle-feeding","After a long or assisted birth","Growing children: falls, posture, tension","Comfort check-up, alongside pediatric care"],
     session="The session starts with a conversation with the parents about the pregnancy, the birth and the child's daily life. The techniques are very gentle and follow the baby's rhythm. Parents stay present throughout.",
-    note="For babies under 6 months, French regulations (decree no. 2007-435) require a doctor's certificate confirming there is no contraindication. If your baby has a fever, refuses to feed or shows any worrying sign, see your paediatrician or doctor first.",
+    note="For babies under 6 months, French regulations (decree no. 2007-435) require a doctor's certificate confirming there is no contraindication. If your baby has a fever, refuses to feed or shows any worrying sign, see your pediatrician or doctor first.",
     faqs=[("From what age can my baby be seen?","From the first weeks of life. Before 6 months, please bring a doctor's certificate of no contraindication."),
           ("How long does a baby session last?","About 30 to 45 minutes, depending on the baby's rhythm."),
-          ("Does osteopathy replace the paediatrician?","No. Osteopathy works alongside medical and paediatric care.")]),
+          ("Does osteopathy replace the pediatrician?","No. Osteopathy works alongside medical and pediatric care.")]),
   "grossesse-post-partum": dict(
     reasons_t="When to come",
     reasons=["Back pain or tension during pregnancy","Discomfort in the pelvis, ribs or neck","Discomfort from changes in posture","Recovery after birth (postpartum)","Tension from carrying and breastfeeding your baby"],
-    session="Techniques are adapted to each trimester: comfortable positions (side-lying, seated), gentle mobilisation and release of tension. After birth, a session can help you regain comfort and mobility, usually from a few weeks after delivery.",
+    session="Techniques are adapted to each trimester: comfortable positions (side-lying, seated), gentle mobilization and release of tension. After birth, a session can help you regain comfort and mobility, usually from a few weeks after delivery.",
     note="Osteopathy supports pregnancy alongside your midwife or doctor, whom you should contact first in case of bleeding, contractions, fever or unusual pain.",
     faqs=[("Can I come at any stage of pregnancy?","Yes, techniques are adapted to each trimester. Please mention how far along you are when booking."),
           ("When should I come after giving birth?","Usually a few weeks after the birth, once you are settled at home."),
@@ -284,7 +284,7 @@ CARE_BODY = {
     reasons_t="Common reasons",
     reasons=["Tension and stiffness from training","Support for joint mobility","Recovery after competition or long efforts","Prevention and season preparation","Discomfort after a sprain or awkward movement, once diagnosed by a doctor"],
     session="The session takes into account your sport, training load and goals. The assessment looks at posture and movement patterns, then treatment aims to improve mobility and release tension.",
-    extra=("An osteopath with a sports background","Ghazal Zooashkiany holds a four-year degree (Bac +4) in physical education and sports training, specialising in strength training and swimming. She understands the demands of training, preparation and recovery from the inside."),
+    extra=("An osteopath with a sports background","Ghazal Zooashkiany holds a four-year degree (Bac +4) in physical education and sports training, specializing in strength training and swimming. She understands the demands of training, preparation and recovery from the inside."),
     note="After an injury (fall, impact, severe sprain), a medical opinion and any necessary imaging are needed before seeing an osteopath.",
     faqs=[("When should I come relative to a competition?","Ideally a few days before or after, rather than the day before."),
           ("Should I stop training after a session?","Light activity is fine the same day; resume intense training the next day."),
@@ -327,7 +327,7 @@ RIB = {
      h1="Osteopath for patients in Ribeauvillé (68150)",
      brief="The practice of Ghazal Zooashkiany, osteopath D.O., is at 1 Rue des Artisans in Bergheim (68750), less than 1 km from the Ribeauvillé town boundary (68150). She sees babies, pregnant women, adults, teenagers and athletes at the practice, and offers home visits in Ribeauvillé. Book on Doctolib or call +33 6 24 63 86 02."),
    access_t="Coming from Ribeauvillé",
-   access=["Practice less than 1 km from the Ribeauvillé boundary","Ground floor, accessible","Free parking in front of the practice","Monday to Friday 9 am to 7 pm, Saturday 9 am to 12 pm"],
+   access=["Practice less than 1 km from the Ribeauvillé boundary","Street level, accessible","Free parking in front of the practice","Monday to Friday 9 am to 7 pm, Saturday 9 am to 12 pm"],
    home_t="Home visits in Ribeauvillé",
    home="I offer home visits in Ribeauvillé and neighbouring villages (Bergheim, Guémar, Ostheim, Rodern, Rorschwihr, Saint-Hippolyte…). A home visit costs €75, travel included. Ideal for new parents, people with reduced mobility and older patients.",
    care_t="Who is it for?",
@@ -374,7 +374,7 @@ def business_ld():
       "openingHoursSpecification": [
           {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "19:00"},
           {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "12:00"}],
-      "priceRange": "60 € – 75 €", "currenciesAccepted": "EUR", "paymentAccepted": "Cash, Cheque",
+      "priceRange": "60 € – 75 €", "currenciesAccepted": "EUR", "paymentAccepted": "Cash, Check",
       "availableLanguage": ["fr", "en", "fa"],
       "founder": {"@id": BASE + "#ghazal"},
       "sameAs": [DOCTOLIB, INSTAGRAM, LINKEDIN],
@@ -520,7 +520,7 @@ def care_cards(lang, exclude=None):
     t = T[lang]
     short = {
       "fr": {"nourrissons-enfants":"Inconforts, asymétries posturales, en complément du suivi pédiatrique.","grossesse-post-partum":"Tensions du dos, du bassin et post-partum, avec des techniques douces.","adultes-adolescents":"Dos, nuque, tensions musculaires, posture et croissance.","sportifs":"Mobilité, tensions, récupération et prévention.","machoire-atm":"Serrement des dents, craquements et tensions de la mâchoire.","consultations-tarifs":"Visites à domicile à Bergheim, Ribeauvillé et environs, 75 €."},
-      "en": {"nourrissons-enfants":"Discomfort and postural asymmetry, alongside paediatric care.","grossesse-post-partum":"Back, pelvis and postpartum discomfort, with gentle techniques.","adultes-adolescents":"Back, neck, muscle tension, posture and growth.","sportifs":"Mobility, tension, recovery and prevention.","machoire-atm":"Teeth clenching, clicking and jaw tension.","consultations-tarifs":"Home visits in Bergheim, Ribeauvillé and nearby, €75."},
+      "en": {"nourrissons-enfants":"Discomfort and postural asymmetry, alongside pediatric care.","grossesse-post-partum":"Back, pelvis and postpartum discomfort, with gentle techniques.","adultes-adolescents":"Back, neck, muscle tension, posture and growth.","sportifs":"Mobility, tension, recovery and prevention.","machoire-atm":"Teeth clenching, clicking and jaw tension.","consultations-tarifs":"Home visits in Bergheim, Ribeauvillé and nearby, €75."},
     }
     short = {k: L(short["fr"][k], v) for k, v in short["en"].items()}
     home_label = L("À domicile", "Home visits")
@@ -536,7 +536,7 @@ def care_cards(lang, exclude=None):
 def body_index(lang):
     fr = lang == "fr"
     _approach_default = f"""<p>{L('Chaque patient est unique. Je prends le temps de comprendre votre motif de consultation, vos antécédents et vos habitudes de vie. Mon approche est globale : je m’intéresse à la zone douloureuse, mais aussi à la posture, à la mobilité et aux tensions qui peuvent contribuer à votre inconfort.', 'Every patient is unique. I take the time to understand the reason for your visit, your history and your lifestyle. My approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.')}</p>
-    <ul class="checks">{''.join(f'<li>{x}</li>' for x in (L(['Mobilisations articulaires','Relâchement myofascial','Techniques douces','Approches viscérales et crânio-sacrées, si pertinent'], ['Joint mobilisation','Myofascial release','Gentle techniques','Visceral and craniosacral approaches, when appropriate'])))}</ul>"""
+    <ul class="checks">{''.join(f'<li>{x}</li>' for x in (L(['Mobilisations articulaires','Relâchement myofascial','Techniques douces','Approches viscérales et crânio-sacrées, si pertinent'], ['Joint mobilization','Myofascial release','Gentle techniques','Visceral and craniosacral approaches, when appropriate'])))}</ul>"""
     t, u = T[lang]["index"], UI[lang]
     fr = lang == "fr"
     up = "" if fr else "../"
@@ -573,7 +573,7 @@ def body_index(lang):
   <img src="{up}assets/salle-de-soin.jpg" alt="{L('Salle de soin du cabinet d’ostéopathie à Bergheim', 'Treatment room at the Bergheim practice')}" loading="lazy">
   <div>
     <p class="eyebrow">{L('Mon approche', 'My approach')}</p>
-    <h2>{L('L’écoute, la douceur et une prise en charge personnalisée', 'Listening, gentleness and personalised care')}</h2>
+    <h2>{L('L’écoute, la douceur et une prise en charge personnalisée', 'Listening, gentleness and personalized care')}</h2>
     {fa_approach() if lang == 'fa' else _approach_default}
     <div class="actions" style="margin-top:1.6rem"><a class="btn ghost" href="{rel(lang,'osteopathie',lang)}">{L('Découvrir l’ostéopathie', 'About osteopathy')} {ico('arrow')}</a></div>
   </div>
@@ -590,7 +590,7 @@ def body_index(lang):
 
 <section class="tint"><div class="wrap">
   <div class="grid g3" style="margin-top:0">
-    <div class="card"><div class="badge">{ico('pin')}</div><h3>{L('Au cabinet', 'At the practice')}</h3><p>{L('1 Rue des Artisans, Bergheim. Rez-de-chaussée, parking gratuit.', '1 Rue des Artisans, Bergheim. Ground floor, free parking.')}</p><a class="more" href="{rel(lang,'contact',lang)}">{L('Plan d’accès', 'Directions')} {ico('arrow')}</a></div>
+    <div class="card"><div class="badge">{ico('pin')}</div><h3>{L('Au cabinet', 'At the practice')}</h3><p>{L('1 Rue des Artisans, Bergheim. Rez-de-chaussée, parking gratuit.', '1 Rue des Artisans, Bergheim. Street level, free parking.')}</p><a class="more" href="{rel(lang,'contact',lang)}">{L('Plan d’accès', 'Directions')} {ico('arrow')}</a></div>
     <div class="card"><div class="badge">{ico('home')}</div><h3>{L('À domicile', 'Home visits')}</h3><p>{L('Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr et environs.', 'Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr and nearby.')}</p><a class="more" href="{rel(lang,'consultations-tarifs',lang)}">{L('Tarifs', 'Fees')} {ico('arrow')}</a></div>
     <div class="card"><div class="badge">{ico('sun')}</div><h3>{L('Urgences', 'Urgent care')}</h3><p>{L('En dehors des horaires et le dimanche, appelez pour une consultation urgente.', 'Outside opening hours and on Sundays, call for an urgent appointment.')}</p><a class="more" href="{PHONE_HREF}">{ph(lang)} {ico('arrow')}</a></div>
   </div>
@@ -608,14 +608,14 @@ def fa_whatis():
 def body_osteo(lang):
     fr = lang == "fr"
     _whatis_default = f"""    <h2>{L('Une thérapie manuelle centrée sur la mobilité', 'A hands-on therapy focused on mobility')}</h2>
-<p>{L('L’ostéopathie est une approche manuelle reconnue en France depuis 2002. Elle s’intéresse aux troubles fonctionnels du corps : des gênes, douleurs ou tensions sans lésion grave, liées à une perte de mobilité des articulations, des muscles, des fascias ou des viscères.', 'Osteopathy is a hands-on approach legally recognised in France since 2002. It addresses functional problems: discomfort, pain or tension without serious injury, linked to reduced mobility of joints, muscles, fascia or organs.')}</p>
+<p>{L('L’ostéopathie est une approche manuelle reconnue en France depuis 2002. Elle s’intéresse aux troubles fonctionnels du corps : des gênes, douleurs ou tensions sans lésion grave, liées à une perte de mobilité des articulations, des muscles, des fascias ou des viscères.', 'Osteopathy is a hands-on approach legally recognized in France since 2002. It addresses functional problems: discomfort, pain or tension without serious injury, linked to reduced mobility of joints, muscles, fascia or organs.')}</p>
 <p>{L('L’ostéopathe ne pose pas de diagnostic médical et ne prescrit pas de médicaments. Il travaille en complément de votre médecin, et vous oriente vers lui si la situation le nécessite.', 'An osteopath does not make medical diagnoses or prescribe medication. Osteopathy works alongside your doctor, and you will be referred to them if needed.')}</p>"""
     fr = lang == "fr"; up = "" if fr else "../"
-    tech = [("hand", L("Mobilisations articulaires", "Joint mobilisation"), L("Pour retrouver de la mobilité et de l'aisance dans le mouvement.", "To regain mobility and ease of movement.")),
+    tech = [("hand", L("Mobilisations articulaires", "Joint mobilization"), L("Pour retrouver de la mobilité et de l'aisance dans le mouvement.", "To regain mobility and ease of movement.")),
             ("leaf", L("Relâchement myofascial", "Myofascial release"), L("Pour relâcher les tensions des muscles et des tissus.", "To release tension in muscles and soft tissue.")),
             ("heart", L("Techniques douces", "Gentle techniques"), L("Adaptées à chacun, y compris aux tout-petits et aux femmes enceintes.", "Suitable for everyone, including babies and pregnant women.")),
             ("activity", L("Viscéral & crânio-sacré", "Visceral & craniosacral"), L("Lorsque cela est pertinent, en complément des autres approches.", "When appropriate, alongside the other approaches."))]
-    steps = (L([("L'échange","Nous faisons le point sur votre motif de consultation, vos antécédents médicaux et vos habitudes de vie."),("Le bilan","J'observe votre posture et teste la mobilité des différentes zones pour repérer les tensions."),("Le traitement","Un traitement adapté à votre corps et à vos besoins, suivi de conseils personnalisés pour votre quotidien.")], [("Case history","We discuss the reason for your visit, your medical history and your lifestyle."),("Assessment","I look at your posture and test the mobility of different areas to find tension."),("Treatment","A treatment tailored to your body and your needs, followed by personalised advice for everyday life.")]))
+    steps = (L([("L'échange","Nous faisons le point sur votre motif de consultation, vos antécédents médicaux et vos habitudes de vie."),("Le bilan","J'observe votre posture et teste la mobilité des différentes zones pour repérer les tensions."),("Le traitement","Un traitement adapté à votre corps et à vos besoins, suivi de conseils personnalisés pour votre quotidien.")], [("Case history","We discuss the reason for your visit, your medical history and your lifestyle."),("Assessment","I look at your posture and test the mobility of different areas to find tension."),("Treatment","A treatment tailored to your body and your needs, followed by personalized advice for everyday life.")]))
     faqs = FAQ_GENERAL[lang]
     return (f"""<section><div class="wrap">
   <div class="split"><div>
@@ -641,7 +641,7 @@ FAQ_GENERAL = {
         ("Combien de séances sont nécessaires ?","Souvent une à trois séances pour une gêne récente. Un point est fait à la fin de chaque séance.")],
  "en": [("Do I need a referral to see an osteopath?","No, osteopaths in France are first-contact practitioners: you can book directly."),
         ("How long does a session last?","About 45 minutes to 1 hour for adults, a little less for babies."),
-        ("What should I bring?","Any recent scans or reports (X-ray, MRI) and comfortable clothing. Payment is by cash or cheque."),
+        ("What should I bring?","Any recent scans or reports (X-ray, MRI) and comfortable clothing. Payment is by cash or check."),
         ("Is osteopathy reimbursed?","It is not covered by the French national health insurance, but many private insurers (mutuelles) reimburse part of the cost. You receive an invoice."),
         ("How many sessions will I need?","Often one to three sessions for a recent problem. We review progress at the end of each session.")],
 }
@@ -668,7 +668,7 @@ def body_fees(lang):
     faqs = (L([("Quels moyens de paiement acceptez-vous ?","Uniquement les espèces et les chèques. Les cartes bancaires ne sont pas acceptées."),
              ("La consultation est-elle remboursée ?","Elle n'est pas remboursée par l'Assurance Maladie et la Carte Vitale n'est pas acceptée. De nombreuses mutuelles remboursent une partie des séances : une facture vous est remise."),
              ("Comment demander une visite à domicile ?","Par téléphone ou SMS au 06 24 63 86 02, en précisant votre commune et le motif de consultation."),
-             ("Comment obtenir un rendez-vous le dimanche ?","Pour une urgence, appelez le 06 24 63 86 02. Des créneaux peuvent être proposés selon les disponibilités.")], [("Which payment methods do you accept?","Cash and cheque only. Cards are not accepted."),
+             ("Comment obtenir un rendez-vous le dimanche ?","Pour une urgence, appelez le 06 24 63 86 02. Des créneaux peuvent être proposés selon les disponibilités.")], [("Which payment methods do you accept?","Cash and check only. Cards are not accepted."),
              ("Is the consultation reimbursed?","It is not covered by the French national health insurance (Assurance Maladie) and the Carte Vitale is not accepted. Many private insurers (mutuelles) reimburse part of the cost: you receive an invoice."),
              ("How do I request a home visit?","Call or text +33 6 24 63 86 02 with your town and the reason for your visit."),
              ("How can I get a Sunday appointment?","For urgent needs, call +33 6 24 63 86 02. Slots may be offered depending on availability.")]))
@@ -687,12 +687,12 @@ def body_fees(lang):
 
 def body_about(lang):
     fr = lang == "fr"; up = "" if fr else "../"
-    items = (L(["Diplôme d'Ostéopathe D.O. – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Expérience en cabinet à Berrwiller (2025 – 2026)","Mémoire : « Santé des ostéopathes en France »","Bac +4 en éducation physique et entraînement sportif, spécialisée en musculation et natation","Consultations en français, anglais et persan","N° RPPS : 10111124938"], ["Osteopathy diploma (D.O.) – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Clinical practice in Berrwiller (2025 – 2026)","Dissertation: “The health of osteopaths in France”","Bac +4 in physical education and sports training, specialising in strength training and swimming","Consultations in English, French and Persian","RPPS no.: 10111124938"]))
+    items = (L(["Diplôme d'Ostéopathe D.O. – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Expérience en cabinet à Berrwiller (2025 – 2026)","Mémoire : « Santé des ostéopathes en France »","Bac +4 en éducation physique et entraînement sportif, spécialisée en musculation et natation","Consultations en français, anglais et persan","N° RPPS : 10111124938"], ["Osteopathy diploma (D.O.) – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Clinical practice in Berrwiller (2025 – 2026)","Dissertation: “The health of osteopaths in France”","Bac +4 in physical education and sports training, specializing in strength training and swimming","Consultations in English, French and Persian","RPPS no.: 10111124938"]))
     return f"""<section><div class="wrap split">
   <div class="hero-img" style="max-width:420px"><img src="{up}assets/portrait.jpg" alt="Ghazal Zooashkiany" loading="lazy"></div>
   <div>
     <p class="eyebrow">{L('Parcours', 'Background')}</p><h2>{L('Formation et expérience', 'Training and experience')}</h2>
-    <p>{L('Formée au Collège Ostéopathique de Strasbourg, j’ai choisi l’ostéopathie pour accompagner chaque patient avec écoute et douceur. Mon parcours en éducation physique et en entraînement sportif, spécialisé en musculation et en natation, nourrit mon regard sur le mouvement, la posture et la récupération.', 'Trained at the Collège Ostéopathique de Strasbourg, I chose osteopathy to care for each patient with attentiveness and gentleness. My background in physical education and sports training, specialising in strength training and swimming, shapes how I look at movement, posture and recovery.')}</p>
+    <p>{L('Formée au Collège Ostéopathique de Strasbourg, j’ai choisi l’ostéopathie pour accompagner chaque patient avec écoute et douceur. Mon parcours en éducation physique et en entraînement sportif, spécialisé en musculation et en natation, nourrit mon regard sur le mouvement, la posture et la récupération.', 'Trained at the Collège Ostéopathique de Strasbourg, I chose osteopathy to care for each patient with attentiveness and gentleness. My background in physical education and sports training, specializing in strength training and swimming, shapes how I look at movement, posture and recovery.')}</p>
     <ul class="checks">{''.join(f'<li>{x}</li>' for x in items)}</ul>
     <div style="margin-top:1.4rem">{SOCIAL}</div>
   </div>
@@ -712,7 +712,7 @@ def body_contact(lang):
       {row('pin', L('Adresse', 'Address'), '1 Rue des Artisans<br>68750 Bergheim' + (L('', ', France')))}
       {row('phone', L('Téléphone / SMS', 'Phone / text'), f'<a href="{PHONE_HREF}">{ph(lang)}</a>')}
       {row('calendar', L('Rendez-vous en ligne', 'Online booking'), f'<a href="{DOCTOLIB}" target="_blank" rel="noopener">Doctolib</a>')}
-      {row('home', L('Accès', 'Access'), L('Rez-de-chaussée · Parking gratuit · À moins d’1 km de Ribeauvillé (68150)', 'Ground floor · Free parking · Less than 1 km from Ribeauvillé (68150)'))}
+      {row('home', L('Accès', 'Access'), L('Rez-de-chaussée · Parking gratuit · À moins d’1 km de Ribeauvillé (68150)', 'Street level · Free parking · Less than 1 km from Ribeauvillé (68150)'))}
       {row('clock', L('Horaires', 'Opening hours'), f'<table class="hours">{table}</table>{hours_note}')}
       {row('globe', L('Langues', 'Languages'), 'Français · English · فارسی')}
       {SOCIAL}
@@ -790,12 +790,12 @@ def build_extras():
 
 ## Informations clés / Key facts
 - Nom / Name: Ghazal Zooashkiany, Ostéopathe D.O. (osteopath)
-- Adresse / Address: 1 Rue des Artisans, 68750 Bergheim, France (rez-de-chaussée, parking gratuit / ground floor, free parking)
+- Adresse / Address: 1 Rue des Artisans, 68750 Bergheim, France (rez-de-chaussée, parking gratuit / street level, free parking)
 - Téléphone / Phone: +33 6 24 63 86 02 (appel ou SMS / call or text)
 - Rendez-vous / Booking: {DOCTOLIB}
 - Horaires / Hours: lundi–vendredi 9h–19h, samedi 9h–12h ; en dehors des horaires et le dimanche : urgences sur appel / Mon–Fri 9:00–19:00, Sat 9:00–12:00; outside hours and Sunday: urgent appointments by phone
 - Tarifs / Fees: cabinet 60 € ; urgence dimanche 70 € ; domicile 75 € (déplacement inclus, 15 km)
-- Paiement / Payment: espèces ou chèque uniquement, pas de carte bancaire / cash or cheque only, no cards
+- Paiement / Payment: espèces ou chèque uniquement, pas de carte bancaire / cash or check only, no cards
 - Remboursement: non remboursé par l'Assurance Maladie, Carte Vitale non acceptée ; facture pour mutuelle
 - Zone à domicile / Home-visit area: Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr, Saint-Hippolyte, Guémar, Ostheim et environs
 - Langues / Languages: français, English, فارسی (persan / Persian / Farsi)
