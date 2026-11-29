@@ -243,3 +243,8 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
 
 /* four-up cards are narrow: slightly smaller titles so they stay on one line */
 @media (min-width:1181px){.g4 .card{padding:26px 24px}.g4 .card h3{font-size:1.24rem;white-space:nowrap}}
+
+/* two treatment photos side by side under the techniques cards */
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:2.4rem}
+.photo-pair img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+@media (max-width:600px){.photo-pair{grid-template-columns:1fr}}

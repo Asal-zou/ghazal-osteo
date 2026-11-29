@@ -626,6 +626,10 @@ def body_osteo(lang):
 <section class="blush"><div class="wrap">
   <p class="eyebrow">{L('Les techniques', 'Techniques')}</p><h2>{L('Des techniques adaptées à chaque patient', 'Techniques adapted to each patient')}</h2>
   <div class="grid g4">{''.join(f'<div class="card"><div class="badge">{ico(i)}</div><h3>{h}</h3><p>{p}</p></div>' for i, h, p in tech)}</div>
+  <div class="photo-pair">
+    <img src="{up}assets/traitement-epaule.jpg" alt="{L("Ghazal Zooashkiany traitant l'épaule d'un patient", "Ghazal Zooashkiany treating a patient's shoulder")}" loading="lazy">
+    <img src="{up}assets/bilan-epaule.jpg" alt="{L("Ghazal Zooashkiany évaluant la mobilité de l'épaule d'un patient assis", "Ghazal Zooashkiany assessing a seated patient's shoulder mobility")}" loading="lazy">
+  </div>
 </div></section>
 <section><div class="wrap">
   <p class="eyebrow">{L('La consultation', 'The consultation')}</p><h2>{L('Comment se déroule une séance ?', 'What happens in a session?')}</h2>
