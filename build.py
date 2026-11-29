@@ -496,12 +496,19 @@ def footer(lang):
 </html>
 """
 
+def facts_row(lang):
+    items = [("award", L("Ostéopathe D.O.", "Osteopath D.O.")),
+             ("clock", L("Séance de 45 min à 1 h", "45 min to 1 hr sessions")),
+             ("pin", L("Bergheim, près de Ribeauvillé", "Bergheim, near Ribeauvillé")),
+             ("globe", "Français · English · فارسی")]
+    return '<ul class="facts">' + "".join(f"<li>{ico(i)}<span>{t}</span></li>" for i, t in items) + "</ul>"
+
 def pagehead(lang, slug, page, img=None):
     u = UI[lang]
     return f"""<section class="pagehead"><div class="wrap">
   <nav class="crumbs" aria-label="breadcrumb"><a href="{rel(lang, 'index', lang)}">{u['home']}</a> › {page['nav']}</nav>
   <h1>{page['h1']}</h1>
-  {'' if slug == 'consultations-tarifs' else f"<div class='brief'><strong>{u['brief']}</strong>{page['brief']}</div>"}
+  {'' if slug == 'consultations-tarifs' else f"<p class='intro'>{page['brief']}</p>" + facts_row(lang)}
 </div></section>
 """
 

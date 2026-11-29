@@ -217,3 +217,11 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
   [dir=rtl] .menu .btn,[dir=rtl] .lang{margin:8px 0 0}
 }
 .hours-note{margin-top:.6rem;color:var(--muted);font-size:.9rem}
+
+/* page intro: lead paragraph + key facts row (replaces the boxed "in brief") */
+.pagehead h1{max-width:900px}
+.intro{max-width:720px;font-size:1.15rem;line-height:1.75;color:var(--terra-900);margin-top:.4rem}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--terra-200);max-width:900px}
+.facts li{display:flex;align-items:center;gap:9px;font-size:.9rem;font-weight:500;color:var(--terra-800)}
+.facts .ico{width:18px;height:18px;color:var(--terra-600)}
+@media (max-width:640px){.intro{font-size:1.05rem}.facts{gap:10px 20px}}

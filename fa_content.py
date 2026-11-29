@@ -2,6 +2,9 @@
 # FA maps each English inline phrase in build.py to its Persian version.
 
 FA = {
+ "Osteopath D.O.": "استئوپات D.O.",
+ "45 min to 1 hr sessions": "جلسات ۴۵ دقیقه تا ۱ ساعت",
+ "Bergheim, near Ribeauvillé": "برگهایم، نزدیک ریبوویله",
  ", France": "، فرانسه",
  "1 Rue des Artisans, Bergheim. Ground floor, free parking.": "۱ رو دِ آرتیزان، برگهایم. طبقه همکف، پارکینگ رایگان.",
  "9 am – 7 pm": "۹ تا ۱۹",
