@@ -7,7 +7,7 @@ FA = {
  "Google review": "نظر گوگل",
  "Your feedback matters": "نظر شما مهم است",
  "Been to see Ghazal?": "نزد غزل مراجعه کرده‌اید؟",
- "Sharing your experience in a few words helps other patients find the right care.": "به اشتراک گذاشتن تجربهٔ شما در چند کلمه به بیماران دیگر کمک می‌کند مراقبت مناسب را پیدا کنند. فقط یک دقیقه طول می‌کشد.",
+ "Sharing your experience in a few words helps other patients find the right care.": "به اشتراک گذاشتن تجربهٔ شما در چند کلمه به بیماران دیگر کمک می‌کند مراقبت مناسب را پیدا کنند.",
  "Read all reviews": "خواندن همهٔ نظرها",
  "Scan with your phone camera": "با دوربین گوشی خود اسکن کنید",
  "Ms. Ashkiany is very conscientious and really listens to her patients. I highly recommend her.": "خانم آشکیانی بسیار دقیق و وظیفه‌شناس است و به حرف بیمارانش واقعاً گوش می‌دهد. او را صمیمانه توصیه می‌کنم.",
