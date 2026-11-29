@@ -7,7 +7,7 @@
 - Adresse / Address: 1 Rue des Artisans, 68750 Bergheim, France (rez-de-chaussée, parking gratuit / ground floor, free parking)
 - Téléphone / Phone: +33 6 24 63 86 02 (appel ou SMS / call or text)
 - Rendez-vous / Booking: https://www.doctolib.fr/osteopathe/bergheim/ghazal-zooashkiany
-- Horaires / Hours: lundi–samedi 8h30–19h30 ; dimanche : urgences sur demande téléphonique / Mon–Sat 8:30–19:30; Sunday: urgent appointments by phone
+- Horaires / Hours: lundi–vendredi 9h–19h, samedi 9h–12h ; en dehors des horaires et le dimanche : urgences sur appel / Mon–Fri 9:00–19:00, Sat 9:00–12:00; outside hours and Sunday: urgent appointments by phone
 - Tarifs / Fees: cabinet 60 € ; urgence dimanche 70 € ; domicile 75 € (déplacement inclus, 15 km)
 - Paiement / Payment: espèces ou chèque uniquement, pas de carte bancaire / cash or cheque only, no cards
 - Remboursement: non remboursé par l'Assurance Maladie, Carte Vitale non acceptée ; facture pour mutuelle
@@ -23,10 +23,10 @@
 - [L'ostéopathie](https://asal-zou.github.io/ghazal-osteo/osteopathie.html): Qu'est-ce que l'ostéopathie, quelles techniques sont utilisées et comment se déroule une séance au cabinet de Ghazal Zooashkiany, ostéopathe D.O. à Bergheim.
 - [Consultations & tarifs](https://asal-zou.github.io/ghazal-osteo/consultations-tarifs.html): Tarifs : 60 € au cabinet, 70 € urgence le dimanche, 75 € à domicile (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Paiement espèces ou chèque.
 - [À propos](https://asal-zou.github.io/ghazal-osteo/a-propos.html): Ghazal Zooashkiany, ostéopathe D.O. diplômée du COS Europe Strasbourg (2025), RPPS 10111124938. Consultations en français, anglais et persan à Bergheim.
-- [Contact](https://asal-zou.github.io/ghazal-osteo/contact.html): Cabinet d'ostéopathie de Ghazal Zooashkiany : 1 Rue des Artisans, 68750 Bergheim. Tél. 06 24 63 86 02. Lundi–samedi 8h30–19h30. Rez-de-chaussée, parking gratuit.
+- [Contact](https://asal-zou.github.io/ghazal-osteo/contact.html): Cabinet d'ostéopathie de Ghazal Zooashkiany : 1 Rue des Artisans, 68750 Bergheim. Tél. 06 24 63 86 02. Lun–ven 9h–19h, sam 9h–12h. Rez-de-chaussée, parking gratuit.
 - [Nourrissons & enfants](https://asal-zou.github.io/ghazal-osteo/nourrissons-enfants.html): Ostéopathie douce pour bébés et enfants à Bergheim, près de Ribeauvillé : inconforts, asymétries posturales, en complément du suivi pédiatrique. Ghazal Zooashkiany, ostéopathe D.O.
 - [Grossesse & post-partum](https://asal-zou.github.io/ghazal-osteo/grossesse-post-partum.html): Ostéopathie pendant la grossesse et après l'accouchement à Bergheim : tensions du dos, du bassin, inconforts musculo-squelettiques. Ghazal Zooashkiany, ostéopathe D.O.
-- [Dos, cou & tensions](https://asal-zou.github.io/ghazal-osteo/dos-cou-adultes.html): Douleurs du dos, lombalgies, cervicalgies, tensions musculaires et gênes articulaires : ostéopathie à Bergheim, près de Ribeauvillé. Ghazal Zooashkiany, ostéopathe D.O.
+- [Adultes & adolescents](https://asal-zou.github.io/ghazal-osteo/adultes-adolescents.html): Ostéopathie pour adultes et adolescents à Bergheim, près de Ribeauvillé : dos, nuque, tensions musculaires, posture, croissance et stress. Ghazal Zooashkiany, ostéopathe D.O.
 - [Sportifs](https://asal-zou.github.io/ghazal-osteo/sportifs.html): Ostéopathie pour sportifs à Bergheim : mobilité, tensions, récupération et prévention. Ghazal Zooashkiany, ostéopathe D.O., près de Ribeauvillé et Sélestat.
 - [Mâchoire (ATM)](https://asal-zou.github.io/ghazal-osteo/machoire-atm.html): Tensions et gênes de l'articulation temporo-mandibulaire (ATM) : ostéopathie à Bergheim, près de Ribeauvillé. Ghazal Zooashkiany, ostéopathe D.O.
 
@@ -35,10 +35,10 @@
 - [Osteopathy](https://asal-zou.github.io/ghazal-osteo/en/osteopathie.html): What osteopathy is, which techniques are used and what to expect in a session with Ghazal Zooashkiany, osteopath D.O. in Bergheim, Alsace.
 - [Visits & fees](https://asal-zou.github.io/ghazal-osteo/en/consultations-tarifs.html): Fees: €60 at the practice, €70 urgent Sunday, €75 home visit (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Payment by cash or cheque.
 - [About](https://asal-zou.github.io/ghazal-osteo/en/a-propos.html): Ghazal Zooashkiany, osteopath D.O. trained at COS Europe Strasbourg (2025), RPPS 10111124938. Consultations in English, French and Persian in Bergheim, Alsace.
-- [Contact](https://asal-zou.github.io/ghazal-osteo/en/contact.html): Ghazal Zooashkiany's osteopathy practice: 1 Rue des Artisans, 68750 Bergheim, France. Tel. +33 6 24 63 86 02. Mon–Sat 8:30 am–7:30 pm. Ground floor, free parking.
+- [Contact](https://asal-zou.github.io/ghazal-osteo/en/contact.html): Ghazal Zooashkiany's osteopathy practice: 1 Rue des Artisans, 68750 Bergheim, France. Tel. +33 6 24 63 86 02. Mon–Fri 9 am–7 pm, Sat 9 am–12 pm. Ground floor, free parking.
 - [Babies & children](https://asal-zou.github.io/ghazal-osteo/en/nourrissons-enfants.html): Gentle osteopathy for babies and children in Bergheim, near Ribeauvillé: discomfort and postural asymmetry, alongside paediatric care. English-speaking osteopath D.O.
 - [Pregnancy & postpartum](https://asal-zou.github.io/ghazal-osteo/en/grossesse-post-partum.html): Osteopathy during pregnancy and after birth in Bergheim, Alsace: back, pelvis and musculoskeletal discomfort. English-speaking osteopath D.O.
-- [Back, neck & tension](https://asal-zou.github.io/ghazal-osteo/en/dos-cou-adultes.html): Back pain, neck pain, muscle tension and joint discomfort: osteopathy in Bergheim, near Ribeauvillé and Colmar. English-speaking osteopath D.O.
+- [Adults & teenagers](https://asal-zou.github.io/ghazal-osteo/en/adultes-adolescents.html): Osteopathy for adults and teenagers in Bergheim, near Ribeauvillé and Colmar: back, neck, muscle tension, posture, growth and stress. English-speaking osteopath D.O.
 - [Athletes](https://asal-zou.github.io/ghazal-osteo/en/sportifs.html): Osteopathy for athletes in Bergheim: mobility, tension, recovery and prevention. English-speaking osteopath D.O. near Ribeauvillé and Sélestat.
 - [Jaw (TMJ)](https://asal-zou.github.io/ghazal-osteo/en/machoire-atm.html): Temporomandibular joint (TMJ) tension and discomfort: osteopathy in Bergheim, near Ribeauvillé. English-speaking osteopath D.O.
 
@@ -47,10 +47,10 @@
 - [استئوپاتی](https://asal-zou.github.io/ghazal-osteo/fa/osteopathie.html): استئوپاتی چیست، چه تکنیک‌هایی به کار می‌رود و یک جلسهٔ درمان نزد غزل زوآشکیانی، استئوپات D.O. در برگهایم، چگونه پیش می‌رود.
 - [ویزیت و هزینه‌ها](https://asal-zou.github.io/ghazal-osteo/fa/consultations-tarifs.html): هزینه‌ها: ۶۰ یورو در مطب، ۷۰ یورو ویزیت فوری یکشنبه، ۷۵ یورو در منزل (برگهایم، ریبوویله، رودرن، رورشویر، میتل‌ویر). پرداخت نقدی یا با چک.
 - [دربارهٔ من](https://asal-zou.github.io/ghazal-osteo/fa/a-propos.html): غزل زوآشکیانی، استئوپات D.O. فارغ‌التحصیل COS Europe استراسبورگ (۲۰۲۵)، شمارهٔ RPPS 10111124938. ویزیت به زبان فارسی، فرانسوی و انگلیسی در برگهایم.
-- [تماس](https://asal-zou.github.io/ghazal-osteo/fa/contact.html): مطب استئوپاتی غزل زوآشکیانی: 1 Rue des Artisans, 68750 Bergheim، فرانسه. تلفن ‎+33 6 24 63 86 02. دوشنبه تا شنبه ۸:۳۰ تا ۱۹:۳۰. طبقه همکف، پارکینگ رایگان.
+- [تماس](https://asal-zou.github.io/ghazal-osteo/fa/contact.html): مطب استئوپاتی غزل زوآشکیانی: 1 Rue des Artisans, 68750 Bergheim، فرانسه. تلفن ‎+33 6 24 63 86 02. دوشنبه تا جمعه ۹ تا ۱۹، شنبه ۹ تا ۱۲. طبقه همکف، پارکینگ رایگان.
 - [نوزادان و کودکان](https://asal-zou.github.io/ghazal-osteo/fa/nourrissons-enfants.html): استئوپاتی ملایم برای نوزادان و کودکان در برگهایم: ناراحتی و عدم تقارن وضعیتی، در کنار مراقبت پزشک اطفال. استئوپات فارسی‌زبان.
 - [بارداری و پس از زایمان](https://asal-zou.github.io/ghazal-osteo/fa/grossesse-post-partum.html): استئوپاتی در دوران بارداری و پس از زایمان در برگهایم: ناراحتی کمر، لگن و عضلانی‌اسکلتی. استئوپات فارسی‌زبان.
-- [کمر، گردن و گرفتگی](https://asal-zou.github.io/ghazal-osteo/fa/dos-cou-adultes.html): کمردرد، گردن‌درد، گرفتگی عضلات و ناراحتی مفاصل: استئوپاتی در برگهایم، نزدیک ریبوویله و کلمار. استئوپات فارسی‌زبان.
+- [بزرگسالان و نوجوانان](https://asal-zou.github.io/ghazal-osteo/fa/adultes-adolescents.html): استئوپاتی برای بزرگسالان و نوجوانان در برگهایم، نزدیک ریبوویله و کلمار: کمر، گردن، گرفتگی عضلات، وضعیت بدن، رشد و استرس. استئوپات فارسی‌زبان.
 - [ورزشکاران](https://asal-zou.github.io/ghazal-osteo/fa/sportifs.html): استئوپاتی برای ورزشکاران در برگهایم: تحرک، تنش‌ها، ریکاوری و پیشگیری. استئوپات فارسی‌زبان نزدیک ریبوویله و سلستا.
 - [فک (TMJ)](https://asal-zou.github.io/ghazal-osteo/fa/machoire-atm.html): تنش و ناراحتی مفصل گیجگاهی‌فکی (TMJ): استئوپاتی در برگهایم، نزدیک ریبوویله. استئوپات فارسی‌زبان.
 
