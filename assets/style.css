@@ -240,3 +240,6 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
 /* cards in a row share rows: titles, text and links line up even when one title wraps */
 .grid>.card:has(>.badge){display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start}
 .grid>.card>.more{align-self:end;justify-self:start}
+
+/* four-up cards are narrow: slightly smaller titles so they stay on one line */
+@media (min-width:1181px){.g4 .card{padding:26px 24px}.g4 .card h3{font-size:1.24rem;white-space:nowrap}}
