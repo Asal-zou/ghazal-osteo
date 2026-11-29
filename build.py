@@ -1,0 +1,706 @@
+#!/usr/bin/env python3
+"""Generates every page of the site from the content below.
+
+Edit text here, then run:  python3 build.py
+FR pages go to the root, other languages to /<lang>/.
+To switch to a custom domain later, change BASE (and add a CNAME file).
+"""
+import json, os, html
+
+BASE = "https://asal-zou.github.io/ghazal-osteo/"
+UPDATED = "2026-11-29"
+DOCTOLIB = "https://www.doctolib.fr/osteopathe/bergheim/ghazal-zooashkiany"
+INSTAGRAM = "https://www.instagram.com/ghazalosteo/"
+LINKEDIN = "https://fr.linkedin.com/in/ghazal-zooashkiany"
+GOOGLE = "https://www.google.com/maps/search/?api=1&query=Ghazal+Zooashkiany+ost%C3%A9opathe+Bergheim"
+PHONE, PHONE_INTL, PHONE_HREF = "06 24 63 86 02", "+33 6 24 63 86 02", "tel:+33624638602"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+LANGS = ["fr", "en"]
+
+# ---------------------------------------------------------------- icons
+P = {
+ "phone": '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+ "pin": '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+ "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ "calendar": '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+ "home": '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+ "heart": '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>',
+ "activity": '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+ "baby": '<circle cx="12" cy="12" r="10"/><path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/>',
+ "spine": '<path d="M12 2v20M9 5h6M8 9.5h8M9 14h6M8 18.5h8"/>',
+ "jaw": '<path d="M4 9c0-4 3.5-7 8-7s8 3 8 7c0 3-1 5-3 7l-1.5 4.5a2 2 0 0 1-1.9 1.5H10.4a2 2 0 0 1-1.9-1.5L7 16c-2-2-3-4-3-7z"/><path d="M9 14h6"/>',
+ "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+ "leaf": '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+ "hand": '<path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8a8 8 0 0 0 16 0v-2a2 2 0 0 0-4 0"/>',
+ "globe": '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+ "award": '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89L17 22l-5-3-5 3 1.52-9.11"/>',
+ "arrow": '<path d="M5 12h14M12 5l7 7-7 7"/>',
+ "info": '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+ "posture": '<circle cx="12" cy="4" r="2"/><path d="M12 6v8M8 22l4-8 4 8M7 10h10"/>',
+ "menu": '<path d="M3 6h18M3 12h18M3 18h18"/>',
+ "star": '<path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/>',
+}
+def ico(name, cls="ico"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{P[name]}</svg>'
+IG_SVG = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+LI_SVG = '<svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>'
+SOCIAL = (f'<div class="socials"><a class="social" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram">{IG_SVG}</a>'
+          f'<a class="social" href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn">{LI_SVG}</a></div>')
+
+# ---------------------------------------------------------------- shared UI strings
+UI = {
+ "fr": dict(
+   tagline="Ostéopathe D.O. · Bergheim", book="Prendre rendez-vous", book_short="Prendre RDV",
+   hours_short="Lun – Sam · 8h30 – 19h30", addr_short="1 Rue des Artisans, 68750 Bergheim",
+   home="Accueil", forwho="Pour qui ?", brief="En bref", updated="Mis à jour le 29 novembre 2026",
+   cta_title="Prendre rendez-vous", cta_text="Réservez en ligne sur Doctolib ou appelez pour une visite à domicile ou une urgence le dimanche.",
+   call="Appeler", f_about="Cabinet d'ostéopathie à Bergheim (Haut-Rhin), près de Ribeauvillé. Consultations au cabinet et à domicile.",
+   f_pages="Le cabinet", f_care="Pour qui ?", f_contact="Contact", legal="Mentions légales",
+   faq="Questions fréquentes", more="En savoir plus", disclaimer="L'ostéopathie ne se substitue pas à un diagnostic médical ni à une prise en charge médicale nécessaire. En cas d'urgence médicale, appelez le 15 ou le 112.",
+   langname="Français", menu="Menu", cash="Paiement en espèces ou par chèque",
+ ),
+ "en": dict(
+   tagline="Osteopath D.O. · Bergheim", book="Book an appointment", book_short="Book now",
+   hours_short="Mon – Sat · 8:30 am – 7:30 pm", addr_short="1 Rue des Artisans, 68750 Bergheim",
+   home="Home", forwho="Who is it for?", brief="In brief", updated="Updated 29 November 2026",
+   cta_title="Book an appointment", cta_text="Book online on Doctolib, or call for a home visit or an urgent Sunday appointment.",
+   call="Call", f_about="Osteopathy practice in Bergheim (Alsace), near Ribeauvillé. Consultations at the practice and at home. English spoken.",
+   f_pages="The practice", f_care="Who is it for?", f_contact="Contact", legal="Legal notice (French)",
+   faq="Frequently asked questions", more="Learn more", disclaimer="Osteopathy does not replace a medical diagnosis or necessary medical care. In a medical emergency, call 15 or 112.",
+   langname="English", menu="Menu", cash="Payment by cash or cheque",
+ ),
+}
+
+# ---------------------------------------------------------------- pages
+# Each page: slug, nav label, title, description, h1, brief (40-60 word answer), body builder
+CARE = ["nourrissons-enfants", "grossesse-post-partum", "dos-cou-adultes", "sportifs", "machoire-atm"]
+MAIN = ["index", "osteopathie", "consultations-tarifs", "a-propos", "contact"]
+
+T = {}  # T[lang][slug] = dict
+
+T["fr"] = {
+ "index": dict(nav="Accueil", icon="home",
+   title="Ghazal Zooashkiany – Ostéopathe D.O. à Bergheim, près de Ribeauvillé",
+   desc="Ghazal Zooashkiany, ostéopathe D.O. à Bergheim (68750), près de Ribeauvillé. Nourrissons, femmes enceintes, adultes, sportifs, mâchoire. Cabinet et domicile. RDV sur Doctolib.",
+   h1="Ostéopathe à Bergheim, près de Ribeauvillé",
+   brief="Ghazal Zooashkiany est ostéopathe D.O., diplômée du COS Europe Strasbourg, installée au 1 Rue des Artisans à Bergheim (68750). Elle reçoit nourrissons, femmes enceintes, adultes et sportifs du lundi au samedi, de 8h30 à 19h30, et se déplace à domicile autour de Ribeauvillé. Consultation : 60 €."),
+ "osteopathie": dict(nav="L'ostéopathie", icon="hand",
+   title="L'ostéopathie : approche et déroulement d'une séance – Ghazal Zooashkiany, Bergheim",
+   desc="Qu'est-ce que l'ostéopathie, quelles techniques sont utilisées et comment se déroule une séance au cabinet de Ghazal Zooashkiany, ostéopathe D.O. à Bergheim.",
+   h1="L'ostéopathie : une approche globale et douce",
+   brief="L'ostéopathie est une approche manuelle qui vise à améliorer la mobilité du corps et à soulager les troubles fonctionnels. Au cabinet de Bergheim, Ghazal Zooashkiany associe mobilisations articulaires, relâchement myofascial, techniques douces et, si pertinent, approches viscérales et crânio-sacrées. Une séance dure environ 45 minutes à 1 heure."),
+ "nourrissons-enfants": dict(nav="Nourrissons & enfants", icon="baby",
+   title="Ostéopathe pour nourrissons et enfants à Bergheim – Ghazal Zooashkiany",
+   desc="Ostéopathie douce pour bébés et enfants à Bergheim, près de Ribeauvillé : inconforts, asymétries posturales, en complément du suivi pédiatrique. Ghazal Zooashkiany, ostéopathe D.O.",
+   h1="Ostéopathie pour nourrissons et enfants",
+   brief="Ghazal Zooashkiany, ostéopathe D.O. à Bergheim, accompagne les nourrissons et les enfants avec des techniques très douces, notamment en cas d'inconfort ou d'asymétries posturales. L'ostéopathie intervient en complément du suivi pédiatrique. Pour un bébé de moins de 6 mois, un certificat médical de non contre-indication est demandé."),
+ "grossesse-post-partum": dict(nav="Grossesse & post-partum", icon="heart",
+   title="Ostéopathe femme enceinte et post-partum à Bergheim – Ghazal Zooashkiany",
+   desc="Ostéopathie pendant la grossesse et après l'accouchement à Bergheim : tensions du dos, du bassin, inconforts musculo-squelettiques. Ghazal Zooashkiany, ostéopathe D.O.",
+   h1="Ostéopathie pendant la grossesse et après l'accouchement",
+   brief="Pendant la grossesse et le post-partum, le corps change vite : dos, bassin, côtes et nuque sont souvent sollicités. Ghazal Zooashkiany, ostéopathe D.O. à Bergheim, accompagne les femmes enceintes et les jeunes mamans avec des techniques douces et adaptées à chaque étape, en complément du suivi par la sage-femme ou le médecin."),
+ "dos-cou-adultes": dict(nav="Dos, cou & tensions", icon="spine",
+   title="Ostéopathe pour mal de dos, cervicalgies et tensions à Bergheim – Ghazal Zooashkiany",
+   desc="Douleurs du dos, lombalgies, cervicalgies, tensions musculaires et gênes articulaires : ostéopathie à Bergheim, près de Ribeauvillé. Ghazal Zooashkiany, ostéopathe D.O.",
+   h1="Mal de dos, cervicalgies et tensions chez l'adulte",
+   brief="Ghazal Zooashkiany, ostéopathe D.O. à Bergheim, reçoit les adultes pour des douleurs du dos, des cervicalgies, des tensions musculaires ou des gênes articulaires, souvent liées au travail, à la posture ou à un faux mouvement. La séance associe bilan de mobilité, techniques manuelles et conseils de prévention adaptés à votre quotidien."),
+ "sportifs": dict(nav="Sportifs", icon="activity",
+   title="Ostéopathe du sport à Bergheim – Ghazal Zooashkiany",
+   desc="Ostéopathie pour sportifs à Bergheim : mobilité, tensions, récupération et prévention. Ghazal Zooashkiany, ostéopathe D.O., près de Ribeauvillé et Sélestat.",
+   h1="Ostéopathie pour les sportifs",
+   brief="Que vous pratiquiez la course, le vélo, la randonnée dans les Vosges ou un sport collectif, Ghazal Zooashkiany, ostéopathe D.O. à Bergheim, accompagne votre mobilité, vos tensions et votre récupération. L'objectif est de vous aider à pratiquer plus confortablement, en complément de votre entraîneur ou de votre médecin du sport."),
+ "machoire-atm": dict(nav="Mâchoire (ATM)", icon="jaw",
+   title="Ostéopathe pour la mâchoire (ATM) à Bergheim – Ghazal Zooashkiany",
+   desc="Tensions et gênes de l'articulation temporo-mandibulaire (ATM) : ostéopathie à Bergheim, près de Ribeauvillé. Ghazal Zooashkiany, ostéopathe D.O.",
+   h1="Ostéopathie de la mâchoire (ATM)",
+   brief="L'articulation temporo-mandibulaire (ATM) relie la mâchoire au crâne. Serrement des dents, craquements ou tensions peuvent la rendre inconfortable. Ghazal Zooashkiany, ostéopathe D.O. à Bergheim, accompagne ces gênes fonctionnelles en travaillant sur la mâchoire, la nuque et la posture, en complément du dentiste ou de l'orthodontiste."),
+ "consultations-tarifs": dict(nav="Consultations & tarifs", icon="calendar",
+   title="Consultations, tarifs et visites à domicile – Ostéopathe à Bergheim",
+   desc="Tarifs : 60 € au cabinet, 70 € urgence le dimanche, 75 € à domicile (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Paiement espèces ou chèque.",
+   h1="Consultations et tarifs",
+   brief="Une consultation au cabinet de Bergheim coûte 60 €. Une consultation d'urgence le dimanche coûte 70 €, et une visite à domicile 75 €, déplacement compris dans un rayon de 15 km (Ribeauvillé, Rodern, Rorschwihr, Mittelwihr…). Le paiement se fait en espèces ou par chèque. Une facture est remise pour votre mutuelle."),
+ "a-propos": dict(nav="À propos", icon="award",
+   title="À propos de Ghazal Zooashkiany, ostéopathe D.O. à Bergheim",
+   desc="Ghazal Zooashkiany, ostéopathe D.O. diplômée du COS Europe Strasbourg (2025), RPPS 10111124938. Consultations en français, anglais et persan à Bergheim.",
+   h1="Ghazal Zooashkiany, ostéopathe D.O.",
+   brief="Ghazal Zooashkiany est ostéopathe D.O., diplômée en 2025 du Collège Ostéopathique de Strasbourg (COS Europe), enregistrée sous le numéro RPPS 10111124938. Elle exerce à Bergheim (Haut-Rhin) et consulte en français, en anglais et en persan. Son approche repose sur l'écoute, la douceur et une prise en charge personnalisée."),
+ "contact": dict(nav="Contact", icon="pin",
+   title="Contact et accès – Cabinet d'ostéopathie, 1 Rue des Artisans, Bergheim",
+   desc="Cabinet d'ostéopathie de Ghazal Zooashkiany : 1 Rue des Artisans, 68750 Bergheim. Tél. 06 24 63 86 02. Lundi–samedi 8h30–19h30. Rez-de-chaussée, parking gratuit.",
+   h1="Contact et accès au cabinet",
+   brief="Le cabinet se trouve au 1 Rue des Artisans, 68750 Bergheim, à environ 5 minutes de Ribeauvillé. Il est ouvert du lundi au samedi de 8h30 à 19h30, au rez-de-chaussée, avec un parking gratuit. Rendez-vous sur Doctolib ou au 06 24 63 86 02 (appel ou SMS)."),
+}
+
+T["en"] = {
+ "index": dict(nav="Home", icon="home",
+   title="Ghazal Zooashkiany – English-speaking Osteopath D.O. in Bergheim, near Ribeauvillé",
+   desc="Ghazal Zooashkiany, English-speaking osteopath D.O. in Bergheim (Alsace), near Ribeauvillé and Colmar. Babies, pregnancy, adults, athletes, jaw. Practice and home visits.",
+   h1="English-speaking osteopath in Bergheim, Alsace",
+   brief="Ghazal Zooashkiany is an osteopath D.O., trained at COS Europe Strasbourg, practising at 1 Rue des Artisans in Bergheim (68750), near Ribeauvillé. She sees babies, pregnant women, adults and athletes, Monday to Saturday, 8:30 am to 7:30 pm, and offers home visits nearby. Consultations in English, French and Persian. Fee: €60."),
+ "osteopathie": dict(nav="Osteopathy", icon="hand",
+   title="Osteopathy: approach and what happens in a session – Ghazal Zooashkiany, Bergheim",
+   desc="What osteopathy is, which techniques are used and what to expect in a session with Ghazal Zooashkiany, osteopath D.O. in Bergheim, Alsace.",
+   h1="Osteopathy: a gentle, whole-body approach",
+   brief="Osteopathy is a hands-on approach that aims to improve the body's mobility and ease functional discomfort. At the Bergheim practice, Ghazal Zooashkiany combines joint mobilisation, myofascial release, gentle techniques and, when appropriate, visceral and craniosacral approaches. A session lasts about 45 minutes to 1 hour."),
+ "nourrissons-enfants": dict(nav="Babies & children", icon="baby",
+   title="Osteopath for babies and children in Bergheim – Ghazal Zooashkiany",
+   desc="Gentle osteopathy for babies and children in Bergheim, near Ribeauvillé: discomfort and postural asymmetry, alongside paediatric care. English-speaking osteopath D.O.",
+   h1="Osteopathy for babies and children",
+   brief="Ghazal Zooashkiany, osteopath D.O. in Bergheim, cares for babies and children using very gentle techniques, particularly for discomfort or postural asymmetry. Osteopathy works alongside paediatric follow-up, not instead of it. For babies under 6 months, French law requires a doctor's certificate confirming there is no contraindication."),
+ "grossesse-post-partum": dict(nav="Pregnancy & postpartum", icon="heart",
+   title="Osteopath for pregnancy and postpartum in Bergheim – Ghazal Zooashkiany",
+   desc="Osteopathy during pregnancy and after birth in Bergheim, Alsace: back, pelvis and musculoskeletal discomfort. English-speaking osteopath D.O.",
+   h1="Osteopathy during pregnancy and after birth",
+   brief="During pregnancy and after birth the body changes quickly, and the back, pelvis, ribs and neck are often under strain. Ghazal Zooashkiany, osteopath D.O. in Bergheim, supports pregnant women and new mothers with gentle techniques adapted to each stage, alongside care from their midwife or doctor."),
+ "dos-cou-adultes": dict(nav="Back, neck & tension", icon="spine",
+   title="Osteopath for back pain, neck pain and tension in Bergheim – Ghazal Zooashkiany",
+   desc="Back pain, neck pain, muscle tension and joint discomfort: osteopathy in Bergheim, near Ribeauvillé and Colmar. English-speaking osteopath D.O.",
+   h1="Back pain, neck pain and tension in adults",
+   brief="Ghazal Zooashkiany, osteopath D.O. in Bergheim, sees adults for back pain, neck pain, muscle tension or joint discomfort, often linked to work, posture or an awkward movement. Sessions combine a mobility assessment, manual techniques and practical prevention advice for daily life."),
+ "sportifs": dict(nav="Athletes", icon="activity",
+   title="Sports osteopath in Bergheim, Alsace – Ghazal Zooashkiany",
+   desc="Osteopathy for athletes in Bergheim: mobility, tension, recovery and prevention. English-speaking osteopath D.O. near Ribeauvillé and Sélestat.",
+   h1="Osteopathy for athletes",
+   brief="Whether you run, cycle, hike in the Vosges or play a team sport, Ghazal Zooashkiany, osteopath D.O. in Bergheim, supports your mobility, tension and recovery. The aim is to help you train more comfortably, alongside your coach or sports doctor."),
+ "machoire-atm": dict(nav="Jaw (TMJ)", icon="jaw",
+   title="Osteopath for jaw (TMJ) tension in Bergheim – Ghazal Zooashkiany",
+   desc="Temporomandibular joint (TMJ) tension and discomfort: osteopathy in Bergheim, near Ribeauvillé. English-speaking osteopath D.O.",
+   h1="Osteopathy for the jaw (TMJ)",
+   brief="The temporomandibular joint (TMJ) connects the jaw to the skull. Teeth clenching, clicking or tension can make it uncomfortable. Ghazal Zooashkiany, osteopath D.O. in Bergheim, works on the jaw, neck and posture to ease this functional discomfort, alongside your dentist or orthodontist."),
+ "consultations-tarifs": dict(nav="Visits & fees", icon="calendar",
+   title="Consultations, fees and home visits – Osteopath in Bergheim",
+   desc="Fees: €60 at the practice, €70 urgent Sunday, €75 home visit (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Payment by cash or cheque.",
+   h1="Consultations and fees",
+   brief="A consultation at the Bergheim practice costs €60. An urgent Sunday consultation costs €70, and a home visit €75, with travel included within 15 km (Ribeauvillé, Rodern, Rorschwihr, Mittelwihr…). Payment is by cash or cheque only. You receive an invoice for your private health insurer."),
+ "a-propos": dict(nav="About", icon="award",
+   title="About Ghazal Zooashkiany, osteopath D.O. in Bergheim",
+   desc="Ghazal Zooashkiany, osteopath D.O. trained at COS Europe Strasbourg (2025), RPPS 10111124938. Consultations in English, French and Persian in Bergheim, Alsace.",
+   h1="Ghazal Zooashkiany, osteopath D.O.",
+   brief="Ghazal Zooashkiany is an osteopath D.O., trained at the Collège Ostéopathique de Strasbourg (COS Europe, 2025) and registered under RPPS number 10111124938. She practises in Bergheim (Haut-Rhin, Alsace) and consults in English, French and Persian. Her approach is built on listening, gentleness and personalised care."),
+ "contact": dict(nav="Contact", icon="pin",
+   title="Contact and directions – Osteopathy practice, 1 Rue des Artisans, Bergheim",
+   desc="Ghazal Zooashkiany's osteopathy practice: 1 Rue des Artisans, 68750 Bergheim, France. Tel. +33 6 24 63 86 02. Mon–Sat 8:30 am–7:30 pm. Ground floor, free parking.",
+   h1="Contact and directions",
+   brief="The practice is at 1 Rue des Artisans, 68750 Bergheim, about 5 minutes from Ribeauvillé. It is open Monday to Saturday, 8:30 am to 7:30 pm, on the ground floor with free parking. Book on Doctolib or call/text +33 6 24 63 86 02."),
+}
+
+# ---------------------------------------------------------------- per-page body content
+# care pages: reasons, session, good-to-know, faqs
+CARE_BODY = {
+ "fr": {
+  "nourrissons-enfants": dict(
+    reasons_t="Quand consulter ?",
+    reasons=["Bébé inconfortable, agité ou qui pleure beaucoup","Asymétrie posturale : tête toujours tournée du même côté","Difficultés de confort à la tétée ou au biberon","Après une naissance longue ou instrumentée","Enfant qui grandit : chutes, posture, tensions","Bilan de confort, en complément du suivi pédiatrique"],
+    session="La séance commence par un échange avec les parents sur la grossesse, la naissance et le quotidien de l'enfant. Les techniques utilisées sont très douces et respectent le rythme du bébé. Les parents restent présents tout au long de la consultation.",
+    note="Pour un nourrisson de moins de 6 mois, la réglementation (décret n° 2007-435) demande un certificat médical attestant l'absence de contre-indication. En cas de fièvre, de refus de s'alimenter ou de tout signe inquiétant, consultez d'abord votre pédiatre ou médecin.",
+    faqs=[("À partir de quel âge mon bébé peut-il consulter ?","Dès les premières semaines de vie. Avant 6 mois, apportez un certificat médical de non contre-indication."),
+          ("Combien de temps dure une séance pour un bébé ?","Environ 30 à 45 minutes, en fonction du rythme du bébé."),
+          ("L'ostéopathie remplace-t-elle le pédiatre ?","Non. L'ostéopathie intervient en complément du suivi médical et pédiatrique.")]),
+  "grossesse-post-partum": dict(
+    reasons_t="Quand consulter ?",
+    reasons=["Douleurs ou tensions du dos pendant la grossesse","Gêne au niveau du bassin, des côtes ou de la nuque","Inconforts liés aux changements de posture","Récupération après l'accouchement (post-partum)","Tensions liées au portage et à l'allaitement"],
+    session="Les techniques sont adaptées à chaque trimestre : positions confortables (sur le côté, assise), mobilisations douces et relâchement des tensions. Après l'accouchement, une séance peut aider à retrouver confort et mobilité, en général à partir de quelques semaines.",
+    note="L'ostéopathie accompagne la grossesse en complément du suivi par votre sage-femme ou votre médecin, qu'il convient de consulter en priorité en cas de saignements, contractions, fièvre ou douleur inhabituelle.",
+    faqs=[("Peut-on consulter à tout moment de la grossesse ?","Oui, les techniques sont adaptées à chaque trimestre. Signalez toujours votre terme et votre suivi lors de la prise de rendez-vous."),
+          ("Quand consulter après l'accouchement ?","Généralement quelques semaines après la naissance, une fois le retour à domicile bien installé."),
+          ("Mon bébé peut-il être vu le même jour ?","Oui, il est possible de prévoir une séance pour la maman et pour le bébé, sur rendez-vous.")]),
+  "dos-cou-adultes": dict(
+    reasons_t="Pour quels motifs ?",
+    reasons=["Douleurs du bas du dos (lombalgies)","Douleurs de la nuque (cervicalgies) et du haut du dos","Tensions musculaires et raideurs","Gênes articulaires : épaule, hanche, genou","Inconforts liés au travail de bureau ou au port de charges","Tensions liées au stress"],
+    session="Après un échange sur vos symptômes et vos habitudes, un bilan de posture et de mobilité permet de repérer les zones de tension. Le traitement associe différentes techniques manuelles, puis des conseils simples (posture, mouvements, pauses) vous sont proposés.",
+    note="En cas de douleur après une chute importante, de fièvre, de perte de force dans une jambe, de troubles urinaires ou de douleur thoracique, consultez un médecin ou appelez le 15.",
+    faqs=[("Combien de séances faut-il ?","Souvent une à trois séances suffisent pour une gêne récente. Un suivi plus espacé peut être proposé en prévention."),
+          ("Faut-il une ordonnance ?","Non, vous pouvez consulter un ostéopathe directement."),
+          ("Que dois-je apporter ?","Vos éventuels examens (radios, IRM) et une tenue confortable.")]),
+  "sportifs": dict(
+    reasons_t="Pour quels motifs ?",
+    reasons=["Tensions et raideurs liées à l'entraînement","Accompagnement de la mobilité articulaire","Récupération après une compétition ou un effort long","Prévention et préparation d'une saison","Gênes après une entorse ou un faux mouvement, une fois le diagnostic médical posé"],
+    session="La séance tient compte de votre sport, de votre volume d'entraînement et de vos objectifs. Le bilan porte sur la posture et les chaînes de mouvement, puis le traitement vise à améliorer la mobilité et à relâcher les tensions.",
+    note="Après un traumatisme (chute, choc, entorse importante), un avis médical et, si besoin, une imagerie sont nécessaires avant de consulter un ostéopathe.",
+    faqs=[("Quand consulter par rapport à une compétition ?","De préférence quelques jours avant ou après, plutôt que la veille."),
+          ("Faut-il arrêter le sport après une séance ?","Une activité douce est possible le jour même ; l'effort intense est à reprendre le lendemain."),
+          ("Travaillez-vous avec mon coach ou kiné ?","Oui, l'ostéopathie s'inscrit en complément des autres professionnels qui vous suivent.")]),
+  "machoire-atm": dict(
+    reasons_t="Pour quels motifs ?",
+    reasons=["Tensions de la mâchoire, serrement des dents (bruxisme)","Craquements ou gêne à l'ouverture de la bouche","Tensions associées dans la nuque et les épaules","Accompagnement pendant un traitement orthodontique"],
+    session="Le bilan porte sur la mâchoire, mais aussi sur la nuque, le crâne et la posture, car ces zones sont liées. Le traitement fait appel à des techniques douces, intra- ou extra-buccales, toujours expliquées avant d'être réalisées.",
+    note="L'ostéopathie intervient en complément de votre dentiste ou de votre orthodontiste, qui reste votre interlocuteur pour le diagnostic dentaire.",
+    faqs=[("L'ostéopathie peut-elle aider en cas de serrement des dents ?","Elle peut aider à relâcher les tensions associées, en complément d'une gouttière éventuellement prescrite par le dentiste."),
+          ("Combien de séances ?","Cela dépend de chaque situation ; un point est fait à la fin de la première séance."),
+          ("Peut-on consulter pendant un traitement orthodontique ?","Oui, en complément du suivi par l'orthodontiste.")]),
+ },
+ "en": {
+  "nourrissons-enfants": dict(
+    reasons_t="When to come",
+    reasons=["Unsettled baby who is uncomfortable or cries a lot","Postural asymmetry: head always turned to one side","Discomfort when breastfeeding or bottle-feeding","After a long or assisted birth","Growing children: falls, posture, tension","Comfort check-up, alongside paediatric care"],
+    session="The session starts with a conversation with the parents about the pregnancy, the birth and the child's daily life. The techniques are very gentle and follow the baby's rhythm. Parents stay present throughout.",
+    note="For babies under 6 months, French regulations (decree no. 2007-435) require a doctor's certificate confirming there is no contraindication. If your baby has a fever, refuses to feed or shows any worrying sign, see your paediatrician or doctor first.",
+    faqs=[("From what age can my baby be seen?","From the first weeks of life. Before 6 months, please bring a doctor's certificate of no contraindication."),
+          ("How long does a baby session last?","About 30 to 45 minutes, depending on the baby's rhythm."),
+          ("Does osteopathy replace the paediatrician?","No. Osteopathy works alongside medical and paediatric care.")]),
+  "grossesse-post-partum": dict(
+    reasons_t="When to come",
+    reasons=["Back pain or tension during pregnancy","Discomfort in the pelvis, ribs or neck","Discomfort from changes in posture","Recovery after birth (postpartum)","Tension from carrying and breastfeeding your baby"],
+    session="Techniques are adapted to each trimester: comfortable positions (side-lying, seated), gentle mobilisation and release of tension. After birth, a session can help you regain comfort and mobility, usually from a few weeks after delivery.",
+    note="Osteopathy supports pregnancy alongside your midwife or doctor, whom you should contact first in case of bleeding, contractions, fever or unusual pain.",
+    faqs=[("Can I come at any stage of pregnancy?","Yes, techniques are adapted to each trimester. Please mention how far along you are when booking."),
+          ("When should I come after giving birth?","Usually a few weeks after the birth, once you are settled at home."),
+          ("Can my baby be seen on the same day?","Yes, sessions for mother and baby can be booked together.")]),
+  "dos-cou-adultes": dict(
+    reasons_t="Common reasons",
+    reasons=["Lower back pain","Neck and upper back pain","Muscle tension and stiffness","Joint discomfort: shoulder, hip, knee","Strain from desk work or lifting","Stress-related tension"],
+    session="After talking through your symptoms and habits, a posture and mobility assessment identifies areas of tension. Treatment combines several manual techniques, followed by simple advice on posture, movement and breaks.",
+    note="If you have pain after a serious fall, fever, loss of strength in a leg, urinary problems or chest pain, see a doctor or call 15.",
+    faqs=[("How many sessions will I need?","One to three sessions are often enough for a recent problem. Less frequent follow-up can be suggested for prevention."),
+          ("Do I need a referral?","No, you can see an osteopath directly in France."),
+          ("What should I bring?","Any recent scans (X-ray, MRI) and comfortable clothing.")]),
+  "sportifs": dict(
+    reasons_t="Common reasons",
+    reasons=["Tension and stiffness from training","Support for joint mobility","Recovery after competition or long efforts","Prevention and season preparation","Discomfort after a sprain or awkward movement, once diagnosed by a doctor"],
+    session="The session takes into account your sport, training load and goals. The assessment looks at posture and movement patterns, then treatment aims to improve mobility and release tension.",
+    note="After an injury (fall, impact, severe sprain), a medical opinion and any necessary imaging are needed before seeing an osteopath.",
+    faqs=[("When should I come relative to a competition?","Ideally a few days before or after, rather than the day before."),
+          ("Should I stop training after a session?","Light activity is fine the same day; resume intense training the next day."),
+          ("Do you work alongside my coach or physio?","Yes, osteopathy complements the other professionals who support you.")]),
+  "machoire-atm": dict(
+    reasons_t="Common reasons",
+    reasons=["Jaw tension, teeth clenching (bruxism)","Clicking or discomfort when opening the mouth","Related tension in the neck and shoulders","Support during orthodontic treatment"],
+    session="The assessment covers the jaw as well as the neck, skull and posture, because these areas are linked. Treatment uses gentle techniques, inside or outside the mouth, always explained before they are done.",
+    note="Osteopathy complements your dentist or orthodontist, who remains responsible for dental diagnosis.",
+    faqs=[("Can osteopathy help with teeth clenching?","It can help release related tension, alongside a night guard if your dentist prescribes one."),
+          ("How many sessions?","It depends on your situation; we review progress at the end of the first session."),
+          ("Can I come during orthodontic treatment?","Yes, alongside your orthodontist's care.")]),
+ },
+}
+
+# ---------------------------------------------------------------- helpers
+def url(lang, slug):
+    path = "" if slug == "index" else f"{slug}.html"
+    return BASE + ("" if lang == "fr" else f"{lang}/") + path
+
+def rel(lang, slug, from_lang):
+    up = "" if from_lang == "fr" else "../"
+    sub = "" if lang == "fr" else f"{lang}/"
+    return up + sub + ("index.html" if slug == "index" else f"{slug}.html")
+
+def esc(s): return html.escape(s, quote=True)
+
+def business_ld():
+    return {
+      "@type": ["MedicalBusiness", "LocalBusiness"], "@id": BASE + "#cabinet",
+      "name": "Ghazal Zooashkiany – Ostéopathe D.O.", "url": BASE,
+      "image": BASE + "assets/portrait.jpg", "telephone": "+33624638602",
+      "address": {"@type": "PostalAddress", "streetAddress": "1 Rue des Artisans", "postalCode": "68750",
+                  "addressLocality": "Bergheim", "addressRegion": "Haut-Rhin, Grand Est", "addressCountry": "FR"},
+      "areaServed": ["Bergheim", "Ribeauvillé", "Rodern", "Rorschwihr", "Mittelwihr", "Saint-Hippolyte", "Sélestat", "Colmar"],
+      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "08:30", "closes": "19:30"}],
+      "priceRange": "60 € – 75 €", "currenciesAccepted": "EUR", "paymentAccepted": "Cash, Cheque",
+      "availableLanguage": ["fr", "en", "fa"],
+      "founder": {"@id": BASE + "#ghazal"},
+      "sameAs": [DOCTOLIB, INSTAGRAM, LINKEDIN],
+      "potentialAction": {"@type": "ReserveAction", "target": DOCTOLIB},
+    }
+
+def person_ld():
+    return {
+      "@type": "Person", "@id": BASE + "#ghazal", "name": "Ghazal Zooashkiany",
+      "jobTitle": "Ostéopathe D.O.", "image": BASE + "assets/portrait.jpg",
+      "worksFor": {"@id": BASE + "#cabinet"}, "knowsLanguage": ["fr", "en", "fa"],
+      "alumniOf": {"@type": "EducationalOrganization", "name": "Collège Ostéopathique de Strasbourg (COS Europe)"},
+      "hasCredential": {"@type": "EducationalOccupationalCredential", "credentialCategory": "Diplôme d'Ostéopathe D.O.", "dateCreated": "2025"},
+      "identifier": {"@type": "PropertyValue", "propertyID": "RPPS", "value": "10111124938"},
+      "knowsAbout": ["Ostéopathie", "Ostéopathie pédiatrique", "Ostéopathie de la femme enceinte", "Ostéopathie du sport", "Articulation temporo-mandibulaire"],
+      "sameAs": [LINKEDIN, INSTAGRAM, DOCTOLIB],
+    }
+
+def jsonld(lang, slug, page, faqs):
+    graph = [business_ld(), person_ld(),
+      {"@type": "WebPage", "@id": url(lang, slug), "url": url(lang, slug), "name": page["title"],
+       "description": page["desc"], "inLanguage": lang, "dateModified": UPDATED,
+       "about": {"@id": BASE + "#cabinet"}, "author": {"@id": BASE + "#ghazal"}}]
+    crumbs = [{"@type": "ListItem", "position": 1, "name": UI[lang]["home"], "item": url(lang, "index")}]
+    if slug != "index":
+        crumbs.append({"@type": "ListItem", "position": 2, "name": page["nav"], "item": url(lang, slug)})
+    graph.append({"@type": "BreadcrumbList", "itemListElement": crumbs})
+    if faqs:
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+
+# ---------------------------------------------------------------- layout
+def head(lang, slug, page, faqs):
+    up = "" if lang == "fr" else "../"
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{url(l, slug)}">\n' for l in LANGS)
+    return f"""<!doctype html>
+<html lang="{lang}" dir="{'rtl' if lang == 'fa' else 'ltr'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(page['title'])}</title>
+<meta name="description" content="{esc(page['desc'])}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="author" content="Ghazal Zooashkiany">
+<meta name="theme-color" content="#a64b2a">
+<link rel="canonical" href="{url(lang, slug)}">
+{alts}<link rel="alternate" hreflang="x-default" href="{url('fr', slug)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{esc(page['title'])}">
+<meta property="og:description" content="{esc(page['desc'])}">
+<meta property="og:url" content="{url(lang, slug)}">
+<meta property="og:image" content="{BASE}assets/portrait.jpg">
+<meta property="og:locale" content="{ {'fr':'fr_FR','en':'en_GB','fa':'fa_IR'}[lang] }">
+<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700{'&family=Vazirmatn:wght@400;500;600;700' if lang == 'fa' else ''}&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{up}assets/style.css">
+<script type="application/ld+json">
+{jsonld(lang, slug, page, faqs)}
+</script>
+</head>
+<body>
+"""
+
+def header(lang, slug):
+    u, t = UI[lang], T[lang]
+    def a(s):
+        cls = "link active" if s == slug else "link"
+        return f'<a class="{cls}" href="{rel(lang, s, lang)}">{t[s]["nav"]}</a>'
+    sub = "".join(f'<li><a href="{rel(lang, s, lang)}">{t[s]["nav"]}</a></li>' for s in CARE)
+    forwho_active = " active" if slug in CARE else ""
+    others = [l for l in LANGS if l != lang]
+    switch = "".join(f'<li><a class="lang" href="{rel(l, slug, lang)}" hreflang="{l}" lang="{l}">{ {"fr":"FR","en":"EN","fa":"فا"}[l] }</a></li>' for l in others)
+    return f"""<div class="topbar"><div class="wrap">
+  <a href="{PHONE_HREF}">{ico('phone')}{PHONE if lang == 'fr' else PHONE_INTL}</a>
+  <span class="hide-sm">{ico('clock')}{u['hours_short']}</span>
+  <span class="hide-sm">{ico('pin')}{u['addr_short']}</span>
+</div></div>
+<header class="site"><div class="wrap nav">
+  <a class="logo" href="{rel(lang, 'index', lang)}"><span class="mark">G</span><span><b>Ghazal Zooashkiany</b><small>{u['tagline']}</small></span></a>
+  <button class="burger" aria-label="{u['menu']}" onclick="document.querySelector('.menu').classList.toggle('open')">{ico('menu')}</button>
+  <ul class="menu">
+    <li>{a('osteopathie')}</li>
+    <li class="has-sub"><a class="link{forwho_active}" href="{rel(lang, 'index', lang)}#pour-qui">{u['forwho']} ▾</a><ul class="sub">{sub}</ul></li>
+    <li>{a('consultations-tarifs')}</li>
+    <li>{a('a-propos')}</li>
+    <li>{a('contact')}</li>
+    {switch}
+    <li><a class="btn" href="{DOCTOLIB}" target="_blank" rel="noopener">{u['book_short']}</a></li>
+  </ul>
+</div></header>
+<main>
+"""
+
+def footer(lang):
+    u, t = UI[lang], T[lang]
+    up = "" if lang == "fr" else "../"
+    pages = "".join(f'<li><a href="{rel(lang, s, lang)}">{t[s]["nav"]}</a></li>' for s in MAIN)
+    care = "".join(f'<li><a href="{rel(lang, s, lang)}">{t[s]["nav"]}</a></li>' for s in CARE)
+    return f"""</main>
+<section class="cta"><div class="wrap">
+  <div><h2>{u['cta_title']}</h2><p>{u['cta_text']}</p></div>
+  <div class="actions"><a class="btn light" href="{DOCTOLIB}" target="_blank" rel="noopener">{ico('calendar')}Doctolib</a>
+  <a class="btn outline-light" href="{PHONE_HREF}">{ico('phone')}{PHONE if lang == 'fr' else PHONE_INTL}</a></div>
+</div></section>
+<footer class="site"><div class="wrap">
+  <div class="fgrid">
+    <div><h4>Ghazal Zooashkiany</h4><p>{u['f_about']}</p><div style="margin-top:1rem">{SOCIAL}</div></div>
+    <div><h4>{u['f_pages']}</h4><ul>{pages}</ul></div>
+    <div><h4>{u['f_care']}</h4><ul>{care}</ul></div>
+    <div><h4>{u['f_contact']}</h4><ul><li>1 Rue des Artisans<br>68750 Bergheim</li><li><a href="{PHONE_HREF}">{PHONE if lang == 'fr' else PHONE_INTL}</a></li><li>{u['hours_short']}</li><li><a href="{DOCTOLIB}" target="_blank" rel="noopener">Doctolib</a></li></ul></div>
+  </div>
+  <div class="fbottom"><span>© {UPDATED[:4]} Ghazal Zooashkiany – {u['tagline']}</span><a href="{up}mentions-legales.html">{u['legal']}</a></div>
+</div></footer>
+<script>document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.menu').classList.remove('open')))</script>
+</body>
+</html>
+"""
+
+def pagehead(lang, slug, page, img=None):
+    u = UI[lang]
+    return f"""<section class="pagehead"><div class="wrap">
+  <nav class="crumbs" aria-label="breadcrumb"><a href="{rel(lang, 'index', lang)}">{u['home']}</a> › {page['nav']}</nav>
+  <h1>{page['h1']}</h1>
+  <div class="brief"><strong>{u['brief']}</strong>{page['brief']}</div>
+  <p class="updated">{u['updated']} · Ghazal Zooashkiany, {u['tagline'].split(' · ')[0]}</p>
+</div></section>
+"""
+
+def faq_html(lang, faqs):
+    items = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
+    return f'<section class="tint"><div class="wrap narrow faq"><p class="eyebrow">FAQ</p><h2>{UI[lang]["faq"]}</h2>{items}</div></section>\n'
+
+def care_cards(lang, exclude=None):
+    t = T[lang]
+    short = {
+      "fr": {"nourrissons-enfants":"Inconforts, asymétries posturales, en complément du suivi pédiatrique.","grossesse-post-partum":"Tensions du dos, du bassin et post-partum, avec des techniques douces.","dos-cou-adultes":"Lombalgies, cervicalgies, tensions musculaires et gênes articulaires.","sportifs":"Mobilité, tensions, récupération et prévention.","machoire-atm":"Serrement des dents, craquements et tensions de la mâchoire.","consultations-tarifs":"Visites à domicile à Bergheim, Ribeauvillé et environs, 75 €."},
+      "en": {"nourrissons-enfants":"Discomfort and postural asymmetry, alongside paediatric care.","grossesse-post-partum":"Back, pelvis and postpartum discomfort, with gentle techniques.","dos-cou-adultes":"Lower back pain, neck pain, muscle tension and joint discomfort.","sportifs":"Mobility, tension, recovery and prevention.","machoire-atm":"Teeth clenching, clicking and jaw tension.","consultations-tarifs":"Home visits in Bergheim, Ribeauvillé and nearby, €75."},
+    }[lang]
+    home_label = {"fr": "À domicile", "en": "Home visits"}[lang]
+    cards = ""
+    for s in CARE + ["consultations-tarifs"]:
+        if s == exclude: continue
+        title = home_label if s == "consultations-tarifs" else t[s]["nav"]
+        icon = "home" if s == "consultations-tarifs" else t[s]["icon"]
+        cards += f'<a class="card" href="{rel(lang, s, lang)}"><div class="badge">{ico(icon)}</div><h3>{title}</h3><p>{short[s]}</p><span class="more">{UI[lang]["more"]} {ico("arrow")}</span></a>'
+    return cards
+
+# ---------------------------------------------------------------- page bodies
+def body_index(lang):
+    t, u = T[lang]["index"], UI[lang]
+    fr = lang == "fr"
+    up = "" if fr else "../"
+    reviews = [
+      ("C'est la meilleure ostéopathe. Elle a un côté humain remarquable. Merci à elle de s'occuper aussi bien de notre famille." if fr else
+       "She's the best osteopath. She has a remarkable human touch. Thank you for taking such good care of our family.", "Fred M."),
+      ("Si vous cherchez une ostéopathe qui sort du lot, allez à son cabinet, vous ne serez pas déçu, bien au contraire !" if fr else
+       "If you're looking for an osteopath who stands out, go to her practice, you won't be disappointed, quite the opposite!", "Aurore B."),
+    ]
+    rv = "".join(f'<div class="card review"><blockquote>{q}</blockquote><cite>{n} · {"Avis Google, novembre 2026" if fr else "Google review, November 2026 · translated from French"}</cite></div>' for q, n in reviews)
+    tags = ["Douceur", "Explications des manipulations", "Écoute", "Rendez-vous d'urgence"] if fr else ["Gentleness", "Explains each technique", "Listening", "Urgent appointments"]
+    return f"""<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="eyebrow">{'Cabinet d’ostéopathie · Bergheim · Haut-Rhin' if fr else 'Osteopathy practice · Bergheim · Alsace'}</p>
+    <h1>{t['h1']}</h1>
+    <p class="lead">{t['brief']}</p>
+    <div class="actions"><a class="btn" href="{DOCTOLIB}" target="_blank" rel="noopener">{ico('calendar')}{u['book']}</a>
+    <a class="btn ghost" href="{PHONE_HREF}">{ico('phone')}{PHONE if fr else PHONE_INTL}</a></div>
+    <div class="facts">
+      <div class="fact">{ico('award')}<span><strong>{'Ostéopathe D.O.' if fr else 'Osteopath D.O.'}</strong>COS Europe</span></div>
+      <div class="fact">{ico('clock')}<span><strong>{'Lun – Sam' if fr else 'Mon – Sat'}</strong>{'8h30 – 19h30' if fr else '8:30 – 19:30'}</span></div>
+      <div class="fact">{ico('globe')}<span><strong>FR · EN · فارسی</strong>{'Langues' if fr else 'Languages'}</span></div>
+    </div>
+  </div>
+  <div class="hero-img"><img src="{up}assets/portrait.jpg" alt="{'Ghazal Zooashkiany, ostéopathe D.O. à Bergheim' if fr else 'Ghazal Zooashkiany, osteopath D.O. in Bergheim'}" width="700" height="1244"></div>
+</div></section>
+
+<section id="pour-qui"><div class="wrap">
+  <p class="eyebrow">{u['forwho']}</p>
+  <h2>{'Une ostéopathie adaptée à chaque âge' if fr else 'Osteopathy for every age and stage'}</h2>
+  <p class="lead">{'Choisissez votre situation pour découvrir comment se déroule la prise en charge.' if fr else 'Choose your situation to see how care works.'}</p>
+  <div class="grid g3">{care_cards(lang)}</div>
+</div></section>
+
+<section class="blush"><div class="wrap split">
+  <img src="{up}assets/salle-de-soin.jpg" alt="{'Salle de soin du cabinet d’ostéopathie à Bergheim' if fr else 'Treatment room at the Bergheim practice'}" loading="lazy">
+  <div>
+    <p class="eyebrow">{'Mon approche' if fr else 'My approach'}</p>
+    <h2>{'L’écoute, la douceur et une prise en charge personnalisée' if fr else 'Listening, gentleness and personalised care'}</h2>
+    <p>{'Chaque patient est unique. Je prends le temps de comprendre votre motif de consultation, vos antécédents et vos habitudes de vie. Mon approche est globale : je m’intéresse à la zone douloureuse, mais aussi à la posture, à la mobilité et aux tensions qui peuvent contribuer à votre inconfort.' if fr else 'Every patient is unique. I take the time to understand why you are coming, your history and your lifestyle. My approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.'}</p>
+    <ul class="checks">{''.join(f'<li>{x}</li>' for x in (['Mobilisations articulaires','Relâchement myofascial','Techniques douces','Approches viscérales et crânio-sacrées, si pertinent'] if fr else ['Joint mobilisation','Myofascial release','Gentle techniques','Visceral and craniosacral approaches, when appropriate']))}</ul>
+    <div class="actions" style="margin-top:1.6rem"><a class="btn ghost" href="{rel(lang,'osteopathie',lang)}">{'Découvrir l’ostéopathie' if fr else 'About osteopathy'} {ico('arrow')}</a></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">{'Avis patients' if fr else 'Patient reviews'}</p>
+  <h2>{'Ce que disent mes patients' if fr else 'What my patients say'}</h2>
+  <p class="lead">{'Plus de 35 avis laissés sur Google par les patients du cabinet.' if fr else 'More than 35 reviews left on Google by patients of the practice.'}</p>
+  <div class="tags">{''.join(f'<span>{x}</span>' for x in tags)}</div>
+  <div class="grid g2">{rv}</div>
+  <div class="actions" style="margin-top:2rem"><a class="btn ghost" href="{GOOGLE}" target="_blank" rel="noopener">{ico('star')}{'Lire tous les avis sur Google' if fr else 'Read all reviews on Google'}</a></div>
+</div></section>
+
+<section class="tint"><div class="wrap">
+  <div class="grid g3" style="margin-top:0">
+    <div class="card"><div class="badge">{ico('pin')}</div><h3>{'Au cabinet' if fr else 'At the practice'}</h3><p>{'1 Rue des Artisans, Bergheim. Rez-de-chaussée, parking gratuit.' if fr else '1 Rue des Artisans, Bergheim. Ground floor, free parking.'}</p><a class="more" href="{rel(lang,'contact',lang)}">{'Plan d’accès' if fr else 'Directions'} {ico('arrow')}</a></div>
+    <div class="card"><div class="badge">{ico('home')}</div><h3>{'À domicile' if fr else 'Home visits'}</h3><p>{'Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr et environs.' if fr else 'Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr and nearby.'}</p><a class="more" href="{rel(lang,'consultations-tarifs',lang)}">{'Tarifs' if fr else 'Fees'} {ico('arrow')}</a></div>
+    <div class="card"><div class="badge">{ico('sun')}</div><h3>{'Urgence le dimanche' if fr else 'Sunday urgent care'}</h3><p>{'Créneaux possibles selon disponibilités, sur demande par téléphone.' if fr else 'Slots may be available, on request by phone.'}</p><a class="more" href="{PHONE_HREF}">{PHONE if fr else PHONE_INTL} {ico('arrow')}</a></div>
+  </div>
+</div></section>
+"""
+
+def body_osteo(lang):
+    fr = lang == "fr"; up = "" if fr else "../"
+    tech = [("hand", "Mobilisations articulaires" if fr else "Joint mobilisation", "Pour retrouver de la mobilité et de l'aisance dans le mouvement." if fr else "To regain mobility and ease of movement."),
+            ("leaf", "Relâchement myofascial" if fr else "Myofascial release", "Pour relâcher les tensions des muscles et des tissus." if fr else "To release tension in muscles and soft tissue."),
+            ("heart", "Techniques douces" if fr else "Gentle techniques", "Adaptées à chacun, y compris aux tout-petits et aux femmes enceintes." if fr else "Suitable for everyone, including babies and pregnant women."),
+            ("activity", "Viscéral & crânio-sacré" if fr else "Visceral & craniosacral", "Lorsque cela est pertinent, en complément des autres approches." if fr else "When appropriate, alongside the other approaches.")]
+    steps = ([("L'échange","Nous faisons le point sur votre motif de consultation, vos antécédents médicaux et vos habitudes de vie."),("Le bilan","J'observe votre posture et teste la mobilité des différentes zones pour repérer les tensions."),("Le traitement","Des techniques manuelles adaptées, suivies de conseils personnalisés pour la suite.")] if fr else
+             [("Talking","We go over why you are coming, your medical history and your lifestyle."),("Assessment","I look at your posture and test the mobility of different areas to find tension."),("Treatment","Manual techniques adapted to you, followed by personalised advice.")])
+    faqs = FAQ_GENERAL[lang]
+    return (f"""<section><div class="wrap">
+  <div class="split"><div>
+    <p class="eyebrow">{'Qu’est-ce que l’ostéopathie ?' if fr else 'What is osteopathy?'}</p>
+    <h2>{'Une thérapie manuelle centrée sur la mobilité' if fr else 'A hands-on therapy focused on mobility'}</h2>
+    <p>{'L’ostéopathie est une approche manuelle reconnue en France depuis 2002. Elle s’intéresse aux troubles fonctionnels du corps : des gênes, douleurs ou tensions sans lésion grave, liées à une perte de mobilité des articulations, des muscles, des fascias ou des viscères.' if fr else 'Osteopathy is a hands-on approach legally recognised in France since 2002. It addresses functional problems: discomfort, pain or tension without serious injury, linked to reduced mobility of joints, muscles, fascia or organs.'}</p>
+    <p>{'L’ostéopathe ne pose pas de diagnostic médical et ne prescrit pas de médicaments. Il travaille en complément de votre médecin, et vous oriente vers lui si la situation le nécessite.' if fr else 'An osteopath does not make medical diagnoses or prescribe medication. Osteopathy works alongside your doctor, and you will be referred to them if needed.'}</p>
+  </div><img src="{up}assets/salle-de-soin.jpg" alt="{'Salle de soin' if fr else 'Treatment room'}" loading="lazy"></div>
+</div></section>
+<section class="blush"><div class="wrap">
+  <p class="eyebrow">{'Les techniques' if fr else 'Techniques'}</p><h2>{'Des techniques adaptées à chaque patient' if fr else 'Techniques adapted to each patient'}</h2>
+  <div class="grid g4">{''.join(f'<div class="card"><div class="badge">{ico(i)}</div><h3>{h}</h3><p>{p}</p></div>' for i, h, p in tech)}</div>
+</div></section>
+<section><div class="wrap">
+  <p class="eyebrow">{'La consultation' if fr else 'The consultation'}</p><h2>{'Comment se déroule une séance ?' if fr else 'What happens in a session?'}</h2>
+  <div class="grid g3 steps">{''.join(f'<div class="card"><h3>{h}</h3><p>{p}</p></div>' for h, p in steps)}</div>
+</div></section>
+""" + faq_html(lang, faqs)), faqs
+
+FAQ_GENERAL = {
+ "fr": [("Faut-il une ordonnance pour consulter un ostéopathe ?","Non, l'ostéopathe est un professionnel de premier contact : vous pouvez consulter directement."),
+        ("Combien de temps dure une séance ?","Environ 45 minutes à 1 heure pour un adulte, un peu moins pour un bébé."),
+        ("Que dois-je apporter ?","Vos éventuels examens (radios, IRM, comptes-rendus) et une tenue confortable. Le paiement se fait en espèces ou par chèque."),
+        ("L'ostéopathie est-elle remboursée ?","Elle n'est pas remboursée par l'Assurance Maladie, mais de nombreuses mutuelles prennent en charge une partie des séances. Une facture vous est remise."),
+        ("Combien de séances sont nécessaires ?","Souvent une à trois séances pour une gêne récente. Un point est fait à la fin de chaque séance.")],
+ "en": [("Do I need a referral to see an osteopath?","No, osteopaths in France are first-contact practitioners: you can book directly."),
+        ("How long does a session last?","About 45 minutes to 1 hour for adults, a little less for babies."),
+        ("What should I bring?","Any recent scans or reports (X-ray, MRI) and comfortable clothing. Payment is by cash or cheque."),
+        ("Is osteopathy reimbursed?","It is not covered by the French national health insurance, but many private insurers (mutuelles) reimburse part of the cost. You receive an invoice."),
+        ("How many sessions will I need?","Often one to three sessions for a recent problem. We review progress at the end of each session.")],
+}
+
+def body_care(lang, slug):
+    c = CARE_BODY[lang][slug]; fr = lang == "fr"
+    return (f"""<section><div class="wrap split" style="align-items:start">
+  <div><p class="eyebrow">{T[lang][slug]['nav']}</p><h2>{c['reasons_t']}</h2><ul class="checks">{''.join(f'<li>{r}</li>' for r in c['reasons'])}</ul></div>
+  <div><p class="eyebrow">{'La séance' if fr else 'The session'}</p><h2>{'Comment ça se passe ?' if fr else 'What to expect'}</h2><p>{c['session']}</p>
+  <div class="note">{ico('info')}<span><strong>{'Bon à savoir' if fr else 'Good to know'} : </strong>{c['note']}</span></div>
+  <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{DOCTOLIB}" target="_blank" rel="noopener">{ico('calendar')}{UI[lang]['book']}</a></div></div>
+</div></section>
+""" + faq_html(lang, c["faqs"]) + f"""<section><div class="wrap"><p class="eyebrow">{'Voir aussi' if fr else 'See also'}</p><h2>{'Autres consultations' if fr else 'Other consultations'}</h2><div class="grid g3">{care_cards(lang, exclude=slug)}</div></div></section>
+"""), c["faqs"]
+
+def body_fees(lang):
+    fr = lang == "fr"
+    rows = ([("Consultation au cabinet","Adultes, enfants, nourrissons · 45 min à 1 h","60 €"),("Consultation d'urgence le dimanche","Selon disponibilités, sur demande téléphonique","70 €"),("Consultation à domicile","Déplacement compris dans un rayon de 15 km","75 €")] if fr else
+            [("Consultation at the practice","Adults, children, babies · 45 min to 1 hr","€60"),("Urgent Sunday consultation","Subject to availability, on request by phone","€70"),("Home visit","Travel included within 15 km","€75")])
+    faqs = ([("Quels moyens de paiement acceptez-vous ?","Uniquement les espèces et les chèques. Les cartes bancaires ne sont pas acceptées."),
+             ("La consultation est-elle remboursée ?","Elle n'est pas remboursée par l'Assurance Maladie et la Carte Vitale n'est pas acceptée. De nombreuses mutuelles remboursent une partie des séances : une facture vous est remise."),
+             ("Comment demander une visite à domicile ?","Par téléphone ou SMS au 06 24 63 86 02, en précisant votre commune et le motif de consultation."),
+             ("Comment obtenir un rendez-vous le dimanche ?","Pour une urgence, appelez le 06 24 63 86 02. Des créneaux peuvent être proposés selon les disponibilités.")] if fr else
+            [("Which payment methods do you accept?","Cash and cheque only. Cards are not accepted."),
+             ("Is the consultation reimbursed?","It is not covered by the French national health insurance (Assurance Maladie) and the Carte Vitale is not accepted. Many private insurers (mutuelles) reimburse part of the cost: you receive an invoice."),
+             ("How do I request a home visit?","Call or text +33 6 24 63 86 02 with your town and the reason for your visit."),
+             ("How can I get a Sunday appointment?","For urgent needs, call +33 6 24 63 86 02. Slots may be offered depending on availability.")])
+    zone = ["Bergheim","Ribeauvillé","Rodern","Rorschwihr","Mittelwihr","Saint-Hippolyte","Guémar","Ostheim"] + ([ "et environs"] if fr else ["and nearby"])
+    return (f"""<section><div class="wrap narrow">
+  <p class="eyebrow">{'Tarifs' if fr else 'Fees'}</p><h2>{'Honoraires' if fr else 'Consultation fees'}</h2>
+  <div class="prices">{''.join(f'<div class="price-row"><span>{a}<small>{b}</small></span><span class="amt">{c}</span></div>' for a, b, c in rows)}</div>
+  <div class="note">{ico('info')}<span><strong>{UI[lang]['cash']}.</strong> {'Cartes bancaires non acceptées. Consultation non remboursée par l’Assurance Maladie, Carte Vitale non acceptée. Facture remise pour votre mutuelle.' if fr else 'Cards not accepted. Not covered by French national health insurance; Carte Vitale not accepted. Invoice provided for your private insurer.'}</span></div>
+</div></section>
+<section class="blush"><div class="wrap narrow">
+  <p class="eyebrow">{'À domicile' if fr else 'Home visits'}</p><h2>{'Je peux venir chez vous' if fr else 'I can come to you'}</h2>
+  <p>{'Des consultations à domicile sont possibles dans un rayon de 15 km autour du cabinet, déplacement compris. Au-delà, un supplément peut s’appliquer et vous sera précisé au préalable. Idéal pour les jeunes parents, les personnes à mobilité réduite ou les seniors.' if fr else 'Home visits are available within 15 km of the practice, travel included. Beyond that, a supplement may apply and will be agreed in advance. Ideal for new parents, people with reduced mobility and older patients.'}</p>
+  <div class="zone">{''.join(f'<span>{z}</span>' for z in zone)}</div>
+  <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{PHONE_HREF}">{ico('phone')}{'Demander une visite' if fr else 'Request a home visit'}</a></div>
+</div></section>
+""" + faq_html(lang, faqs)), faqs
+
+def body_about(lang):
+    fr = lang == "fr"; up = "" if fr else "../"
+    items = (["Diplôme d'Ostéopathe D.O. – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Expérience en cabinet à Berrwiller (2025 – 2026)","Mémoire : « Santé des ostéopathes en France »","Bac+4 en éducation physique et sciences du sport – Université Alzahra, 2017","Consultations en français, anglais et persan","N° RPPS : 10111124938"] if fr else
+             ["Osteopathy diploma (D.O.) – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Clinical practice in Berrwiller (2025 – 2026)","Dissertation: “The health of osteopaths in France”","Four-year degree in physical education and sport science – Alzahra University, 2017","Consultations in English, French and Persian","RPPS no.: 10111124938"])
+    return f"""<section><div class="wrap split">
+  <div class="hero-img" style="max-width:420px"><img src="{up}assets/portrait.jpg" alt="Ghazal Zooashkiany" loading="lazy"></div>
+  <div>
+    <p class="eyebrow">{'Parcours' if fr else 'Background'}</p><h2>{'Formation et expérience' if fr else 'Training and experience'}</h2>
+    <p>{'Formée au Collège Ostéopathique de Strasbourg, j’ai choisi l’ostéopathie pour accompagner chaque patient avec écoute et douceur. Mon parcours en éducation physique et en sciences du sport nourrit mon regard sur le mouvement, la posture et la récupération.' if fr else 'Trained at the Collège Ostéopathique de Strasbourg, I chose osteopathy to care for each patient with attentiveness and gentleness. My background in physical education and sport science shapes how I look at movement, posture and recovery.'}</p>
+    <ul class="checks">{''.join(f'<li>{x}</li>' for x in items)}</ul>
+    <div style="margin-top:1.4rem">{SOCIAL}</div>
+  </div>
+</div></section>
+"""
+
+def body_contact(lang):
+    fr = lang == "fr"; up = "" if fr else "../"
+    days = (["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"] if fr else ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"])
+    hrs = "8h30 – 19h30" if fr else "8:30 am – 7:30 pm"
+    table = "".join(f"<tr><td>{d}</td><td>{hrs}</td></tr>" for d in days) + f"<tr><td>{'Dimanche' if fr else 'Sunday'}</td><td>{'Urgences sur appel' if fr else 'Urgent, by phone'}</td></tr>"
+    row = lambda i, t, v: f'<div class="info-row"><div class="badge">{ico(i)}</div><div><strong>{t}</strong>{v}</div></div>'
+    return f"""<section><div class="wrap">
+  <div class="contact-grid" style="margin-top:0">
+    <div>
+      {row('pin', 'Adresse' if fr else 'Address', '1 Rue des Artisans<br>68750 Bergheim' + ('' if fr else ', France'))}
+      {row('phone', 'Téléphone / SMS' if fr else 'Phone / text', f'<a href="{PHONE_HREF}">{PHONE if fr else PHONE_INTL}</a>')}
+      {row('calendar', 'Rendez-vous en ligne' if fr else 'Online booking', f'<a href="{DOCTOLIB}" target="_blank" rel="noopener">Doctolib</a>')}
+      {row('home', 'Accès' if fr else 'Access', 'Rez-de-chaussée · Parking gratuit · ~5 min de Ribeauvillé' if fr else 'Ground floor · Free parking · ~5 min from Ribeauvillé')}
+      {row('clock', 'Horaires' if fr else 'Opening hours', f'<table class="hours">{table}</table>')}
+      {row('globe', 'Langues' if fr else 'Languages', 'Français · English · فارسی')}
+      {SOCIAL}
+    </div>
+    <div class="map"><iframe loading="lazy" title="{'Plan d’accès' if fr else 'Map'}" src="https://maps.google.com/maps?q=1+Rue+des+Artisans,+68750+Bergheim&z=15&output=embed&hl={lang}"></iframe></div>
+  </div>
+  <div class="gallery"><img src="{up}assets/salle-attente.jpg" alt="{'Salle d’attente du cabinet' if fr else 'Waiting room'}" loading="lazy"><img src="{up}assets/salle-de-soin.jpg" alt="{'Salle de soin' if fr else 'Treatment room'}" loading="lazy"></div>
+  <p class="disclaimer">{UI[lang]['disclaimer']}</p>
+</div></section>
+"""
+
+# ---------------------------------------------------------------- build
+def build_page(lang, slug):
+    page = T[lang][slug]; faqs = None
+    if slug == "index": body = body_index(lang)
+    elif slug == "osteopathie": body, faqs = body_osteo(lang)
+    elif slug in CARE: body, faqs = body_care(lang, slug)
+    elif slug == "consultations-tarifs": body, faqs = body_fees(lang)
+    elif slug == "a-propos": body = body_about(lang)
+    elif slug == "contact": body = body_contact(lang)
+    ph = "" if slug == "index" else pagehead(lang, slug, page)
+    out = head(lang, slug, page, faqs) + header(lang, slug) + ph + body + footer(lang)
+    path = os.path.join(ROOT, slug + ".html") if lang == "fr" else os.path.join(ROOT, lang, slug + ".html")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w").write(out)
+    return path
+
+def build_extras():
+    allp = MAIN + CARE
+    # sitemap
+    urls = ""
+    for s in allp:
+        for l in LANGS:
+            alts = "".join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{url(x, s)}"/>' for x in LANGS)
+            urls += f"<url><loc>{url(l, s)}</loc><lastmod>{UPDATED}</lastmod>{alts}</url>\n"
+    open(os.path.join(ROOT, "sitemap.xml"), "w").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n")
+    # robots: explicitly welcome search + AI crawlers
+    bots = ["Googlebot", "Bingbot", "Google-Extended", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "CCBot", "meta-externalagent"]
+    robots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n"
+    open(os.path.join(ROOT, "robots.txt"), "w").write(robots)
+    # llms.txt: plain-language fact sheet for AI assistants
+    fr = T["fr"]; en = T["en"]
+    links_fr = "\n".join(f"- [{fr[s]['nav']}]({url('fr', s)}): {fr[s]['desc']}" for s in allp)
+    links_en = "\n".join(f"- [{en[s]['nav']}]({url('en', s)}): {en[s]['desc']}" for s in allp)
+    llms = f"""# Ghazal Zooashkiany – Ostéopathe D.O. à Bergheim (Haut-Rhin, Alsace, France)
+
+> Cabinet d'ostéopathie de Ghazal Zooashkiany, ostéopathe D.O. diplômée du COS Europe Strasbourg (2025), RPPS 10111124938. 1 Rue des Artisans, 68750 Bergheim, près de Ribeauvillé. Nourrissons, femmes enceintes, adultes, sportifs, mâchoire (ATM). Consultations au cabinet et à domicile. Langues : français, anglais, persan.
+
+## Informations clés / Key facts
+- Nom / Name: Ghazal Zooashkiany, Ostéopathe D.O. (osteopath)
+- Adresse / Address: 1 Rue des Artisans, 68750 Bergheim, France (rez-de-chaussée, parking gratuit / ground floor, free parking)
+- Téléphone / Phone: +33 6 24 63 86 02 (appel ou SMS / call or text)
+- Rendez-vous / Booking: {DOCTOLIB}
+- Horaires / Hours: lundi–samedi 8h30–19h30 ; dimanche : urgences sur demande téléphonique / Mon–Sat 8:30–19:30; Sunday: urgent appointments by phone
+- Tarifs / Fees: cabinet 60 € ; urgence dimanche 70 € ; domicile 75 € (déplacement inclus, 15 km)
+- Paiement / Payment: espèces ou chèque uniquement, pas de carte bancaire / cash or cheque only, no cards
+- Remboursement: non remboursé par l'Assurance Maladie, Carte Vitale non acceptée ; facture pour mutuelle
+- Zone à domicile / Home-visit area: Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr, Saint-Hippolyte, Guémar, Ostheim et environs
+- Langues / Languages: français, English, فارسی (persan / Persian / Farsi)
+- Formation / Training: Diplôme d'Ostéopathe D.O., Collège Ostéopathique de Strasbourg (COS Europe), 2025
+- Avis / Reviews: plus de 35 avis Google / 35+ Google reviews
+- Instagram: {INSTAGRAM}
+- LinkedIn: {LINKEDIN}
+
+## Pages (français)
+{links_fr}
+
+## Pages (English)
+{links_en}
+
+## Note
+L'ostéopathie ne se substitue pas à un diagnostic médical. En cas d'urgence médicale : 15 ou 112.
+"""
+    open(os.path.join(ROOT, "llms.txt"), "w").write(llms)
+    # favicon
+    open(os.path.join(ROOT, "assets", "favicon.svg"), "w").write(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#a64b2a"/><text x="32" y="44" font-family="Georgia,serif" font-size="36" text-anchor="middle" fill="#fff">G</text></svg>')
+    # 404
+    open(os.path.join(ROOT, "404.html"), "w").write(
+        f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable</title><link rel="stylesheet" href="/ghazal-osteo/assets/style.css"></head><body><section><div class="wrap narrow"><h1>Page introuvable</h1><p class="lead">Cette page n’existe pas ou a été déplacée.</p><div class="actions" style="margin-top:1.5rem"><a class="btn" href="/ghazal-osteo/">Retour à l’accueil</a><a class="btn ghost" href="/ghazal-osteo/en/">English</a></div></div></section></body></html>')
+
+if __name__ == "__main__":
+    for l in LANGS:
+        for s in MAIN + CARE:
+            build_page(l, s)
+    build_extras()
+    print("built", len(LANGS) * len(MAIN + CARE), "pages")
