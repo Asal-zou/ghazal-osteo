@@ -309,6 +309,7 @@ CARE_BODY = {
 
 # ---------------------------------------------------------------- Persian
 from fa_content import FA, UI_FA, T_FA, CARE_FA, FAQ_GENERAL_FA, APPROACH_FA, WHATIS_FA
+from reviews_data import REVIEWS, MONTHS
 UI["fa"], T["fa"], CARE_BODY["fa"] = UI_FA, T_FA, CARE_FA
 
 # ---------------------------------------------------------------- local page (Ribeauvillé)
@@ -550,12 +551,12 @@ def body_index(lang):
     t, u = T[lang]["index"], UI[lang]
     fr = lang == "fr"
     up = "" if fr else "../"
-    reviews = [
-      (L("C'est la meilleure ostéopathe. Elle a un côté humain remarquable. Merci à elle de s'occuper aussi bien de notre famille.", "She's the best osteopath. She has a remarkable human touch. Thank you for taking such good care of our family."), "Fred M.", L("novembre 2026", "November 2026")),
-      (L("Si vous cherchez une ostéopathe qui sort du lot, allez à son cabinet, vous ne serez pas déçu, bien au contraire !", "If you're looking for an osteopath who stands out, go to her practice, you won't be disappointed, quite the opposite!"), "Aurore B.", L("novembre 2026", "November 2026")),
-      (L("Mme Ashkiany est très consciencieuse et très à l'écoute de ses patients, je la recommande chaudement.", "Ms. Ashkiany is very conscientious and really listens to her patients. I highly recommend her."), "Claire B.", L("octobre 2026", "October 2026")),
-    ]
-    rv = "".join(f'<div class="card review"><div class="rv-stars" aria-label="5/5">★★★★★</div><blockquote dir="auto">{q}</blockquote><cite>{GOOGLE_G}<bdi>{n}</bdi> · {d}</cite></div>' for q, n, d in reviews)
+    li = {"fr": 0, "en": 1}.get(lang, 2)
+    note = {"fr": "", "en": " · translated from French", "fa": " · ترجمه از فرانسوی"}[lang]
+    rv = "".join(
+        f'<div class="card review"><div class="rv-stars" aria-label="5/5">★★★★★</div><blockquote dir="auto">{esc(r[lang])}</blockquote>'
+        f'<cite>{GOOGLE_G}<bdi>{r["name"]}</bdi> · {MONTHS[r["month"]][li]}{note}</cite></div>'
+        for r in REVIEWS if r[lang])
     tags = L(["Douceur", "Explications des manipulations", "Écoute active", "Rendez-vous d'urgence"], ["Gentleness", "Explains each technique", "Active listening", "Urgent appointments"])
     return f"""<section class="hero"><div class="wrap hero-grid">
   <div>
@@ -702,7 +703,7 @@ def body_fees(lang):
   <div class="note">{ico('info')}<span><strong>{UI[lang]['cash']}.</strong> {L('Cartes bancaires non acceptées. Consultation non remboursée par l’Assurance Maladie, Carte Vitale non acceptée. Facture remise pour votre mutuelle.', 'Cards not accepted. Not covered by French national health insurance; Carte Vitale not accepted. Invoice provided for your private insurer.')}</span></div>
 </div></section>
 <section class="blush"><div class="wrap narrow">
-  <p class="eyebrow">{L('À domicile', 'Home visits')}</p><h2>{L('Elle peut venir chez vous', 'Ghazal can come to you')}</h2>
+  <p class="eyebrow">{L('À domicile', 'Home visits')}</p><h2>{L('Ghazal peut venir chez vous', 'Ghazal can come to you')}</h2>
   <p>{L('Des consultations à domicile sont possibles dans un rayon de 15 km autour du cabinet, déplacement compris. Au-delà, un supplément peut s’appliquer et vous sera précisé au préalable. Idéal pour les jeunes parents, les personnes à mobilité réduite ou les seniors.', 'Home visits are available within 15 km of the practice, travel included. Beyond that, a supplement may apply and will be agreed in advance. Ideal for new parents, people with reduced mobility and older patients.')}</p>
   <div class="zone">{''.join(f'<span>{z}</span>' for z in zone)}</div>
   <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{PHONE_HREF}">{ico('phone')}{L('Demander une visite', 'Request a home visit')}</a></div>

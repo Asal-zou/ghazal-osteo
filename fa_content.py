@@ -67,7 +67,7 @@ FA = {
  "Home visits in Bergheim, Ribeauvillé and nearby, €75.": "ویزیت در منزل در برگهایم، ریبوویله و اطراف، ۷۵ یورو.",
  "How can I get a Sunday appointment?": "چطور برای یکشنبه وقت بگیرم؟",
  "How do I request a home visit?": "چطور درخواست ویزیت در منزل بدهم؟",
- "Ghazal can come to you": "او می‌تواند به منزل شما بیاید",
+ "Ghazal can come to you": "غزل می‌تواند به منزل شما بیاید",
  "Ghazal looks at your posture and tests the mobility of different areas to find tension.": "او وضعیت بدن شما را بررسی و تحرک نواحی مختلف را آزمایش می‌کند تا نقاط تنش را پیدا کند.",
  "Is the consultation reimbursed?": "آیا هزینهٔ ویزیت بازپرداخت می‌شود؟",
  "It is not covered by the French national health insurance (Assurance Maladie) and the Carte Vitale is not accepted. Many private insurers (mutuelles) will reimburse part of the cost: you will receive an invoice.": "بیمهٔ درمانی دولتی فرانسه (Assurance Maladie) آن را پوشش نمی‌دهد و کارت ویتال پذیرفته نمی‌شود. بسیاری از بیمه‌های تکمیلی (mutuelle) بخشی از هزینه را بازپرداخت می‌کنند و صورتحساب به شما داده می‌شود.",
