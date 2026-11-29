@@ -739,7 +739,6 @@ def body_contact(lang):
       {row('home', L('Accès', 'Access'), L('Rez-de-chaussée · Parking gratuit · À moins d’1 km de Ribeauvillé (68150)', 'Street level · Free parking · Less than 1 km from Ribeauvillé (68150)'))}
       {row('clock', L('Horaires', 'Opening hours'), f'<table class="hours">{table}</table>{hours_note}')}
       {row('globe', L('Langues', 'Languages'), 'Français · English · فارسی')}
-      {SOCIAL}
     </div>
     <div class="map"><iframe loading="lazy" title="{L('Plan d’accès', 'Map')}" src="https://maps.google.com/maps?q=1+Rue+des+Artisans,+68750+Bergheim&z=15&output=embed&hl={lang}"></iframe></div>
   </div>
