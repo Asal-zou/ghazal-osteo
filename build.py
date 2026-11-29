@@ -328,7 +328,7 @@ def business_ld():
 
 def person_ld():
     return {
-      "@type": "Person", "@id": BASE + "#ghazal", "name": "Ghazal Zooashkiany",
+      "@type": "Person", "@id": BASE + "#ghazal", "name": "Ghazal Zooashkiany", "alternateName": "غزل زوآشکیانی",
       "jobTitle": "Ostéopathe D.O.", "image": BASE + "assets/portrait.jpg",
       "worksFor": {"@id": BASE + "#cabinet"}, "knowsLanguage": ["fr", "en", "fa"],
       "alumniOf": {"@type": "EducationalOrganization", "name": "Collège Ostéopathique de Strasbourg (COS Europe)"},

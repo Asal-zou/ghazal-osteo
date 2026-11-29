@@ -43,11 +43,11 @@
 - [Jaw (TMJ)](https://asal-zou.github.io/ghazal-osteo/en/machoire-atm.html): Temporomandibular joint (TMJ) tension and discomfort: osteopathy in Bergheim, near Ribeauvillé. English-speaking osteopath D.O.
 
 ## صفحات (فارسی / Persian)
-- [خانه](https://asal-zou.github.io/ghazal-osteo/fa/): غزل زوعاشقیانی، استئوپات D.O. فارسی‌زبان در برگهایم، آلزاس فرانسه، نزدیک ریبوویله و کلمار. نوزادان، دوران بارداری، بزرگسالان، ورزشکاران. ویزیت در مطب و در منزل.
-- [استئوپاتی](https://asal-zou.github.io/ghazal-osteo/fa/osteopathie.html): استئوپاتی چیست، چه تکنیک‌هایی به کار می‌رود و یک جلسهٔ درمان نزد غزل زوعاشقیانی، استئوپات D.O. در برگهایم، چگونه پیش می‌رود.
+- [خانه](https://asal-zou.github.io/ghazal-osteo/fa/): غزل زوآشکیانی، استئوپات D.O. فارسی‌زبان در برگهایم، آلزاس فرانسه، نزدیک ریبوویله و کلمار. نوزادان، دوران بارداری، بزرگسالان، ورزشکاران. ویزیت در مطب و در منزل.
+- [استئوپاتی](https://asal-zou.github.io/ghazal-osteo/fa/osteopathie.html): استئوپاتی چیست، چه تکنیک‌هایی به کار می‌رود و یک جلسهٔ درمان نزد غزل زوآشکیانی، استئوپات D.O. در برگهایم، چگونه پیش می‌رود.
 - [ویزیت و هزینه‌ها](https://asal-zou.github.io/ghazal-osteo/fa/consultations-tarifs.html): هزینه‌ها: ۶۰ یورو در مطب، ۷۰ یورو ویزیت فوری یکشنبه، ۷۵ یورو در منزل (برگهایم، ریبوویله، رودرن، رورشویر، میتل‌ویر). پرداخت نقدی یا با چک.
-- [دربارهٔ من](https://asal-zou.github.io/ghazal-osteo/fa/a-propos.html): غزل زوعاشقیانی، استئوپات D.O. فارغ‌التحصیل COS Europe استراسبورگ (۲۰۲۵)، شمارهٔ RPPS 10111124938. ویزیت به زبان فارسی، فرانسوی و انگلیسی در برگهایم.
-- [تماس](https://asal-zou.github.io/ghazal-osteo/fa/contact.html): مطب استئوپاتی غزل زوعاشقیانی: 1 Rue des Artisans, 68750 Bergheim، فرانسه. تلفن ‎+33 6 24 63 86 02. دوشنبه تا شنبه ۸:۳۰ تا ۱۹:۳۰. طبقه همکف، پارکینگ رایگان.
+- [دربارهٔ من](https://asal-zou.github.io/ghazal-osteo/fa/a-propos.html): غزل زوآشکیانی، استئوپات D.O. فارغ‌التحصیل COS Europe استراسبورگ (۲۰۲۵)، شمارهٔ RPPS 10111124938. ویزیت به زبان فارسی، فرانسوی و انگلیسی در برگهایم.
+- [تماس](https://asal-zou.github.io/ghazal-osteo/fa/contact.html): مطب استئوپاتی غزل زوآشکیانی: 1 Rue des Artisans, 68750 Bergheim، فرانسه. تلفن ‎+33 6 24 63 86 02. دوشنبه تا شنبه ۸:۳۰ تا ۱۹:۳۰. طبقه همکف، پارکینگ رایگان.
 - [نوزادان و کودکان](https://asal-zou.github.io/ghazal-osteo/fa/nourrissons-enfants.html): استئوپاتی ملایم برای نوزادان و کودکان در برگهایم: ناراحتی و عدم تقارن وضعیتی، در کنار مراقبت پزشک اطفال. استئوپات فارسی‌زبان.
 - [بارداری و پس از زایمان](https://asal-zou.github.io/ghazal-osteo/fa/grossesse-post-partum.html): استئوپاتی در دوران بارداری و پس از زایمان در برگهایم: ناراحتی کمر، لگن و عضلانی‌اسکلتی. استئوپات فارسی‌زبان.
 - [کمر، گردن و گرفتگی](https://asal-zou.github.io/ghazal-osteo/fa/dos-cou-adultes.html): کمردرد، گردن‌درد، گرفتگی عضلات و ناراحتی مفاصل: استئوپاتی در برگهایم، نزدیک ریبوویله و کلمار. استئوپات فارسی‌زبان.
