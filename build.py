@@ -676,6 +676,10 @@ def build_page(lang, slug):
     return path
 
 def build_extras():
+    # keep the hand-written legal page on the current stylesheet version
+    import re
+    lp = os.path.join(ROOT, "mentions-legales.html")
+    open(lp, "w").write(re.sub(r"style\.css(\?v=[a-f0-9]+)?\"", f"style.css?v={CSSV}\"", open(lp).read()))
     allp = MAIN + CARE
     # sitemap
     urls = ""
