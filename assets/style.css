@@ -176,7 +176,7 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
 .fbottom{border-top:1px solid #4a3026;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.84rem;color:#bfa79a}
 .disclaimer{font-size:.84rem;color:var(--muted);margin-top:2rem}
 
-@media (max-width:980px){
+@media (max-width:1180px){
   .burger{display:block}
   .menu{display:none;position:absolute;top:76px;left:0;right:0;background:var(--sand-50);flex-direction:column;align-items:stretch;padding:12px 20px 20px;border-bottom:1px solid var(--line);max-height:calc(100vh - 112px);overflow:auto}
   .menu.open{display:flex}
@@ -212,7 +212,7 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
 [dir=rtl] .menu .btn{margin-left:0;margin-right:8px}
 [dir=rtl] table.hours td:last-child{text-align:left}
 [dir=rtl] .ico-arrow{transform:scaleX(-1)}
-@media (max-width:980px){
+@media (max-width:1180px){
   [dir=rtl] .sub{padding:0 14px 0 0}
   [dir=rtl] .menu .btn,[dir=rtl] .lang{margin:8px 0 0}
 }
@@ -225,3 +225,14 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
 .facts li{display:flex;align-items:center;gap:9px;font-size:.9rem;font-weight:500;color:var(--terra-800)}
 .facts .ico{width:18px;height:18px;color:var(--terra-600)}
 @media (max-width:640px){.intro{font-size:1.05rem}.facts{gap:10px 20px}}
+
+/* desktop nav: keep every item on one line */
+.logo{flex:none}
+.menu a.link,.menu .btn,.lang{white-space:nowrap}
+.menu .btn{line-height:1.2}
+@media (min-width:1181px) and (max-width:1320px){
+  .menu{gap:2px}
+  .menu a.link{padding:8px 9px;font-size:.9rem}
+  .lang{padding:6px 10px}
+  .menu .btn{padding:10px 16px}
+}
