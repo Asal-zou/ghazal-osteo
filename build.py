@@ -16,6 +16,8 @@ GOOGLE_G = ('<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fi
             '<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>'
             '<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>'
             '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>')
+PLACES_KEY = ""   # Google Maps Platform browser key, restricted to this site
+PLACE_ID = ""     # Google place id of the practice
 REVIEW_URL = "https://g.page/r/Ca5F2pCWCbW5EBM/review"
 GOOGLE = "https://www.google.com/maps/search/?api=1&query=Ghazal+Zooashkiany+ost%C3%A9opathe+Bergheim"
 PHONE, PHONE_INTL, PHONE_HREF = "06 24 63 86 02", "+33 6 24 63 86 02", "tel:+33624638602"
@@ -164,12 +166,12 @@ T["en"] = {
    title="Ghazal Zooashkiany – English-speaking Osteopath D.O. in Bergheim, near Ribeauvillé",
    desc="Ghazal Zooashkiany, English-speaking osteopath D.O. in Bergheim (Alsace), less than 1 km from Ribeauvillé (68150), near Colmar. Babies, pregnancy, adults, athletes, jaw. Practice and home visits.",
    h1="English-speaking osteopath in Bergheim, Alsace",
-   brief="Ghazal Zooashkiany is an osteopath D.O., trained at COS Europe Strasbourg, practicing at 1 Rue des Artisans in Bergheim (68750), near Ribeauvillé. She sees babies, pregnant women, adults and athletes, Monday to Friday 9 am to 7 pm and Saturday 9 am to 12 pm, and offers home visits nearby. Consultations in English, French and Persian."),
+   brief="Ghazal Zooashkiany is an osteopath D.O., trained at COS Europe Strasbourg, practicing at 1 Rue des Artisans in Bergheim (68750), near Ribeauvillé. Ghazal sees babies, pregnant women, adults and athletes, Monday to Friday 9 am to 7 pm and Saturday 9 am to 12 pm, and offers home visits nearby. Consultations in English, French and Persian."),
  "osteopathie": dict(nav="Osteopathy", icon="hand",
    title="Osteopathy: approach and what happens in a session – Ghazal Zooashkiany, Bergheim",
    desc="What osteopathy is, which techniques are used and what to expect in a session with Ghazal Zooashkiany, osteopath D.O. in Bergheim, Alsace.",
    h1="Osteopathy: a gentle, whole-body approach",
-   brief="Osteopathy is a hands-on approach that aims to improve the body's mobility and ease functional discomfort. At the Bergheim practice, Ghazal Zooashkiany combines joint mobilization, myofascial release, gentle techniques and, when appropriate, visceral and craniosacral approaches. A session lasts about 45 minutes to 1 hour."),
+   brief="Osteopathy is a hands-on approach that aims to improve the body's mobility and ease functional discomfort. At the Bergheim practice, Ghazal combines joint mobilization, myofascial release, gentle techniques and, when appropriate, visceral and craniosacral approaches. A session lasts about 45 minutes to 1 hour."),
  "nourrissons-enfants": dict(nav="Babies & children", icon="baby",
    title="Osteopath for babies and children in Bergheim – Ghazal Zooashkiany",
    desc="Gentle osteopathy for babies and children in Bergheim, near Ribeauvillé: discomfort and postural asymmetry, alongside pediatric care. English-speaking osteopath D.O.",
@@ -204,7 +206,7 @@ T["en"] = {
    title="About Ghazal Zooashkiany, osteopath D.O. in Bergheim",
    desc="Ghazal Zooashkiany, osteopath D.O. trained at COS Europe Strasbourg (2025), RPPS 10111124938. Consultations in English, French and Persian in Bergheim, Alsace.",
    h1="Ghazal Zooashkiany, osteopath D.O.",
-   brief="Ghazal Zooashkiany is an osteopath D.O., trained at the Collège Ostéopathique de Strasbourg. She practices in Bergheim (Haut-Rhin, Alsace) and consults in English, French and Persian. Her approach is built on listening, gentleness and personalized care."),
+   brief="Ghazal Zooashkiany is an osteopath D.O., trained at the Collège Ostéopathique de Strasbourg. Ghazal practices in Bergheim (Haut-Rhin, Alsace) and consults in English, French and Persian. Her approach is built on listening, gentleness and personalized care."),
  "contact": dict(nav="Contact", icon="pin",
    title="Contact and directions – Osteopathy practice, 1 Rue des Artisans, Bergheim",
    desc="Ghazal Zooashkiany's osteopathy practice: 1 Rue des Artisans, 68750 Bergheim, France. Tel. +33 6 24 63 86 02. Mon–Fri 9 am–7 pm, Sat 9 am–12 pm. Street level, free parking.",
@@ -245,7 +247,7 @@ CARE_BODY = {
     reasons_t="Pour quels motifs ?",
     reasons=["Tensions et raideurs liées à l'entraînement","Accompagnement de la mobilité articulaire","Récupération après une compétition ou un effort long","Prévention et préparation d'une saison","Gênes après une entorse ou un faux mouvement, une fois le diagnostic médical posé"],
     session="La séance tient compte de votre sport, de votre volume d'entraînement et de vos objectifs. Le bilan porte sur la posture et les chaînes de mouvement, puis le traitement vise à améliorer la mobilité et à relâcher les tensions.",
-    extra=("Une ostéopathe formée au sport","Ghazal Zooashkiany est titulaire d'un Bac +4 en éducation physique et entraînement sportif, avec une spécialisation en musculation et en natation. Elle connaît de l'intérieur les contraintes de l'entraînement, de la préparation et de la récupération."),
+    extra=("Une ostéopathe formée au sport","Ghazal est titulaire d'un Bac +4 en éducation physique et entraînement sportif, avec une spécialisation en musculation et en natation. Elle connaît de l'intérieur les contraintes de l'entraînement, de la préparation et de la récupération."),
     note="Après un traumatisme (chute, choc, entorse importante), un avis médical et, si besoin, une imagerie sont nécessaires avant de consulter un ostéopathe.",
     faqs=[("Quand consulter par rapport à une compétition ?","De préférence quelques jours avant ou après, plutôt que la veille."),
           ("Faut-il arrêter le sport après une séance ?","Une activité douce est possible le jour même ; l'effort intense est à reprendre le lendemain."),
@@ -289,7 +291,7 @@ CARE_BODY = {
     reasons_t="Common reasons",
     reasons=["Tension and stiffness from training","Support for joint mobility","Recovery after competition or long efforts","Prevention and season preparation","Discomfort after a sprain or awkward movement, once diagnosed by a doctor"],
     session="In your session Ghazal will take into account your sport, training load and goals. The assessment looks at posture and movement patterns, then treatment aims to improve mobility and release tension.",
-    extra=("An osteopath with a sports background","Ghazal Zooashkiany holds a four-year degree (Bac +4) in physical education and sports training, specializing in strength training and swimming. She understands the demands of training, preparation and recovery from the inside."),
+    extra=("An osteopath with a sports background","Ghazal holds a four-year degree (Bac +4) in physical education and sports training, specializing in strength training and swimming. She understands the demands of training, preparation and recovery from the inside."),
     note="After an injury (fall, impact, severe sprain), a medical opinion and any necessary imaging are needed before seeing an osteopath.",
     faqs=[("When should I come relative to a competition?","Ideally a few days before or after, rather than the day before."),
           ("Should I stop training after a session?","Light activity is fine the same day; resume intense training the next day."),
@@ -478,7 +480,7 @@ def header(lang, slug):
 <main>
 """
 
-def footer(lang):
+def footer(lang, slug=None):
     u, t = UI[lang], T[lang]
     up = "" if lang == "fr" else "../"
     pages = "".join(f'<li><a href="{rel(lang, s, lang)}">{t[s]["nav"]}</a></li>' for s in MAIN)
@@ -498,6 +500,7 @@ def footer(lang):
   </div>
   <div class="fbottom"><span>© {UPDATED[:4]} Ghazal Zooashkiany – {u['tagline']}</span><a href="{up}mentions-legales.html">{u['legal']}</a></div>
 </div></footer>
+{'<script src="' + up + 'assets/reviews.js" defer></script>' if slug == 'index' else ''}
 <script>document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.menu').classList.remove('open')))</script>
 </body>
 </html>
@@ -548,10 +551,11 @@ def body_index(lang):
     fr = lang == "fr"
     up = "" if fr else "../"
     reviews = [
-      (L("C'est la meilleure ostéopathe. Elle a un côté humain remarquable. Merci à elle de s'occuper aussi bien de notre famille.", "She's the best osteopath. She has a remarkable human touch. Thank you for taking such good care of our family."), "Fred M."),
-      (L("Si vous cherchez une ostéopathe qui sort du lot, allez à son cabinet, vous ne serez pas déçu, bien au contraire !", "If you're looking for an osteopath who stands out, go to her practice, you won't be disappointed, quite the opposite!"), "Aurore B."),
+      (L("C'est la meilleure ostéopathe. Elle a un côté humain remarquable. Merci à elle de s'occuper aussi bien de notre famille.", "She's the best osteopath. She has a remarkable human touch. Thank you for taking such good care of our family."), "Fred M.", L("novembre 2026", "November 2026")),
+      (L("Si vous cherchez une ostéopathe qui sort du lot, allez à son cabinet, vous ne serez pas déçu, bien au contraire !", "If you're looking for an osteopath who stands out, go to her practice, you won't be disappointed, quite the opposite!"), "Aurore B.", L("novembre 2026", "November 2026")),
+      (L("Mme Ashkiany est très consciencieuse et très à l'écoute de ses patients, je la recommande chaudement.", "Ms. Ashkiany is very conscientious and really listens to her patients. I highly recommend her."), "Claire B.", L("octobre 2026", "October 2026")),
     ]
-    rv = "".join(f'<div class="card review"><blockquote>{q}</blockquote><cite>{GOOGLE_G}{n} · {L("Avis Google, novembre 2026", "Google review, November 2026 · translated from French")}</cite></div>' for q, n in reviews)
+    rv = "".join(f'<div class="card review"><div class="rv-stars" aria-label="5/5">★★★★★</div><blockquote dir="auto">{q}</blockquote><cite>{GOOGLE_G}<bdi>{n}</bdi> · {d}</cite></div>' for q, n, d in reviews)
     tags = L(["Douceur", "Explications des manipulations", "Écoute active", "Rendez-vous d'urgence"], ["Gentleness", "Explains each technique", "Active listening", "Urgent appointments"])
     return f"""<section class="hero"><div class="wrap hero-grid">
   <div>
@@ -589,14 +593,19 @@ def body_index(lang):
 <section><div class="wrap">
   {'' if lang == 'fa' else f'<p class="eyebrow">{L("Avis patients", "Patient reviews")}</p>'}
   <h2>{L('Ce que disent ses patients', "What Ghazal's patients say")}</h2>
-  <p class="lead">{L('Plus de 35 avis laissés sur Google par les patients du cabinet.', 'More than 35 reviews left on Google by patients of the practice.')}</p>
+  <a class="rating-badge" href="{GOOGLE}" target="_blank" rel="noopener">{GOOGLE_G}<b data-rating>{L('5,0', '5.0')}</b><span class="rv-stars" aria-hidden="true">★★★★★</span><span><span data-count>36</span> {L('avis Google', 'Google reviews')}</span></a>
   <div class="tags">{''.join(f'<span>{x}</span>' for x in tags)}</div>
-  <div class="grid g2">{rv}</div>
-  <div class="actions" style="margin-top:2rem"><a class="btn ghost" href="{GOOGLE}" target="_blank" rel="noopener">{GOOGLE_G}{L('Lire tous les avis sur Google', 'Read all reviews on Google')}</a></div>
-  <div class="review-cta"><img class="qr" src="{up}assets/avis-google-qr.png" alt="{L('QR code pour laisser un avis Google', 'QR code to leave a Google review')}" width="132" height="132">
-    <div><strong>{L('Vous avez consulté ? Laissez un avis', 'Been to see Ghazal? Leave a review')}</strong>
-    <p>{L('Scannez le QR code ou utilisez le lien ci-dessous.', 'Scan the QR code or use the link below.')}</p>
-    <a class="btn" href="{REVIEW_URL}" target="_blank" rel="noopener">{ico('star')}{L('Laisser un avis sur Google', 'Leave a Google review')}</a></div></div>
+  <div class="rv-carousel" data-lang="{lang}" data-key="{PLACES_KEY}" data-place="{PLACE_ID}" data-review-word="{L('Avis Google', 'Google review')}"><div class="rv-track">{rv}</div></div>
+  <div class="rv-ask">
+    <div>
+      <p class="eyebrow">{L('Votre avis compte', 'Your feedback matters')}</p>
+      <h3>{L('Vous avez consulté Ghazal ?', 'Been to see Ghazal?')}</h3>
+      <p>{L("Partager votre expérience en quelques mots aide d'autres patients à trouver le bon accompagnement. Cela ne prend qu'une minute.", 'Sharing your experience in a few words helps other patients find the right care. It only takes a minute.')}</p>
+      <div class="actions"><a class="btn" href="{REVIEW_URL}" target="_blank" rel="noopener">{GOOGLE_G}{L('Laisser un avis sur Google', 'Leave a Google review')}</a>
+      <a class="more" href="{GOOGLE}" target="_blank" rel="noopener">{L('Lire tous les avis', 'Read all reviews')} {ico('arrow')}</a></div>
+    </div>
+    <figure class="rv-qr"><img src="{up}assets/avis-google-qr.png" alt="{L('QR code pour laisser un avis Google', 'QR code to leave a Google review')}" width="132" height="132"><figcaption>{L("Scannez avec l'appareil photo de votre téléphone", 'Scan with your phone camera')}</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="tint"><div class="wrap">
@@ -768,7 +777,7 @@ def build_page(lang, slug):
     elif slug == "contact": body = body_contact(lang)
     elif slug in LOCAL: body, faqs = body_ribeauville(lang)
     ph = "" if slug == "index" else pagehead(lang, slug, page)
-    out = head(lang, slug, page, faqs) + header(lang, slug) + ph + body + footer(lang)
+    out = head(lang, slug, page, faqs) + header(lang, slug) + ph + body + footer(lang, slug)
     path = os.path.join(ROOT, slug + ".html") if lang == "fr" else os.path.join(ROOT, lang, slug + ".html")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write(out)
