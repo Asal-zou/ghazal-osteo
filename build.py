@@ -453,7 +453,7 @@ def pagehead(lang, slug, page, img=None):
     return f"""<section class="pagehead"><div class="wrap">
   <nav class="crumbs" aria-label="breadcrumb"><a href="{rel(lang, 'index', lang)}">{u['home']}</a> › {page['nav']}</nav>
   <h1>{page['h1']}</h1>
-  <div class="brief"><strong>{u['brief']}</strong>{page['brief']}</div>
+  {'' if slug == 'consultations-tarifs' else f"<div class='brief'><strong>{u['brief']}</strong>{page['brief']}</div>"}
 </div></section>
 """
 
@@ -606,9 +606,8 @@ def body_fees(lang):
              ("How do I request a home visit?","Call or text +33 6 24 63 86 02 with your town and the reason for your visit."),
              ("How can I get a Sunday appointment?","For urgent needs, call +33 6 24 63 86 02. Slots may be offered depending on availability.")]))
     zone = ["Bergheim","Ribeauvillé","Rodern","Rorschwihr","Mittelwihr","Saint-Hippolyte","Guémar","Ostheim"] + (L([ "et environs"], ["and nearby"]))
-    return (f"""<section><div class="wrap narrow">
-  <p class="eyebrow">{L('Tarifs', 'Fees')}</p><h2>{L('Honoraires', 'Consultation fees')}</h2>
-  <div class="prices">{''.join(f'<div class="price-row"><span>{a}<small>{b}</small></span><span class="amt">{c}</span></div>' for a, b, c in rows)}</div>
+    return (f"""<section style="padding-top:8px"><div class="wrap narrow">
+  <div class="prices" style="margin-top:0">{''.join(f'<div class="price-row"><span>{a}<small>{b}</small></span><span class="amt">{c}</span></div>' for a, b, c in rows)}</div>
   <div class="note">{ico('info')}<span><strong>{UI[lang]['cash']}.</strong> {L('Cartes bancaires non acceptées. Consultation non remboursée par l’Assurance Maladie, Carte Vitale non acceptée. Facture remise pour votre mutuelle.', 'Cards not accepted. Not covered by French national health insurance; Carte Vitale not accepted. Invoice provided for your private insurer.')}</span></div>
 </div></section>
 <section class="blush"><div class="wrap narrow">
