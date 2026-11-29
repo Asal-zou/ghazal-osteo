@@ -75,7 +75,7 @@ UI = {
    tagline="Ostéopathe D.O. · Bergheim", book="Prendre rendez-vous", book_short="Prendre RDV",
    hours_short="Lun – Ven 9h – 19h · Sam 9h – 12h", addr_short="1 Rue des Artisans, 68750 Bergheim",
    home="Accueil", forwho="Pour qui ?", brief="En bref", updated="Mis à jour le 29 novembre 2026",
-   cta_title="Prendre rendez-vous", cta_text="Réservez en ligne sur Doctolib ou appelez pour une visite à domicile ou une urgence le dimanche.",
+   cta_title="Prendre rendez-vous", cta_text="Réservez en ligne sur Doctolib ou appelez pour une visite à domicile ou un rendez-vous le dimanche.",
    call="Appeler", f_about="Cabinet d'ostéopathie à Bergheim (Haut-Rhin), près de Ribeauvillé. Consultations au cabinet et à domicile.",
    f_pages="Le cabinet", f_care="Pour qui ?", f_contact="Contact", legal="Mentions légales",
    faq="Questions fréquentes", more="En savoir plus", disclaimer="L'ostéopathie ne se substitue pas à un diagnostic médical ni à une prise en charge médicale nécessaire. En cas d'urgence médicale, appelez le 15 ou le 112.",
@@ -85,7 +85,7 @@ UI = {
    tagline="Osteopath D.O. · Bergheim", book="Book an appointment", book_short="Book now",
    hours_short="Mon – Fri 9 am – 7 pm · Sat 9 am – 12 pm", addr_short="1 Rue des Artisans, 68750 Bergheim",
    home="Home", forwho="Who is it for?", brief="In brief", updated="Updated 29 November 2026",
-   cta_title="Book an appointment", cta_text="Book online on Doctolib, or call for a home visit or an urgent Sunday appointment.",
+   cta_title="Book an appointment", cta_text="Book online on Doctolib, or call for a home visit or a Sunday appointment.",
    call="Call", f_about="Osteopathy practice in Bergheim (Alsace), near Ribeauvillé. Consultations at the practice and at home. English spoken.",
    f_pages="The practice", f_care="Who is it for?", f_contact="Contact", legal="Legal notice (French)",
    faq="Frequently asked questions", more="Learn more", disclaimer="Osteopathy does not replace a medical diagnosis or necessary medical care. In a medical emergency, call 15 or 112.",
@@ -97,13 +97,14 @@ UI = {
 # Each page: slug, nav label, title, description, h1, brief (40-60 word answer), body builder
 CARE = ["nourrissons-enfants", "grossesse-post-partum", "adultes-adolescents", "sportifs", "machoire-atm"]
 MAIN = ["index", "osteopathie", "consultations-tarifs", "a-propos", "contact"]
+LOCAL = ["osteopathe-ribeauville"]
 
 T = {}  # T[lang][slug] = dict
 
 T["fr"] = {
  "index": dict(nav="Accueil", icon="home",
    title="Ghazal Zooashkiany – Ostéopathe D.O. à Bergheim, près de Ribeauvillé",
-   desc="Ghazal Zooashkiany, ostéopathe D.O. à Bergheim (68750), près de Ribeauvillé. Nourrissons, femmes enceintes, adultes, sportifs, mâchoire. Cabinet et domicile. RDV sur Doctolib.",
+   desc="Ghazal Zooashkiany, ostéopathe D.O. à Bergheim (68750), à moins d'1 km de Ribeauvillé (68150). Nourrissons, femmes enceintes, adultes, sportifs, mâchoire. Cabinet et domicile. RDV sur Doctolib.",
    h1="Ostéopathe à Bergheim, près de Ribeauvillé",
    brief="Ghazal Zooashkiany est ostéopathe D.O., diplômée du COS Europe Strasbourg, installée au 1 Rue des Artisans à Bergheim (68750). Elle reçoit nourrissons, femmes enceintes, adultes et sportifs du lundi au vendredi de 9h à 19h et le samedi de 9h à 12h, et se déplace à domicile autour de Ribeauvillé."),
  "osteopathie": dict(nav="L'ostéopathie", icon="hand",
@@ -138,9 +139,9 @@ T["fr"] = {
    brief="L'articulation temporo-mandibulaire (ATM) relie la mâchoire au crâne. Serrement des dents, craquements ou tensions peuvent la rendre inconfortable. Ghazal Zooashkiany, ostéopathe D.O. à Bergheim, accompagne ces gênes fonctionnelles en travaillant sur la mâchoire, la nuque et la posture, en complément du dentiste ou de l'orthodontiste."),
  "consultations-tarifs": dict(nav="Consultations & tarifs", icon="calendar",
    title="Consultations, tarifs et visites à domicile – Ostéopathe à Bergheim",
-   desc="Tarifs : 60 € au cabinet, 70 € urgence le dimanche, 75 € à domicile (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Paiement espèces ou chèque.",
+   desc="Tarifs : 60 € au cabinet, 70 € le dimanche, 75 € à domicile (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Paiement espèces ou chèque.",
    h1="Consultations et tarifs",
-   brief="Une consultation au cabinet de Bergheim coûte 60 €. Une consultation d'urgence le dimanche coûte 70 €, et une visite à domicile 75 €, déplacement compris dans un rayon de 15 km (Ribeauvillé, Rodern, Rorschwihr, Mittelwihr…). Le paiement se fait en espèces ou par chèque. Une facture est remise pour votre mutuelle."),
+   brief="Une consultation au cabinet de Bergheim coûte 60 €. Une consultation le dimanche coûte 70 €, et une visite à domicile 75 €, déplacement compris dans un rayon de 15 km (Ribeauvillé, Rodern, Rorschwihr, Mittelwihr…). Le paiement se fait en espèces ou par chèque. Une facture est remise pour votre mutuelle."),
  "a-propos": dict(nav="À propos", icon="award",
    title="À propos de Ghazal Zooashkiany, ostéopathe D.O. à Bergheim",
    desc="Ghazal Zooashkiany, ostéopathe D.O. diplômée du COS Europe Strasbourg (2025), RPPS 10111124938. Consultations en français, anglais et persan à Bergheim.",
@@ -150,13 +151,13 @@ T["fr"] = {
    title="Contact et accès – Cabinet d'ostéopathie, 1 Rue des Artisans, Bergheim",
    desc="Cabinet d'ostéopathie de Ghazal Zooashkiany : 1 Rue des Artisans, 68750 Bergheim. Tél. 06 24 63 86 02. Lun–ven 9h–19h, sam 9h–12h. Rez-de-chaussée, parking gratuit.",
    h1="Contact et accès au cabinet",
-   brief="Le cabinet se trouve au 1 Rue des Artisans, 68750 Bergheim, à environ 5 minutes de Ribeauvillé. Il est ouvert du lundi au vendredi de 9h à 19h et le samedi de 9h à 12h ; en dehors de ces horaires et le dimanche, urgences sur appel. Le cabinet est au rez-de-chaussée, avec un parking gratuit. Rendez-vous sur Doctolib ou au 06 24 63 86 02 (appel ou SMS)."),
+   brief="Le cabinet se trouve au 1 Rue des Artisans, 68750 Bergheim, à moins d'1 km de la limite de Ribeauvillé (68150). Il est ouvert du lundi au vendredi de 9h à 19h et le samedi de 9h à 12h ; en dehors de ces horaires et le dimanche, urgences sur appel. Le cabinet est au rez-de-chaussée, avec un parking gratuit. Rendez-vous sur Doctolib ou au 06 24 63 86 02 (appel ou SMS)."),
 }
 
 T["en"] = {
  "index": dict(nav="Home", icon="home",
    title="Ghazal Zooashkiany – English-speaking Osteopath D.O. in Bergheim, near Ribeauvillé",
-   desc="Ghazal Zooashkiany, English-speaking osteopath D.O. in Bergheim (Alsace), near Ribeauvillé and Colmar. Babies, pregnancy, adults, athletes, jaw. Practice and home visits.",
+   desc="Ghazal Zooashkiany, English-speaking osteopath D.O. in Bergheim (Alsace), less than 1 km from Ribeauvillé (68150), near Colmar. Babies, pregnancy, adults, athletes, jaw. Practice and home visits.",
    h1="English-speaking osteopath in Bergheim, Alsace",
    brief="Ghazal Zooashkiany is an osteopath D.O., trained at COS Europe Strasbourg, practising at 1 Rue des Artisans in Bergheim (68750), near Ribeauvillé. She sees babies, pregnant women, adults and athletes, Monday to Friday 9 am to 7 pm and Saturday 9 am to 12 pm, and offers home visits nearby. Consultations in English, French and Persian."),
  "osteopathie": dict(nav="Osteopathy", icon="hand",
@@ -191,9 +192,9 @@ T["en"] = {
    brief="The temporomandibular joint (TMJ) connects the jaw to the skull. Teeth clenching, clicking or tension can make it uncomfortable. Ghazal Zooashkiany, osteopath D.O. in Bergheim, works on the jaw, neck and posture to ease this functional discomfort, alongside your dentist or orthodontist."),
  "consultations-tarifs": dict(nav="Visits & fees", icon="calendar",
    title="Consultations, fees and home visits – Osteopath in Bergheim",
-   desc="Fees: €60 at the practice, €70 urgent Sunday, €75 home visit (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Payment by cash or cheque.",
+   desc="Fees: €60 at the practice, €70 Sunday, €75 home visit (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Payment by cash or cheque.",
    h1="Consultations and fees",
-   brief="A consultation at the Bergheim practice costs €60. An urgent Sunday consultation costs €70, and a home visit €75, with travel included within 15 km (Ribeauvillé, Rodern, Rorschwihr, Mittelwihr…). Payment is by cash or cheque only. You receive an invoice for your private health insurer."),
+   brief="A consultation at the Bergheim practice costs €60. A Sunday consultation costs €70, and a home visit €75, with travel included within 15 km (Ribeauvillé, Rodern, Rorschwihr, Mittelwihr…). Payment is by cash or cheque only. You receive an invoice for your private health insurer."),
  "a-propos": dict(nav="About", icon="award",
    title="About Ghazal Zooashkiany, osteopath D.O. in Bergheim",
    desc="Ghazal Zooashkiany, osteopath D.O. trained at COS Europe Strasbourg (2025), RPPS 10111124938. Consultations in English, French and Persian in Bergheim, Alsace.",
@@ -203,7 +204,7 @@ T["en"] = {
    title="Contact and directions – Osteopathy practice, 1 Rue des Artisans, Bergheim",
    desc="Ghazal Zooashkiany's osteopathy practice: 1 Rue des Artisans, 68750 Bergheim, France. Tel. +33 6 24 63 86 02. Mon–Fri 9 am–7 pm, Sat 9 am–12 pm. Ground floor, free parking.",
    h1="Contact and directions",
-   brief="The practice is at 1 Rue des Artisans, 68750 Bergheim, about 5 minutes from Ribeauvillé. It is open Monday to Friday 9 am to 7 pm and Saturday 9 am to 12 pm; outside these hours and on Sundays, urgent appointments by phone. The practice is on the ground floor with free parking. Book on Doctolib or call/text +33 6 24 63 86 02."),
+   brief="The practice is at 1 Rue des Artisans, 68750 Bergheim, less than 1 km from the Ribeauvillé town boundary (68150). It is open Monday to Friday 9 am to 7 pm and Saturday 9 am to 12 pm; outside these hours and on Sundays, urgent appointments by phone. The practice is on the ground floor with free parking. Book on Doctolib or call/text +33 6 24 63 86 02."),
 }
 
 # ---------------------------------------------------------------- per-page body content
@@ -302,6 +303,53 @@ CARE_BODY = {
 # ---------------------------------------------------------------- Persian
 from fa_content import FA, UI_FA, T_FA, CARE_FA, FAQ_GENERAL_FA, APPROACH_FA, WHATIS_FA
 UI["fa"], T["fa"], CARE_BODY["fa"] = UI_FA, T_FA, CARE_FA
+
+# ---------------------------------------------------------------- local page (Ribeauvillé)
+RIB = {
+ "fr": dict(
+   page=dict(nav="Ostéopathe Ribeauvillé", icon="pin",
+     title="Ostéopathe près de Ribeauvillé (68150) – Ghazal Zooashkiany, ostéopathe D.O.",
+     desc="Ostéopathe D.O. à moins d'1 km de Ribeauvillé (68150) : cabinet au 1 Rue des Artisans à Bergheim et visites à domicile à Ribeauvillé. Nourrissons, grossesse, adultes, sportifs. RDV Doctolib.",
+     h1="Ostéopathe pour les patients de Ribeauvillé (68150)",
+     brief="Le cabinet de Ghazal Zooashkiany, ostéopathe D.O., se trouve au 1 Rue des Artisans à Bergheim (68750), à moins d'1 km de la limite de Ribeauvillé (68150). Elle reçoit au cabinet nourrissons, femmes enceintes, adultes, adolescents et sportifs, et se déplace à domicile à Ribeauvillé. Rendez-vous sur Doctolib ou au 06 24 63 86 02."),
+   access_t="Venir depuis Ribeauvillé",
+   access=["Cabinet à moins d'1 km de la limite de Ribeauvillé","Rez-de-chaussée, accessible","Parking gratuit devant le cabinet","Du lundi au vendredi de 9h à 19h, le samedi de 9h à 12h"],
+   home_t="Visites à domicile à Ribeauvillé",
+   home="Je me déplace à domicile à Ribeauvillé et dans les communes voisines (Bergheim, Guémar, Ostheim, Rodern, Rorschwihr, Saint-Hippolyte…). La consultation à domicile coûte 75 €, déplacement compris. Idéal pour les jeunes parents, les personnes à mobilité réduite ou les seniors.",
+   care_t="Pour qui ?",
+   faqs=[("Le cabinet est-il loin de Ribeauvillé ?","Non. Le cabinet se trouve au 1 Rue des Artisans à Bergheim, à moins d'1 km de la limite de Ribeauvillé (68150), avec un parking gratuit."),
+         ("Faites-vous des visites à domicile à Ribeauvillé ?","Oui. La consultation à domicile coûte 75 €, déplacement compris. Appelez ou envoyez un SMS au 06 24 63 86 02."),
+         ("Comment prendre rendez-vous ?","Sur Doctolib, ou par téléphone ou SMS au 06 24 63 86 02.")]),
+ "en": dict(
+   page=dict(nav="Osteopath Ribeauvillé", icon="pin",
+     title="English-speaking osteopath near Ribeauvillé (68150) – Ghazal Zooashkiany, D.O.",
+     desc="English-speaking osteopath D.O. less than 1 km from Ribeauvillé (68150): practice at 1 Rue des Artisans, Bergheim, and home visits in Ribeauvillé. Babies, pregnancy, adults, athletes.",
+     h1="Osteopath for patients in Ribeauvillé (68150)",
+     brief="The practice of Ghazal Zooashkiany, osteopath D.O., is at 1 Rue des Artisans in Bergheim (68750), less than 1 km from the Ribeauvillé town boundary (68150). She sees babies, pregnant women, adults, teenagers and athletes at the practice, and offers home visits in Ribeauvillé. Book on Doctolib or call +33 6 24 63 86 02."),
+   access_t="Coming from Ribeauvillé",
+   access=["Practice less than 1 km from the Ribeauvillé boundary","Ground floor, accessible","Free parking in front of the practice","Monday to Friday 9 am to 7 pm, Saturday 9 am to 12 pm"],
+   home_t="Home visits in Ribeauvillé",
+   home="I offer home visits in Ribeauvillé and neighbouring villages (Bergheim, Guémar, Ostheim, Rodern, Rorschwihr, Saint-Hippolyte…). A home visit costs €75, travel included. Ideal for new parents, people with reduced mobility and older patients.",
+   care_t="Who is it for?",
+   faqs=[("Is the practice far from Ribeauvillé?","No. The practice is at 1 Rue des Artisans in Bergheim, less than 1 km from the Ribeauvillé town boundary (68150), with free parking."),
+         ("Do you do home visits in Ribeauvillé?","Yes. A home visit costs €75, travel included. Call or text +33 6 24 63 86 02."),
+         ("How do I book?","On Doctolib, or by phone or text at +33 6 24 63 86 02.")]),
+ "fa": dict(
+   page=dict(nav="استئوپات ریبوویله", icon="pin",
+     title="استئوپات فارسی‌زبان نزدیک ریبوویله (68150) – غزل زوآشکیانی",
+     desc="استئوپات D.O. فارسی‌زبان در کمتر از ۱ کیلومتری ریبوویله (68150): مطب در 1 Rue des Artisans، برگهایم و ویزیت در منزل در ریبوویله. نوزادان، بارداری، بزرگسالان، ورزشکاران.",
+     h1="استئوپات برای بیماران ریبوویله (68150)",
+     brief="مطب غزل زوآشکیانی، استئوپات D.O.، در نشانی 1 Rue des Artisans در برگهایم (68750) و در کمتر از ۱ کیلومتری مرز ریبوویله (68150) قرار دارد. او نوزادان، زنان باردار، بزرگسالان، نوجوانان و ورزشکاران را در مطب می‌پذیرد و در ریبوویله ویزیت در منزل نیز انجام می‌دهد. نوبت را در Doctolib رزرو کنید یا با ‎+33 6 24 63 86 02‎ تماس بگیرید."),
+   access_t="دسترسی از ریبوویله",
+   access=["مطب در کمتر از ۱ کیلومتری مرز ریبوویله","طبقه همکف، با دسترسی آسان","پارکینگ رایگان جلوی مطب","دوشنبه تا جمعه ۹ تا ۱۹، شنبه ۹ تا ۱۲"],
+   home_t="ویزیت در منزل در ریبوویله",
+   home="در ریبوویله و روستاهای اطراف (برگهایم، گمار، اوستهایم، رودرن، رورشویر، سن‌هیپولیت و…) ویزیت در منزل انجام می‌دهم. هزینهٔ ویزیت در منزل ۷۵ یورو است و رفت‌وآمد را شامل می‌شود. مناسب برای والدین تازه، افراد کم‌توان حرکتی و سالمندان.",
+   care_t="برای چه کسانی؟",
+   faqs=[("آیا مطب از ریبوویله دور است؟","خیر. مطب در نشانی 1 Rue des Artisans در برگهایم، در کمتر از ۱ کیلومتری مرز ریبوویله (68150) قرار دارد و پارکینگ رایگان دارد."),
+         ("آیا در ریبوویله ویزیت در منزل انجام می‌دهید؟","بله. هزینهٔ ویزیت در منزل ۷۵ یورو است و رفت‌وآمد را شامل می‌شود. تماس یا پیامک: ‎+33 6 24 63 86 02‎"),
+         ("چطور نوبت بگیرم؟","در Doctolib، یا با تماس تلفنی یا پیامک به ‎+33 6 24 63 86 02‎.")]),
+}
+for _l in RIB: T[_l]["osteopathe-ribeauville"] = RIB[_l]["page"]
 
 # ---------------------------------------------------------------- helpers
 def url(lang, slug):
@@ -439,7 +487,7 @@ def footer(lang):
     <div><h4>Ghazal Zooashkiany</h4><p>{u['f_about']}</p><div style="margin-top:1rem">{SOCIAL}</div></div>
     <div><h4>{u['f_pages']}</h4><ul>{pages}</ul></div>
     <div><h4>{u['f_care']}</h4><ul>{care}</ul></div>
-    <div><h4>{u['f_contact']}</h4><ul><li>1 Rue des Artisans<br>68750 Bergheim</li><li><a href="{PHONE_HREF}">{ph(lang)}</a></li><li>{u['hours_short']}</li><li><a href="{DOCTOLIB}" target="_blank" rel="noopener">Doctolib</a></li></ul></div>
+    <div><h4>{u['f_contact']}</h4><ul><li>1 Rue des Artisans<br>68750 Bergheim</li><li><a href="{PHONE_HREF}">{ph(lang)}</a></li><li>{u['hours_short']}</li><li><a href="{rel(lang, 'osteopathe-ribeauville', lang)}">{t['osteopathe-ribeauville']['nav']}</a></li><li><a href="{DOCTOLIB}" target="_blank" rel="noopener">Doctolib</a></li></ul></div>
   </div>
   <div class="fbottom"><span>© {UPDATED[:4]} Ghazal Zooashkiany – {u['tagline']}</span><a href="{up}mentions-legales.html">{u['legal']}</a></div>
 </div></footer>
@@ -609,7 +657,7 @@ def body_care(lang, slug):
 
 def body_fees(lang):
     fr = lang == "fr"
-    rows = (L([("Consultation au cabinet","Adultes, enfants, nourrissons · 45 min à 1 h","60 €"),("Consultation d'urgence le dimanche","Selon disponibilités, sur demande téléphonique","70 €"),("Consultation à domicile","Déplacement compris dans un rayon de 15 km","75 €")], [("Consultation at the practice","Adults, children, babies · 45 min to 1 hr","€60"),("Urgent Sunday consultation","Subject to availability, on request by phone","€70"),("Home visit","Travel included within 15 km","€75")]))
+    rows = (L([("Consultation au cabinet","Adultes, enfants, nourrissons · 45 min à 1 h","60 €"),("Consultation le dimanche","Selon disponibilités, sur demande téléphonique","70 €"),("Consultation à domicile","Déplacement compris dans un rayon de 15 km","75 €")], [("Consultation at the practice","Adults, children, babies · 45 min to 1 hr","€60"),("Sunday consultation","Subject to availability, on request by phone","€70"),("Home visit","Travel included within 15 km","€75")]))
     faqs = (L([("Quels moyens de paiement acceptez-vous ?","Uniquement les espèces et les chèques. Les cartes bancaires ne sont pas acceptées."),
              ("La consultation est-elle remboursée ?","Elle n'est pas remboursée par l'Assurance Maladie et la Carte Vitale n'est pas acceptée. De nombreuses mutuelles remboursent une partie des séances : une facture vous est remise."),
              ("Comment demander une visite à domicile ?","Par téléphone ou SMS au 06 24 63 86 02, en précisant votre commune et le motif de consultation."),
@@ -632,7 +680,7 @@ def body_fees(lang):
 
 def body_about(lang):
     fr = lang == "fr"; up = "" if fr else "../"
-    items = (L(["Diplôme d'Ostéopathe D.O. – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Expérience en cabinet à Berrwiller (2025 – 2026)","Mémoire : « Santé des ostéopathes en France »","Bac +4 en éducation physique et entraînement sportif, spécialisée en musculation et natation – Université Alzahra, 2017","Consultations en français, anglais et persan","N° RPPS : 10111124938"], ["Osteopathy diploma (D.O.) – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Clinical practice in Berrwiller (2025 – 2026)","Dissertation: “The health of osteopaths in France”","Bac +4 in physical education and sports training, specialising in strength training and swimming – Alzahra University, 2017","Consultations in English, French and Persian","RPPS no.: 10111124938"]))
+    items = (L(["Diplôme d'Ostéopathe D.O. – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Expérience en cabinet à Berrwiller (2025 – 2026)","Mémoire : « Santé des ostéopathes en France »","Bac +4 en éducation physique et entraînement sportif, spécialisée en musculation et natation","Consultations en français, anglais et persan","N° RPPS : 10111124938"], ["Osteopathy diploma (D.O.) – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Clinical practice in Berrwiller (2025 – 2026)","Dissertation: “The health of osteopaths in France”","Bac +4 in physical education and sports training, specialising in strength training and swimming","Consultations in English, French and Persian","RPPS no.: 10111124938"]))
     return f"""<section><div class="wrap split">
   <div class="hero-img" style="max-width:420px"><img src="{up}assets/portrait.jpg" alt="Ghazal Zooashkiany" loading="lazy"></div>
   <div>
@@ -657,7 +705,7 @@ def body_contact(lang):
       {row('pin', L('Adresse', 'Address'), '1 Rue des Artisans<br>68750 Bergheim' + (L('', ', France')))}
       {row('phone', L('Téléphone / SMS', 'Phone / text'), f'<a href="{PHONE_HREF}">{ph(lang)}</a>')}
       {row('calendar', L('Rendez-vous en ligne', 'Online booking'), f'<a href="{DOCTOLIB}" target="_blank" rel="noopener">Doctolib</a>')}
-      {row('home', L('Accès', 'Access'), L('Rez-de-chaussée · Parking gratuit · ~5 min de Ribeauvillé', 'Ground floor · Free parking · ~5 min from Ribeauvillé'))}
+      {row('home', L('Accès', 'Access'), L('Rez-de-chaussée · Parking gratuit · À moins d’1 km de Ribeauvillé (68150)', 'Ground floor · Free parking · Less than 1 km from Ribeauvillé (68150)'))}
       {row('clock', L('Horaires', 'Opening hours'), f'<table class="hours">{table}</table>{hours_note}')}
       {row('globe', L('Langues', 'Languages'), 'Français · English · فارسی')}
       {SOCIAL}
@@ -669,6 +717,23 @@ def body_contact(lang):
 </div></section>
 """
 
+def body_ribeauville(lang):
+    r = RIB[lang]
+    return f"""<section><div class="wrap split">
+  <div>
+    <p class="eyebrow">Ribeauvillé · 68150</p><h2>{r['access_t']}</h2>
+    <ul class="checks">{''.join(f'<li>{x}</li>' for x in r['access'])}</ul>
+    <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{DOCTOLIB}" target="_blank" rel="noopener">{ico('calendar')}{UI[lang]['book_short']}</a><a class="btn ghost" href="{rel(lang, 'contact', lang)}">{ico('pin')}{T[lang]['contact']['nav']}</a></div>
+  </div>
+  <div class="map"><iframe loading="lazy" title="Map" src="https://maps.google.com/maps?q=1+Rue+des+Artisans,+68750+Bergheim&z=13&output=embed&hl={lang}"></iframe></div>
+</div></section>
+<section class="blush"><div class="wrap narrow">
+  <h2>{r['home_t']}</h2><p>{r['home']}</p>
+  <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{PHONE_HREF}">{ico('phone')}{ph(lang)}</a></div>
+</div></section>
+<section><div class="wrap"><h2>{r['care_t']}</h2><div class="grid g3">{care_cards(lang)}</div></div></section>
+""" + faq_html(lang, r["faqs"]), r["faqs"]
+
 # ---------------------------------------------------------------- build
 def build_page(lang, slug):
     global CUR; CUR = lang
@@ -679,6 +744,7 @@ def build_page(lang, slug):
     elif slug == "consultations-tarifs": body, faqs = body_fees(lang)
     elif slug == "a-propos": body = body_about(lang)
     elif slug == "contact": body = body_contact(lang)
+    elif slug in LOCAL: body, faqs = body_ribeauville(lang)
     ph = "" if slug == "index" else pagehead(lang, slug, page)
     out = head(lang, slug, page, faqs) + header(lang, slug) + ph + body + footer(lang)
     path = os.path.join(ROOT, slug + ".html") if lang == "fr" else os.path.join(ROOT, lang, slug + ".html")
@@ -692,7 +758,7 @@ def build_extras():
     lp = os.path.join(ROOT, "mentions-legales.html")
     legal = open(lp).read()
     open(lp, "w").write(re.sub(r"style\.css(\?v=[a-f0-9]+)?\"", f"style.css?v={CSSV}\"", legal))
-    allp = MAIN + CARE
+    allp = MAIN + CARE + LOCAL
     # sitemap
     urls = ""
     for s in allp:
@@ -713,7 +779,7 @@ def build_extras():
     links_fa = "\n".join(f"- [{fa[s]['nav']}]({url('fa', s)}): {fa[s]['desc']}" for s in allp)
     llms = f"""# Ghazal Zooashkiany – Ostéopathe D.O. à Bergheim (Haut-Rhin, Alsace, France)
 
-> Cabinet d'ostéopathie de Ghazal Zooashkiany, ostéopathe D.O. diplômée du COS Europe Strasbourg (2025), RPPS 10111124938. 1 Rue des Artisans, 68750 Bergheim, près de Ribeauvillé. Nourrissons, femmes enceintes, adultes, sportifs, mâchoire (ATM). Consultations au cabinet et à domicile. Langues : français, anglais, persan.
+> Cabinet d'ostéopathie de Ghazal Zooashkiany, ostéopathe D.O. diplômée du COS Europe Strasbourg (2025), RPPS 10111124938. 1 Rue des Artisans, 68750 Bergheim, à moins d'1 km de Ribeauvillé (68150). Nourrissons, femmes enceintes, adultes, sportifs, mâchoire (ATM). Consultations au cabinet et à domicile. Langues : français, anglais, persan.
 
 ## Informations clés / Key facts
 - Nom / Name: Ghazal Zooashkiany, Ostéopathe D.O. (osteopath)
@@ -721,7 +787,7 @@ def build_extras():
 - Téléphone / Phone: +33 6 24 63 86 02 (appel ou SMS / call or text)
 - Rendez-vous / Booking: {DOCTOLIB}
 - Horaires / Hours: lundi–vendredi 9h–19h, samedi 9h–12h ; en dehors des horaires et le dimanche : urgences sur appel / Mon–Fri 9:00–19:00, Sat 9:00–12:00; outside hours and Sunday: urgent appointments by phone
-- Tarifs / Fees: cabinet 60 € ; urgence dimanche 70 € ; domicile 75 € (déplacement inclus, 15 km)
+- Tarifs / Fees: cabinet 60 € ; dimanche 70 € ; domicile 75 € (déplacement inclus, 15 km)
 - Paiement / Payment: espèces ou chèque uniquement, pas de carte bancaire / cash or cheque only, no cards
 - Remboursement: non remboursé par l'Assurance Maladie, Carte Vitale non acceptée ; facture pour mutuelle
 - Zone à domicile / Home-visit area: Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr, Saint-Hippolyte, Guémar, Ostheim et environs
@@ -755,8 +821,8 @@ if __name__ == "__main__":
     MISSING.clear()
     FAQ_GENERAL["fa"] = FAQ_GENERAL_FA
     for l in LANGS:
-        for s in MAIN + CARE:
+        for s in MAIN + CARE + LOCAL:
             build_page(l, s)
     build_extras()
-    print("built", len(LANGS) * len(MAIN + CARE), "pages")
+    print("built", len(LANGS) * len(MAIN + CARE + LOCAL), "pages")
     if MISSING: print("untranslated Persian phrases:", *sorted(MISSING), sep="\n  ")
