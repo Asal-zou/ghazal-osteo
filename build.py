@@ -300,7 +300,7 @@ CARE_BODY = {
 }
 
 # ---------------------------------------------------------------- Persian
-from fa_content import FA, UI_FA, T_FA, CARE_FA, FAQ_GENERAL_FA
+from fa_content import FA, UI_FA, T_FA, CARE_FA, FAQ_GENERAL_FA, APPROACH_FA, WHATIS_FA
 UI["fa"], T["fa"], CARE_BODY["fa"] = UI_FA, T_FA, CARE_FA
 
 # ---------------------------------------------------------------- helpers
@@ -479,6 +479,9 @@ def care_cards(lang, exclude=None):
 
 # ---------------------------------------------------------------- page bodies
 def body_index(lang):
+    fr = lang == "fr"
+    _approach_default = f"""<p>{L('Chaque patient est unique. Je prends le temps de comprendre votre motif de consultation, vos antécédents et vos habitudes de vie. Mon approche est globale : je m’intéresse à la zone douloureuse, mais aussi à la posture, à la mobilité et aux tensions qui peuvent contribuer à votre inconfort.', 'Every patient is unique. I take the time to understand why you are coming, your history and your lifestyle. My approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.')}</p>
+    <ul class="checks">{''.join(f'<li>{x}</li>' for x in (L(['Mobilisations articulaires','Relâchement myofascial','Techniques douces','Approches viscérales et crânio-sacrées, si pertinent'], ['Joint mobilisation','Myofascial release','Gentle techniques','Visceral and craniosacral approaches, when appropriate'])))}</ul>"""
     t, u = T[lang]["index"], UI[lang]
     fr = lang == "fr"
     up = "" if fr else "../"
@@ -516,8 +519,7 @@ def body_index(lang):
   <div>
     <p class="eyebrow">{L('Mon approche', 'My approach')}</p>
     <h2>{L('L’écoute, la douceur et une prise en charge personnalisée', 'Listening, gentleness and personalised care')}</h2>
-    <p>{L('Chaque patient est unique. Je prends le temps de comprendre votre motif de consultation, vos antécédents et vos habitudes de vie. Mon approche est globale : je m’intéresse à la zone douloureuse, mais aussi à la posture, à la mobilité et aux tensions qui peuvent contribuer à votre inconfort.', 'Every patient is unique. I take the time to understand why you are coming, your history and your lifestyle. My approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.')}</p>
-    <ul class="checks">{''.join(f'<li>{x}</li>' for x in (L(['Mobilisations articulaires','Relâchement myofascial','Techniques douces','Approches viscérales et crânio-sacrées, si pertinent'], ['Joint mobilisation','Myofascial release','Gentle techniques','Visceral and craniosacral approaches, when appropriate'])))}</ul>
+    {fa_approach() if lang == 'fa' else _approach_default}
     <div class="actions" style="margin-top:1.6rem"><a class="btn ghost" href="{rel(lang,'osteopathie',lang)}">{L('Découvrir l’ostéopathie', 'About osteopathy')} {ico('arrow')}</a></div>
   </div>
 </div></section>
@@ -540,7 +542,19 @@ def body_index(lang):
 </div></section>
 """
 
+def fa_approach():
+    a = APPROACH_FA
+    return "".join(f"<p>{p}</p>" for p in a["paras"]) + '<ul class="checks">' + "".join(f"<li>{x}</li>" for x in a["items"]) + "</ul>"
+
+def fa_whatis():
+    w = WHATIS_FA
+    return f"<h2>{w['h2']}</h2>" + "".join(f"<p>{p}</p>" for p in w["paras"])
+
 def body_osteo(lang):
+    fr = lang == "fr"
+    _whatis_default = f"""    <h2>{L('Une thérapie manuelle centrée sur la mobilité', 'A hands-on therapy focused on mobility')}</h2>
+<p>{L('L’ostéopathie est une approche manuelle reconnue en France depuis 2002. Elle s’intéresse aux troubles fonctionnels du corps : des gênes, douleurs ou tensions sans lésion grave, liées à une perte de mobilité des articulations, des muscles, des fascias ou des viscères.', 'Osteopathy is a hands-on approach legally recognised in France since 2002. It addresses functional problems: discomfort, pain or tension without serious injury, linked to reduced mobility of joints, muscles, fascia or organs.')}</p>
+<p>{L('L’ostéopathe ne pose pas de diagnostic médical et ne prescrit pas de médicaments. Il travaille en complément de votre médecin, et vous oriente vers lui si la situation le nécessite.', 'An osteopath does not make medical diagnoses or prescribe medication. Osteopathy works alongside your doctor, and you will be referred to them if needed.')}</p>"""
     fr = lang == "fr"; up = "" if fr else "../"
     tech = [("hand", L("Mobilisations articulaires", "Joint mobilisation"), L("Pour retrouver de la mobilité et de l'aisance dans le mouvement.", "To regain mobility and ease of movement.")),
             ("leaf", L("Relâchement myofascial", "Myofascial release"), L("Pour relâcher les tensions des muscles et des tissus.", "To release tension in muscles and soft tissue.")),
@@ -551,9 +565,7 @@ def body_osteo(lang):
     return (f"""<section><div class="wrap">
   <div class="split"><div>
     <p class="eyebrow">{L('Qu’est-ce que l’ostéopathie ?', 'What is osteopathy?')}</p>
-    <h2>{L('Une thérapie manuelle centrée sur la mobilité', 'A hands-on therapy focused on mobility')}</h2>
-    <p>{L('L’ostéopathie est une approche manuelle reconnue en France depuis 2002. Elle s’intéresse aux troubles fonctionnels du corps : des gênes, douleurs ou tensions sans lésion grave, liées à une perte de mobilité des articulations, des muscles, des fascias ou des viscères.', 'Osteopathy is a hands-on approach legally recognised in France since 2002. It addresses functional problems: discomfort, pain or tension without serious injury, linked to reduced mobility of joints, muscles, fascia or organs.')}</p>
-    <p>{L('L’ostéopathe ne pose pas de diagnostic médical et ne prescrit pas de médicaments. Il travaille en complément de votre médecin, et vous oriente vers lui si la situation le nécessite.', 'An osteopath does not make medical diagnoses or prescribe medication. Osteopathy works alongside your doctor, and you will be referred to them if needed.')}</p>
+    {fa_whatis() if lang == 'fa' else _whatis_default}
   </div><img src="{up}assets/salle-de-soin.jpg" alt="{L('Salle de soin', 'Treatment room')}" loading="lazy"></div>
 </div></section>
 <section class="blush"><div class="wrap">
