@@ -515,7 +515,7 @@ def pagehead(lang, slug, page, img=None):
     return f"""<section class="pagehead"><div class="wrap">
   <nav class="crumbs" aria-label="breadcrumb"><a href="{rel(lang, 'index', lang)}">{u['home']}</a> › {page['nav']}</nav>
   <h1>{page['h1']}</h1>
-  {'' if slug == 'consultations-tarifs' else f"<p class='intro'>{page['brief']}</p>" + (f"<p class='intro-note'>{ico('info')}<span>{page['brief_note']}</span></p>" if page.get('brief_note') else '') + ('' if slug == 'contact' else facts_row(lang))}
+  {'' if slug in ('consultations-tarifs', 'contact') else f"<p class='intro'>{page['brief']}</p>" + (f"<p class='intro-note'>{ico('info')}<span>{page['brief_note']}</span></p>" if page.get('brief_note') else '') + ('' if slug == 'contact' else facts_row(lang))}
 </div></section>
 """
 
