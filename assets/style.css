@@ -51,13 +51,17 @@ header.site{position:sticky;top:0;z-index:20;background:rgba(251,247,242,.96);ba
 .menu{display:flex;gap:4px;list-style:none;align-items:center}
 .menu>li{position:relative}
 .menu a.link{display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:8px 12px;border-radius:8px}
-.menu a.link:hover,.menu a.link.active{color:var(--terra-700);background:var(--terra-100)}
+.menu a.link:hover{color:var(--terra-700)}
+.menu a.link.active{color:var(--terra-700);background:var(--terra-100)}
 .sub{display:none;position:absolute;top:100%;left:0;min-width:250px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;list-style:none}
 .has-sub:hover .sub,.has-sub:focus-within .sub{display:block}
 .sub a{display:block;padding:9px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:.92rem}
 .sub a:hover{background:var(--terra-100);color:var(--terra-700)}
-.lang{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-decoration:none;color:var(--terra-700);border:1px solid var(--terra-200);border-radius:999px;padding:6px 12px;margin-left:6px}
-.lang:hover{background:var(--terra-100)}
+.topbar .langs{display:inline-flex;align-items:center;gap:8px;padding-left:20px;border-left:1px solid rgba(255,255,255,.25)}
+.topbar .lang{font-size:.8rem;letter-spacing:.04em;font-weight:400;color:var(--terra-100);opacity:.75;text-decoration:none}
+.topbar a.lang:hover{opacity:1;text-decoration:underline}
+.topbar .lang.current{font-weight:700;opacity:1}
+.topbar .sep{opacity:.5}
 .menu .btn{padding:10px 18px;margin-left:8px}
 .burger{display:none;background:none;border:0;cursor:pointer;color:var(--terra-900);padding:6px}
 
@@ -181,7 +185,7 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
   .menu{display:none;position:absolute;top:76px;left:0;right:0;background:var(--sand-50);flex-direction:column;align-items:stretch;padding:12px 20px 20px;border-bottom:1px solid var(--line);max-height:calc(100vh - 112px);overflow:auto}
   .menu.open{display:flex}
   .sub{display:block;position:static;border:0;box-shadow:none;padding:0 0 0 14px;background:transparent}
-  .menu .btn,.lang{margin:8px 0 0;justify-content:center;text-align:center}
+  .menu .btn{margin:8px 0 0;justify-content:center;text-align:center}
   .hero-grid,.split,.contact-grid{grid-template-columns:1fr}
   .hero-img{max-width:400px;margin:0 auto}
   .g3,.g4{grid-template-columns:1fr 1fr}
@@ -208,13 +212,13 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
 [dir=rtl] .checks li::before{left:auto;right:0}
 [dir=rtl] .steps .card::before{left:auto;right:28px}
 [dir=rtl] .sub{left:auto;right:0}
-[dir=rtl] .lang{margin-left:0;margin-right:6px}
+[dir=rtl] .topbar .langs{padding-left:0;border-left:0;padding-right:20px;border-right:1px solid rgba(255,255,255,.25)}
 [dir=rtl] .menu .btn{margin-left:0;margin-right:8px}
 [dir=rtl] table.hours td:last-child{text-align:left}
 [dir=rtl] .ico-arrow{transform:scaleX(-1)}
 @media (max-width:1180px){
   [dir=rtl] .sub{padding:0 14px 0 0}
-  [dir=rtl] .menu .btn,[dir=rtl] .lang{margin:8px 0 0}
+  [dir=rtl] .menu .btn{margin:8px 0 0}
 }
 .hours-note{margin-top:.6rem;color:var(--muted);font-size:.9rem}
 
@@ -233,7 +237,6 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
 @media (min-width:1181px) and (max-width:1320px){
   .menu{gap:2px}
   .menu a.link{padding:8px 9px;font-size:.9rem}
-  .lang{padding:6px 10px}
   .menu .btn{padding:10px 16px}
 }
 

@@ -458,12 +458,15 @@ def header(lang, slug):
         return f'<a class="{cls}" href="{rel(lang, s, lang)}">{t[s]["nav"]}</a>'
     sub = "".join(f'<li><a href="{rel(lang, s, lang)}">{t[s]["nav"]}</a></li>' for s in CARE)
     forwho_active = " active" if slug in CARE else ""
-    others = [l for l in LANGS if l != lang]
-    switch = "".join(f'<li><a class="lang" href="{rel(l, slug, lang)}" hreflang="{l}" lang="{l}">{ {"fr":"FR","en":"EN","fa":"فارسی"}[l] }</a></li>' for l in others)
+    names = {"fr": "FR", "en": "EN", "fa": "فارسی"}
+    switch = '<span class="sep" aria-hidden="true">·</span>'.join(
+        f'<b class="lang current" lang="{l}" aria-current="true">{names[l]}</b>' if l == lang else
+        f'<a class="lang" href="{rel(l, slug, lang)}" hreflang="{l}" lang="{l}">{names[l]}</a>' for l in LANGS)
     return f"""<div class="topbar"><div class="wrap">
   <a href="{PHONE_HREF}">{ico('phone')}{ph(lang)}</a>
   <span class="hide-sm">{ico('clock')}{u['hours_short']}</span>
   <span class="hide-sm">{ico('pin')}{u['addr_short']}</span>
+  <nav class="langs" aria-label="Language">{switch}</nav>
 </div></div>
 <header class="site"><div class="wrap nav">
   <a class="logo" href="{rel(lang, 'index', lang)}"><span class="mark">G</span><span><b>Ghazal Zooashkiany</b><small>{u['tagline']}</small></span></a>
@@ -474,7 +477,6 @@ def header(lang, slug):
     <li>{a('consultations-tarifs')}</li>
     <li>{a('a-propos')}</li>
     <li>{a('contact')}</li>
-    {switch}
     <li><a class="btn" href="{DOCTOLIB}" target="_blank" rel="noopener">{u['book_short']}</a></li>
   </ul>
 </div></header>
