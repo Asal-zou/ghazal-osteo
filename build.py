@@ -204,7 +204,7 @@ T["en"] = {
    title="About Ghazal Zooashkiany, osteopath D.O. in Bergheim",
    desc="Ghazal Zooashkiany, osteopath D.O. trained at COS Europe Strasbourg (2025), RPPS 10111124938. Consultations in English, French and Persian in Bergheim, Alsace.",
    h1="Ghazal Zooashkiany, osteopath D.O.",
-   brief="Ghazal Zooashkiany is an osteopath D.O., trained at the Collège Ostéopathique de Strasbourg (COS Europe, 2025) and registered under RPPS number 10111124938. She practices in Bergheim (Haut-Rhin, Alsace) and consults in English, French and Persian. Her approach is built on listening, gentleness and personalized care."),
+   brief="Ghazal Zooashkiany is an osteopath D.O., trained at the Collège Ostéopathique de Strasbourg and registered under RPPS number 10111124938. She practices in Bergheim (Haut-Rhin, Alsace) and consults in English, French and Persian. Her approach is built on listening, gentleness and personalized care."),
  "contact": dict(nav="Contact", icon="pin",
    title="Contact and directions – Osteopathy practice, 1 Rue des Artisans, Bergheim",
    desc="Ghazal Zooashkiany's osteopathy practice: 1 Rue des Artisans, 68750 Bergheim, France. Tel. +33 6 24 63 86 02. Mon–Fri 9 am–7 pm, Sat 9 am–12 pm. Street level, free parking.",
