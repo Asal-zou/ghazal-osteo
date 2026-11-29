@@ -75,7 +75,7 @@ UI = {
    tagline="Ostéopathe D.O. · Bergheim", book="Prendre rendez-vous", book_short="Prendre RDV",
    hours_short="Lun – Ven 9h – 19h · Sam 9h – 12h", addr_short="1 Rue des Artisans, 68750 Bergheim",
    home="Accueil", forwho="Pour qui ?", brief="En bref", updated="Mis à jour le 29 novembre 2026",
-   cta_title="Prendre rendez-vous", cta_text="Réservez en ligne sur Doctolib ou appelez pour une visite à domicile ou un rendez-vous le dimanche.",
+   cta_title="Prendre rendez-vous", cta_text="Réservez en ligne sur Doctolib ou appelez pour une visite à domicile ou un rendez-vous urgent.",
    call="Appeler", f_about="Cabinet d'ostéopathie à Bergheim (Haut-Rhin), près de Ribeauvillé. Consultations au cabinet et à domicile.",
    f_pages="Le cabinet", f_care="Pour qui ?", f_contact="Contact", legal="Mentions légales",
    faq="Questions fréquentes", more="En savoir plus", disclaimer="L'ostéopathie ne se substitue pas à un diagnostic médical ni à une prise en charge médicale nécessaire. En cas d'urgence médicale, appelez le 15 ou le 112.",
@@ -85,7 +85,7 @@ UI = {
    tagline="Osteopath D.O. · Bergheim", book="Book an appointment", book_short="Book now",
    hours_short="Mon – Fri 9 am – 7 pm · Sat 9 am – 12 pm", addr_short="1 Rue des Artisans, 68750 Bergheim",
    home="Home", forwho="Who is it for?", brief="In brief", updated="Updated 29 November 2026",
-   cta_title="Book an appointment", cta_text="Book online on Doctolib, or call for a home visit or a Sunday appointment.",
+   cta_title="Book an appointment", cta_text="Book online on Doctolib, or call for a home visit or an urgent appointment.",
    call="Call", f_about="Osteopathy practice in Bergheim (Alsace), near Ribeauvillé. Consultations at the practice and at home. English spoken.",
    f_pages="The practice", f_care="Who is it for?", f_contact="Contact", legal="Legal notice (French)",
    faq="Frequently asked questions", more="Learn more", disclaimer="Osteopathy does not replace a medical diagnosis or necessary medical care. In a medical emergency, call 15 or 112.",
@@ -139,9 +139,9 @@ T["fr"] = {
    brief="L'articulation temporo-mandibulaire (ATM) relie la mâchoire au crâne. Serrement des dents, craquements ou tensions peuvent la rendre inconfortable. Ghazal Zooashkiany, ostéopathe D.O. à Bergheim, accompagne ces gênes fonctionnelles en travaillant sur la mâchoire, la nuque et la posture, en complément du dentiste ou de l'orthodontiste."),
  "consultations-tarifs": dict(nav="Consultations & tarifs", icon="calendar",
    title="Consultations, tarifs et visites à domicile – Ostéopathe à Bergheim",
-   desc="Tarifs : 60 € au cabinet, 70 € le dimanche, 75 € à domicile (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Paiement espèces ou chèque.",
+   desc="Tarifs : 60 € au cabinet, 70 € urgence le dimanche, 75 € à domicile (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Paiement espèces ou chèque.",
    h1="Consultations et tarifs",
-   brief="Une consultation au cabinet de Bergheim coûte 60 €. Une consultation le dimanche coûte 70 €, et une visite à domicile 75 €, déplacement compris dans un rayon de 15 km (Ribeauvillé, Rodern, Rorschwihr, Mittelwihr…). Le paiement se fait en espèces ou par chèque. Une facture est remise pour votre mutuelle."),
+   brief="Une consultation au cabinet de Bergheim coûte 60 €. Une consultation d'urgence le dimanche coûte 70 €, et une visite à domicile 75 €, déplacement compris dans un rayon de 15 km (Ribeauvillé, Rodern, Rorschwihr, Mittelwihr…). Le paiement se fait en espèces ou par chèque. Une facture est remise pour votre mutuelle."),
  "a-propos": dict(nav="À propos", icon="award",
    title="À propos de Ghazal Zooashkiany, ostéopathe D.O. à Bergheim",
    desc="Ghazal Zooashkiany, ostéopathe D.O. diplômée du COS Europe Strasbourg (2025), RPPS 10111124938. Consultations en français, anglais et persan à Bergheim.",
@@ -192,9 +192,9 @@ T["en"] = {
    brief="The temporomandibular joint (TMJ) connects the jaw to the skull. Teeth clenching, clicking or tension can make it uncomfortable. Ghazal Zooashkiany, osteopath D.O. in Bergheim, works on the jaw, neck and posture to ease this functional discomfort, alongside your dentist or orthodontist."),
  "consultations-tarifs": dict(nav="Visits & fees", icon="calendar",
    title="Consultations, fees and home visits – Osteopath in Bergheim",
-   desc="Fees: €60 at the practice, €70 Sunday, €75 home visit (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Payment by cash or cheque.",
+   desc="Fees: €60 at the practice, €70 urgent Sunday, €75 home visit (Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr). Payment by cash or cheque.",
    h1="Consultations and fees",
-   brief="A consultation at the Bergheim practice costs €60. A Sunday consultation costs €70, and a home visit €75, with travel included within 15 km (Ribeauvillé, Rodern, Rorschwihr, Mittelwihr…). Payment is by cash or cheque only. You receive an invoice for your private health insurer."),
+   brief="A consultation at the Bergheim practice costs €60. An urgent Sunday consultation costs €70, and a home visit €75, with travel included within 15 km (Ribeauvillé, Rodern, Rorschwihr, Mittelwihr…). Payment is by cash or cheque only. You receive an invoice for your private health insurer."),
  "a-propos": dict(nav="About", icon="award",
    title="About Ghazal Zooashkiany, osteopath D.O. in Bergheim",
    desc="Ghazal Zooashkiany, osteopath D.O. trained at COS Europe Strasbourg (2025), RPPS 10111124938. Consultations in English, French and Persian in Bergheim, Alsace.",
@@ -657,7 +657,7 @@ def body_care(lang, slug):
 
 def body_fees(lang):
     fr = lang == "fr"
-    rows = (L([("Consultation au cabinet","Adultes, enfants, nourrissons · 45 min à 1 h","60 €"),("Consultation le dimanche","Selon disponibilités, sur demande téléphonique","70 €"),("Consultation à domicile","Déplacement compris dans un rayon de 15 km","75 €")], [("Consultation at the practice","Adults, children, babies · 45 min to 1 hr","€60"),("Sunday consultation","Subject to availability, on request by phone","€70"),("Home visit","Travel included within 15 km","€75")]))
+    rows = (L([("Consultation au cabinet","Adultes, enfants, nourrissons · 45 min à 1 h","60 €"),("Consultation d'urgence le dimanche","Selon disponibilités, sur demande téléphonique","70 €"),("Consultation à domicile","Déplacement compris dans un rayon de 15 km","75 €")], [("Consultation at the practice","Adults, children, babies · 45 min to 1 hr","€60"),("Urgent Sunday consultation","Subject to availability, on request by phone","€70"),("Home visit","Travel included within 15 km","€75")]))
     faqs = (L([("Quels moyens de paiement acceptez-vous ?","Uniquement les espèces et les chèques. Les cartes bancaires ne sont pas acceptées."),
              ("La consultation est-elle remboursée ?","Elle n'est pas remboursée par l'Assurance Maladie et la Carte Vitale n'est pas acceptée. De nombreuses mutuelles remboursent une partie des séances : une facture vous est remise."),
              ("Comment demander une visite à domicile ?","Par téléphone ou SMS au 06 24 63 86 02, en précisant votre commune et le motif de consultation."),
@@ -787,7 +787,7 @@ def build_extras():
 - Téléphone / Phone: +33 6 24 63 86 02 (appel ou SMS / call or text)
 - Rendez-vous / Booking: {DOCTOLIB}
 - Horaires / Hours: lundi–vendredi 9h–19h, samedi 9h–12h ; en dehors des horaires et le dimanche : urgences sur appel / Mon–Fri 9:00–19:00, Sat 9:00–12:00; outside hours and Sunday: urgent appointments by phone
-- Tarifs / Fees: cabinet 60 € ; dimanche 70 € ; domicile 75 € (déplacement inclus, 15 km)
+- Tarifs / Fees: cabinet 60 € ; urgence dimanche 70 € ; domicile 75 € (déplacement inclus, 15 km)
 - Paiement / Payment: espèces ou chèque uniquement, pas de carte bancaire / cash or cheque only, no cards
 - Remboursement: non remboursé par l'Assurance Maladie, Carte Vitale non acceptée ; facture pour mutuelle
 - Zone à domicile / Home-visit area: Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr, Saint-Hippolyte, Guémar, Ostheim et environs
