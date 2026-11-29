@@ -5,7 +5,7 @@ Edit text here, then run:  python3 build.py
 FR pages go to the root, other languages to /<lang>/.
 To switch to a custom domain later, change BASE (and add a CNAME file).
 """
-import json, os, html
+import json, os, html, hashlib
 
 BASE = "https://asal-zou.github.io/ghazal-osteo/"
 UPDATED = "2026-11-29"
@@ -15,6 +15,8 @@ LINKEDIN = "https://fr.linkedin.com/in/ghazal-zooashkiany"
 GOOGLE = "https://www.google.com/maps/search/?api=1&query=Ghazal+Zooashkiany+ost%C3%A9opathe+Bergheim"
 PHONE, PHONE_INTL, PHONE_HREF = "06 24 63 86 02", "+33 6 24 63 86 02", "tel:+33624638602"
 ROOT = os.path.dirname(os.path.abspath(__file__))
+# version stamp so browsers re-download the stylesheet whenever it changes
+CSSV = hashlib.md5(open(os.path.join(ROOT, "assets", "style.css"), "rb").read()).hexdigest()[:8]
 LANGS = ["fr", "en", "fa"]
 
 
@@ -383,7 +385,7 @@ def head(lang, slug, page, faqs):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700{'&family=Vazirmatn:wght@400;500;600;700' if lang == 'fa' else ''}&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/style.css?v={CSSV}">
 <script type="application/ld+json">
 {jsonld(lang, slug, page, faqs)}
 </script>
@@ -731,7 +733,7 @@ L'ostéopathie ne se substitue pas à un diagnostic médical. En cas d'urgence m
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#a64b2a"/><text x="32" y="44" font-family="Georgia,serif" font-size="36" text-anchor="middle" fill="#fff">G</text></svg>')
     # 404
     open(os.path.join(ROOT, "404.html"), "w").write(
-        f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable</title><link rel="stylesheet" href="/ghazal-osteo/assets/style.css"></head><body><section><div class="wrap narrow"><h1>Page introuvable</h1><p class="lead">Cette page n’existe pas ou a été déplacée.</p><div class="actions" style="margin-top:1.5rem"><a class="btn" href="/ghazal-osteo/">Retour à l’accueil</a><a class="btn ghost" href="/ghazal-osteo/en/">English</a><a class="btn ghost" href="/ghazal-osteo/fa/">فارسی</a></div></div></section></body></html>')
+        f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page introuvable</title><link rel="stylesheet" href="/ghazal-osteo/assets/style.css?v={CSSV}"></head><body><section><div class="wrap narrow"><h1>Page introuvable</h1><p class="lead">Cette page n’existe pas ou a été déplacée.</p><div class="actions" style="margin-top:1.5rem"><a class="btn" href="/ghazal-osteo/">Retour à l’accueil</a><a class="btn ghost" href="/ghazal-osteo/en/">English</a><a class="btn ghost" href="/ghazal-osteo/fa/">فارسی</a></div></div></section></body></html>')
 
 if __name__ == "__main__":
     MISSING.clear()
