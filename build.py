@@ -367,7 +367,7 @@ def business_ld():
     return {
       "@type": ["MedicalBusiness", "LocalBusiness"], "@id": BASE + "#cabinet",
       "name": "Ghazal Zooashkiany – Ostéopathe D.O.", "url": BASE,
-      "image": BASE + "assets/portrait.jpg", "telephone": "+33624638602",
+      "image": BASE + "assets/portrait.jpg", "logo": BASE + "assets/logo.png", "telephone": "+33624638602",
       "address": {"@type": "PostalAddress", "streetAddress": "1 Rue des Artisans", "postalCode": "68750",
                   "addressLocality": "Bergheim", "addressRegion": "Haut-Rhin, Grand Est", "addressCountry": "FR"},
       "areaServed": ["Bergheim", "Ribeauvillé", "Rodern", "Rorschwihr", "Mittelwihr", "Saint-Hippolyte", "Sélestat", "Colmar"],
@@ -430,6 +430,8 @@ def head(lang, slug, page, faqs):
 <meta property="og:image" content="{BASE}assets/portrait.jpg">
 <meta property="og:locale" content="{ {'fr':'fr_FR','en':'en_GB','fa':'fa_IR'}[lang] }">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}assets/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700{'&family=Vazirmatn:wght@400;500;600;700' if lang == 'fa' else ''}&display=swap" rel="stylesheet">
