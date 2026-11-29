@@ -125,7 +125,7 @@ T["fr"] = {
    title="Ostéopathe pour adultes et adolescents à Bergheim – Ghazal Zooashkiany",
    desc="Ostéopathie pour adultes et adolescents à Bergheim, près de Ribeauvillé : dos, nuque, tensions musculaires, posture, croissance et stress. Ghazal Zooashkiany, ostéopathe D.O.",
    h1="Ostéopathie pour adultes et adolescents",
-   brief="Ghazal Zooashkiany, ostéopathe D.O. à Bergheim, reçoit les adultes et les adolescents pour des douleurs du dos ou de la nuque, des tensions musculaires, des gênes articulaires ou des troubles de la posture, souvent liés au travail, au sac scolaire, aux écrans ou au sport. La séance associe bilan de mobilité, techniques manuelles et conseils adaptés au quotidien."),
+   brief="Ghazal Zooashkiany, ostéopathe D.O. à Bergheim, reçoit les adultes et les adolescents pour des douleurs du dos ou de la nuque, des tensions musculaires, des gênes articulaires ou des troubles de la posture, souvent liés au travail, au sac scolaire, aux écrans ou au sport. La séance associe bilan de mobilité, traitement adapté et conseils pour le quotidien."),
  "sportifs": dict(nav="Sportifs", icon="activity",
    title="Ostéopathe du sport à Bergheim – Ghazal Zooashkiany",
    desc="Ostéopathie pour sportifs à Bergheim : mobilité, tensions, récupération et prévention. Ghazal Zooashkiany, ostéopathe D.O., près de Ribeauvillé et Sélestat.",
@@ -178,7 +178,7 @@ T["en"] = {
    title="Osteopath for adults and teenagers in Bergheim – Ghazal Zooashkiany",
    desc="Osteopathy for adults and teenagers in Bergheim, near Ribeauvillé and Colmar: back, neck, muscle tension, posture, growth and stress. English-speaking osteopath D.O.",
    h1="Osteopathy for adults and teenagers",
-   brief="Ghazal Zooashkiany, osteopath D.O. in Bergheim, sees adults and teenagers for back or neck pain, muscle tension, joint discomfort or posture problems, often linked to work, school bags, screens or sport. Sessions combine a mobility assessment, manual techniques and practical advice for daily life."),
+   brief="Ghazal Zooashkiany, osteopath D.O. in Bergheim, sees adults and teenagers for back or neck pain, muscle tension, joint discomfort or posture problems, often linked to work, school bags, screens or sport. Sessions combine a mobility assessment, a tailored treatment and practical advice for daily life."),
  "sportifs": dict(nav="Athletes", icon="activity",
    title="Sports osteopath in Bergheim, Alsace – Ghazal Zooashkiany",
    desc="Osteopathy for athletes in Bergheim: mobility, tension, recovery and prevention. English-speaking osteopath D.O. near Ribeauvillé and Sélestat.",
@@ -229,7 +229,7 @@ CARE_BODY = {
   "adultes-adolescents": dict(
     reasons_t="Pour quels motifs ?",
     reasons=["Douleurs du bas du dos (lombalgies) et de la nuque (cervicalgies)","Tensions musculaires et raideurs","Gênes articulaires : épaule, hanche, genou","Inconforts liés au travail de bureau ou au port de charges","Adolescents : posture, croissance, sac scolaire, écrans","Tensions liées au stress ou à la période des examens"],
-    session="Après un échange sur vos symptômes et vos habitudes, un bilan de posture et de mobilité permet de repérer les zones de tension. Le traitement associe différentes techniques manuelles, puis des conseils simples (posture, mouvements, pauses) vous sont proposés. Pour les adolescents, la séance est adaptée à leur âge et à leur croissance.",
+    session="Après un échange sur vos symptômes et vos habitudes, un bilan de posture et de mobilité permet de repérer les zones de tension. Le traitement est adapté à ce que révèle le bilan, puis des conseils simples (posture, mouvements, pauses) vous sont proposés. Pour les adolescents, la séance est adaptée à leur âge et à leur croissance.",
     note="En cas de douleur après une chute importante, de fièvre, de perte de force dans une jambe, de troubles urinaires ou de douleur thoracique, consultez un médecin ou appelez le 15.",
     faqs=[("Combien de séances faut-il ?","Souvent une à trois séances suffisent pour une gêne récente. Un suivi plus espacé peut être proposé en prévention."),
           ("Un adolescent peut-il venir seul ?","Oui, avec l'accord écrit d'un parent."),
@@ -273,7 +273,7 @@ CARE_BODY = {
   "adultes-adolescents": dict(
     reasons_t="Common reasons",
     reasons=["Lower back and neck pain","Muscle tension and stiffness","Joint discomfort: shoulder, hip, knee","Strain from desk work or lifting","Teenagers: posture, growth, school bags, screens","Tension linked to stress or exam periods"],
-    session="After talking through your symptoms and habits, a posture and mobility assessment identifies areas of tension. Treatment combines several manual techniques, followed by simple advice on posture, movement and breaks. For teenagers, the session is adapted to their age and growth.",
+    session="After talking through your symptoms and habits, a posture and mobility assessment identifies areas of tension. Treatment is tailored to what the assessment shows, followed by simple advice on posture, movement and breaks. For teenagers, the session is adapted to their age and growth.",
     note="If you have pain after a serious fall, fever, loss of strength in a leg, urinary problems or chest pain, see a doctor or call 15.",
     faqs=[("How many sessions will I need?","One to three sessions are often enough for a recent problem. Less frequent follow-up can be suggested for prevention."),
           ("Can a teenager come alone?","Yes, with a parent's written consent."),
@@ -480,7 +480,7 @@ def care_cards(lang, exclude=None):
 # ---------------------------------------------------------------- page bodies
 def body_index(lang):
     fr = lang == "fr"
-    _approach_default = f"""<p>{L('Chaque patient est unique. Je prends le temps de comprendre votre motif de consultation, vos antécédents et vos habitudes de vie. Mon approche est globale : je m’intéresse à la zone douloureuse, mais aussi à la posture, à la mobilité et aux tensions qui peuvent contribuer à votre inconfort.', 'Every patient is unique. I take the time to understand why you are coming, your history and your lifestyle. My approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.')}</p>
+    _approach_default = f"""<p>{L('Chaque patient est unique. Je prends le temps de comprendre votre motif de consultation, vos antécédents et vos habitudes de vie. Mon approche est globale : je m’intéresse à la zone douloureuse, mais aussi à la posture, à la mobilité et aux tensions qui peuvent contribuer à votre inconfort.', 'Every patient is unique. I take the time to understand the reason for your visit, your history and your lifestyle. My approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.')}</p>
     <ul class="checks">{''.join(f'<li>{x}</li>' for x in (L(['Mobilisations articulaires','Relâchement myofascial','Techniques douces','Approches viscérales et crânio-sacrées, si pertinent'], ['Joint mobilisation','Myofascial release','Gentle techniques','Visceral and craniosacral approaches, when appropriate'])))}</ul>"""
     t, u = T[lang]["index"], UI[lang]
     fr = lang == "fr"
@@ -560,7 +560,7 @@ def body_osteo(lang):
             ("leaf", L("Relâchement myofascial", "Myofascial release"), L("Pour relâcher les tensions des muscles et des tissus.", "To release tension in muscles and soft tissue.")),
             ("heart", L("Techniques douces", "Gentle techniques"), L("Adaptées à chacun, y compris aux tout-petits et aux femmes enceintes.", "Suitable for everyone, including babies and pregnant women.")),
             ("activity", L("Viscéral & crânio-sacré", "Visceral & craniosacral"), L("Lorsque cela est pertinent, en complément des autres approches.", "When appropriate, alongside the other approaches."))]
-    steps = (L([("L'échange","Nous faisons le point sur votre motif de consultation, vos antécédents médicaux et vos habitudes de vie."),("Le bilan","J'observe votre posture et teste la mobilité des différentes zones pour repérer les tensions."),("Le traitement","Des techniques manuelles adaptées, suivies de conseils personnalisés pour la suite.")], [("Case history","We go over why you are coming, your medical history and your lifestyle."),("Assessment","I look at your posture and test the mobility of different areas to find tension."),("Treatment","Manual techniques adapted to you, followed by personalised advice.")]))
+    steps = (L([("L'échange","Nous faisons le point sur votre motif de consultation, vos antécédents médicaux et vos habitudes de vie."),("Le bilan","J'observe votre posture et teste la mobilité des différentes zones pour repérer les tensions."),("Le traitement","Un traitement adapté à votre corps et à vos besoins, suivi de conseils personnalisés pour votre quotidien.")], [("Case history","We discuss the reason for your visit, your medical history and your lifestyle."),("Assessment","I look at your posture and test the mobility of different areas to find tension."),("Treatment","A treatment tailored to your body and your needs, followed by personalised advice for everyday life.")]))
     faqs = FAQ_GENERAL[lang]
     return (f"""<section><div class="wrap">
   <div class="split"><div>
