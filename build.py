@@ -601,7 +601,7 @@ def body_index(lang):
     <div>
       <p class="eyebrow">{L('Votre avis compte', 'Your feedback matters')}</p>
       <h3>{L('Vous avez consulté Ghazal ?', 'Been to see Ghazal?')}</h3>
-      <p>{L("Partager votre expérience en quelques mots aide d'autres patients à trouver le bon accompagnement. Cela ne prend qu'une minute.", 'Sharing your experience in a few words helps other patients find the right care. It only takes a minute.')}</p>
+      <p>{L("Partager votre expérience en quelques mots aide d'autres patients à trouver le bon accompagnement. Cela ne prend qu'une minute.", 'Sharing your experience in a few words helps other patients find the right care.')}</p>
       <div class="actions"><a class="btn" href="{REVIEW_URL}" target="_blank" rel="noopener">{GOOGLE_G}{L('Laisser un avis sur Google', 'Leave a Google review')}</a>
       <a class="more" href="{GOOGLE}" target="_blank" rel="noopener">{L('Lire tous les avis', 'Read all reviews')} {ico('arrow')}</a></div>
     </div>
