@@ -87,7 +87,7 @@ FA = {
  "Sunday": "یکشنبه",
  "Urgent care": "موارد فوری",
  "Outside opening hours and on Sundays, call for an urgent appointment.": "خارج از ساعات کاری و روز یکشنبه، برای نوبت فوری تماس بگیرید.",
- "Talking": "گفت‌وگو",
+ "Case history": "شرح حال",
  "Techniques": "تکنیک‌ها",
  "Techniques adapted to each patient": "تکنیک‌های متناسب با هر بیمار",
  "Teeth clenching, clicking and jaw tension.": "فشردن دندان‌ها، صدای فک و گرفتگی فک.",
