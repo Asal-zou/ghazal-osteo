@@ -295,7 +295,7 @@ CARE_BODY = {
     session="The assessment covers the jaw as well as the neck, skull and posture, because these areas are linked. Treatment uses gentle techniques, inside or outside the mouth, always explained before they are done.",
     note="Osteopathy complements your dentist or orthodontist, who remains responsible for dental diagnosis.",
     faqs=[("Can osteopathy help with teeth clenching?","It can help release related tension, alongside a night guard if your dentist prescribes one."),
-          ("How many sessions?","It depends on your situation; we review progress at the end of the first session."),
+          ("How many sessions?","It depends on your situation; progress is reviewed at the end of the first session."),
           ("Can I come during orthodontic treatment?","Yes, alongside your orthodontist's care.")]),
  },
 }
@@ -315,7 +315,7 @@ RIB = {
    access_t="Venir depuis Ribeauvillé",
    access=["Cabinet à moins d'1 km de la limite de Ribeauvillé","Rez-de-chaussée, accessible","Parking gratuit devant le cabinet","Du lundi au vendredi de 9h à 19h, le samedi de 9h à 12h"],
    home_t="Visites à domicile à Ribeauvillé",
-   home="Je me déplace à domicile à Ribeauvillé et dans les communes voisines (Bergheim, Guémar, Ostheim, Rodern, Rorschwihr, Saint-Hippolyte…). La consultation à domicile coûte 75 €, déplacement compris. Idéal pour les jeunes parents, les personnes à mobilité réduite ou les seniors.",
+   home="Elle se déplace à domicile à Ribeauvillé et dans les communes voisines (Bergheim, Guémar, Ostheim, Rodern, Rorschwihr, Saint-Hippolyte…). La consultation à domicile coûte 75 €, déplacement compris. Idéal pour les jeunes parents, les personnes à mobilité réduite ou les seniors.",
    care_t="Pour qui ?",
    faqs=[("Le cabinet est-il loin de Ribeauvillé ?","Non. Le cabinet se trouve au 1 Rue des Artisans à Bergheim, à moins d'1 km de la limite de Ribeauvillé (68150), avec un parking gratuit."),
          ("Faites-vous des visites à domicile à Ribeauvillé ?","Oui. La consultation à domicile coûte 75 €, déplacement compris. Appelez ou envoyez un SMS au 06 24 63 86 02."),
@@ -329,7 +329,7 @@ RIB = {
    access_t="Coming from Ribeauvillé",
    access=["Practice less than 1 km from the Ribeauvillé boundary","Street level, accessible","Free parking in front of the practice","Monday to Friday 9 am to 7 pm, Saturday 9 am to 12 pm"],
    home_t="Home visits in Ribeauvillé",
-   home="I offer home visits in Ribeauvillé and neighbouring villages (Bergheim, Guémar, Ostheim, Rodern, Rorschwihr, Saint-Hippolyte…). A home visit costs €75, travel included. Ideal for new parents, people with reduced mobility and older patients.",
+   home="She offers home visits in Ribeauvillé and neighboring villages (Bergheim, Guémar, Ostheim, Rodern, Rorschwihr, Saint-Hippolyte…). A home visit costs €75, travel included. Ideal for new parents, people with reduced mobility and older patients.",
    care_t="Who is it for?",
    faqs=[("Is the practice far from Ribeauvillé?","No. The practice is at 1 Rue des Artisans in Bergheim, less than 1 km from the Ribeauvillé town boundary (68150), with free parking."),
          ("Do you do home visits in Ribeauvillé?","Yes. A home visit costs €75, travel included. Call or text +33 6 24 63 86 02."),
@@ -343,7 +343,7 @@ RIB = {
    access_t="دسترسی از ریبوویله",
    access=["مطب در کمتر از ۱ کیلومتری مرز ریبوویله","طبقه همکف، با دسترسی آسان","پارکینگ رایگان جلوی مطب","دوشنبه تا جمعه ۹ تا ۱۹، شنبه ۹ تا ۱۲"],
    home_t="ویزیت در منزل در ریبوویله",
-   home="در ریبوویله و روستاهای اطراف (برگهایم، گمار، اوستهایم، رودرن، رورشویر، سن‌هیپولیت و…) ویزیت در منزل انجام می‌دهم. هزینهٔ ویزیت در منزل ۷۵ یورو است و رفت‌وآمد را شامل می‌شود. مناسب برای والدین تازه، افراد کم‌توان حرکتی و سالمندان.",
+   home="در ریبوویله و روستاهای اطراف (برگهایم، گمار، اوستهایم، رودرن، رورشویر، سن‌هیپولیت و…) ویزیت در منزل انجام می‌دهد. هزینهٔ ویزیت در منزل ۷۵ یورو است و رفت‌وآمد را شامل می‌شود. مناسب برای والدین تازه، افراد کم‌توان حرکتی و سالمندان.",
    care_t="برای چه کسانی؟",
    faqs=[("آیا مطب از ریبوویله دور است؟","خیر. مطب در نشانی 1 Rue des Artisans در برگهایم، در کمتر از ۱ کیلومتری مرز ریبوویله (68150) قرار دارد و پارکینگ رایگان دارد."),
          ("آیا در ریبوویله ویزیت در منزل انجام می‌دهید؟","بله. هزینهٔ ویزیت در منزل ۷۵ یورو است و رفت‌وآمد را شامل می‌شود. تماس یا پیامک: ‎+33 6 24 63 86 02‎"),
@@ -535,7 +535,7 @@ def care_cards(lang, exclude=None):
 # ---------------------------------------------------------------- page bodies
 def body_index(lang):
     fr = lang == "fr"
-    _approach_default = f"""<p>{L('Chaque patient est unique. Je prends le temps de comprendre votre motif de consultation, vos antécédents et vos habitudes de vie. Mon approche est globale : je m’intéresse à la zone douloureuse, mais aussi à la posture, à la mobilité et aux tensions qui peuvent contribuer à votre inconfort.', 'Every patient is unique. I take the time to understand the reason for your visit, your history and your lifestyle. My approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.')}</p>
+    _approach_default = f"""<p>{L('Chaque patient est unique. Elle prend le temps de comprendre votre motif de consultation, vos antécédents et vos habitudes de vie. Son approche est globale : elle s’intéresse à la zone douloureuse, mais aussi à la posture, à la mobilité et aux tensions qui peuvent contribuer à votre inconfort.', 'Every patient is unique. She takes the time to understand the reason for your visit, your history and your lifestyle. Her approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.')}</p>
     <ul class="checks">{''.join(f'<li>{x}</li>' for x in (L(['Mobilisations articulaires','Relâchement myofascial','Techniques douces','Approches viscérales et crânio-sacrées, si pertinent'], ['Joint mobilization','Myofascial release','Gentle techniques','Visceral and craniosacral approaches, when appropriate'])))}</ul>"""
     t, u = T[lang]["index"], UI[lang]
     fr = lang == "fr"
@@ -572,7 +572,7 @@ def body_index(lang):
 <section class="blush"><div class="wrap split">
   <img src="{up}assets/salle-de-soin.jpg" alt="{L('Salle de soin du cabinet d’ostéopathie à Bergheim', 'Treatment room at the Bergheim practice')}" loading="lazy">
   <div>
-    <p class="eyebrow">{L('Mon approche', 'My approach')}</p>
+    <p class="eyebrow">{L('Son approche', 'Her approach')}</p>
     <h2>{L('L’écoute, la douceur et une prise en charge personnalisée', 'Listening, gentleness and personalized care')}</h2>
     {fa_approach() if lang == 'fa' else _approach_default}
     <div class="actions" style="margin-top:1.6rem"><a class="btn ghost" href="{rel(lang,'osteopathie',lang)}">{L('Découvrir l’ostéopathie', 'About osteopathy')} {ico('arrow')}</a></div>
@@ -581,7 +581,7 @@ def body_index(lang):
 
 <section><div class="wrap">
   {'' if lang == 'fa' else f'<p class="eyebrow">{L("Avis patients", "Patient reviews")}</p>'}
-  <h2>{L('Ce que disent mes patients', 'What my patients say')}</h2>
+  <h2>{L('Ce que disent ses patients', 'What her patients say')}</h2>
   <p class="lead">{L('Plus de 35 avis laissés sur Google par les patients du cabinet.', 'More than 35 reviews left on Google by patients of the practice.')}</p>
   <div class="tags">{''.join(f'<span>{x}</span>' for x in tags)}</div>
   <div class="grid g2">{rv}</div>
@@ -615,7 +615,7 @@ def body_osteo(lang):
             ("leaf", L("Relâchement myofascial", "Myofascial release"), L("Pour relâcher les tensions des muscles et des tissus.", "To release tension in muscles and soft tissue.")),
             ("heart", L("Techniques douces", "Gentle techniques"), L("Adaptées à chacun, y compris aux tout-petits et aux femmes enceintes.", "Suitable for everyone, including babies and pregnant women.")),
             ("activity", L("Viscéral & crânio-sacré", "Visceral & craniosacral"), L("Lorsque cela est pertinent, en complément des autres approches.", "When appropriate, alongside the other approaches."))]
-    steps = (L([("L'échange","Nous faisons le point sur votre motif de consultation, vos antécédents médicaux et vos habitudes de vie."),("Le bilan","J'observe votre posture et teste la mobilité des différentes zones pour repérer les tensions."),("Le traitement","Un traitement adapté à votre corps et à vos besoins, suivi de conseils personnalisés pour votre quotidien.")], [("Case history","We discuss the reason for your visit, your medical history and your lifestyle."),("Assessment","I look at your posture and test the mobility of different areas to find tension."),("Treatment","A treatment tailored to your body and your needs, followed by personalized advice for everyday life.")]))
+    steps = (L([("L'échange","Elle fait le point avec vous sur votre motif de consultation, vos antécédents médicaux et vos habitudes de vie."),("Le bilan","Elle observe votre posture et teste la mobilité des différentes zones pour repérer les tensions."),("Le traitement","Un traitement adapté à votre corps et à vos besoins, suivi de conseils personnalisés pour votre quotidien.")], [("Case history","She discusses with you the reason for your visit, your medical history and your lifestyle."),("Assessment","She looks at your posture and tests the mobility of different areas to find tension."),("Treatment","A treatment tailored to your body and your needs, followed by personalized advice for everyday life.")]))
     faqs = FAQ_GENERAL[lang]
     return (f"""<section><div class="wrap">
   <div class="split"><div>
@@ -647,7 +647,7 @@ FAQ_GENERAL = {
         ("How long does a session last?","About 45 minutes to 1 hour for adults, a little less for babies."),
         ("What should I bring?","Any recent scans or reports (X-ray, MRI) and comfortable clothing. Payment is by cash or check."),
         ("Is osteopathy reimbursed?","It is not covered by the French national health insurance, but many private insurers (mutuelles) reimburse part of the cost. You receive an invoice."),
-        ("How many sessions will I need?","Often one to three sessions for a recent problem. We review progress at the end of each session.")],
+        ("How many sessions will I need?","Often one to three sessions for a recent problem. Progress is reviewed at the end of each session.")],
 }
 
 def extra_html(c):
@@ -682,7 +682,7 @@ def body_fees(lang):
   <div class="note">{ico('info')}<span><strong>{UI[lang]['cash']}.</strong> {L('Cartes bancaires non acceptées. Consultation non remboursée par l’Assurance Maladie, Carte Vitale non acceptée. Facture remise pour votre mutuelle.', 'Cards not accepted. Not covered by French national health insurance; Carte Vitale not accepted. Invoice provided for your private insurer.')}</span></div>
 </div></section>
 <section class="blush"><div class="wrap narrow">
-  <p class="eyebrow">{L('À domicile', 'Home visits')}</p><h2>{L('Je peux venir chez vous', 'I can come to you')}</h2>
+  <p class="eyebrow">{L('À domicile', 'Home visits')}</p><h2>{L('Elle peut venir chez vous', 'She can come to you')}</h2>
   <p>{L('Des consultations à domicile sont possibles dans un rayon de 15 km autour du cabinet, déplacement compris. Au-delà, un supplément peut s’appliquer et vous sera précisé au préalable. Idéal pour les jeunes parents, les personnes à mobilité réduite ou les seniors.', 'Home visits are available within 15 km of the practice, travel included. Beyond that, a supplement may apply and will be agreed in advance. Ideal for new parents, people with reduced mobility and older patients.')}</p>
   <div class="zone">{''.join(f'<span>{z}</span>' for z in zone)}</div>
   <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{PHONE_HREF}">{ico('phone')}{L('Demander une visite', 'Request a home visit')}</a></div>
@@ -696,7 +696,7 @@ def body_about(lang):
   <div class="hero-img" style="max-width:420px"><img src="{up}assets/portrait.jpg" alt="Ghazal Zooashkiany" loading="lazy"></div>
   <div>
     <p class="eyebrow">{L('Parcours', 'Background')}</p><h2>{L('Formation et expérience', 'Training and experience')}</h2>
-    <p>{L('Formée au Collège Ostéopathique de Strasbourg, j’ai choisi l’ostéopathie pour accompagner chaque patient avec écoute et douceur. Mon parcours en éducation physique et en entraînement sportif, spécialisé en musculation et en natation, nourrit mon regard sur le mouvement, la posture et la récupération.', 'Trained at the Collège Ostéopathique de Strasbourg, I chose osteopathy to care for each patient with attentiveness and gentleness. My background in physical education and sports training, specializing in strength training and swimming, shapes how I look at movement, posture and recovery.')}</p>
+    <p>{L('Formée au Collège Ostéopathique de Strasbourg, elle a choisi l’ostéopathie pour accompagner chaque patient avec écoute et douceur. Son parcours en éducation physique et en entraînement sportif, spécialisé en musculation et en natation, nourrit son regard sur le mouvement, la posture et la récupération.', 'Trained at the Collège Ostéopathique de Strasbourg, she chose osteopathy to care for each patient with attentiveness and gentleness. Her background in physical education and sports training, specializing in strength training and swimming, shapes how she looks at movement, posture and recovery.')}</p>
     <ul class="checks">{''.join(f'<li>{x}</li>' for x in items)}</ul>
     <div style="margin-top:1.4rem">{SOCIAL}</div>
   </div>

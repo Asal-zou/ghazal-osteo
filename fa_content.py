@@ -34,7 +34,7 @@ FA = {
  "Directions": "مسیر دسترسی",
  "Discomfort and postural asymmetry, alongside pediatric care.": "ناراحتی و عدم تقارن وضعیتی، در کنار مراقبت‌های پزشک اطفال.",
  "Dissertation: “The health of osteopaths in France”": "پایان‌نامه: «سلامت استئوپات‌ها در فرانسه»",
- "Every patient is unique. I take the time to understand the reason for your visit, your history and your lifestyle. My approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.": "هر بیمار منحصربه‌فرد است. برای درک علت مراجعه، سوابق و سبک زندگی شما وقت می‌گذارم. رویکرد من کل بدن را در نظر می‌گیرد: نه فقط ناحیهٔ دردناک، بلکه وضعیت بدن، تحرک و تنش‌هایی که ممکن است در ناراحتی شما نقش داشته باشند.",
+ "Every patient is unique. She takes the time to understand the reason for your visit, your history and your lifestyle. Her approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.": "هر بیمار منحصربه‌فرد است. او برای درک علت مراجعه، سوابق و سبک زندگی شما وقت می‌گذارد. رویکرد او کل بدن را در نظر می‌گیرد: نه فقط ناحیهٔ دردناک، بلکه وضعیت بدن، تحرک و تنش‌هایی که ممکن است در ناراحتی شما نقش داشته باشند.",
  "Explains each technique": "توضیح هر تکنیک",
  "Fees": "هزینه‌ها",
  "For urgent needs, call +33 6 24 63 86 02. Slots may be offered depending on availability.": "برای موارد فوری با ‎+33 6 24 63 86 02‎ تماس بگیرید. بسته به زمان‌های خالی، وقت داده می‌شود.",
@@ -52,8 +52,8 @@ FA = {
  "Home visits in Bergheim, Ribeauvillé and nearby, €75.": "ویزیت در منزل در برگهایم، ریبوویله و اطراف، ۷۵ یورو.",
  "How can I get a Sunday appointment?": "چطور برای یکشنبه وقت بگیرم؟",
  "How do I request a home visit?": "چطور درخواست ویزیت در منزل بدهم؟",
- "I can come to you": "می‌توانم به منزل شما بیایم",
- "I look at your posture and test the mobility of different areas to find tension.": "وضعیت بدن شما را بررسی و تحرک نواحی مختلف را آزمایش می‌کنم تا نقاط تنش را پیدا کنم.",
+ "She can come to you": "او می‌تواند به منزل شما بیاید",
+ "She looks at your posture and tests the mobility of different areas to find tension.": "او وضعیت بدن شما را بررسی و تحرک نواحی مختلف را آزمایش می‌کند تا نقاط تنش را پیدا کند.",
  "Is the consultation reimbursed?": "آیا هزینهٔ ویزیت بازپرداخت می‌شود؟",
  "It is not covered by the French national health insurance (Assurance Maladie) and the Carte Vitale is not accepted. Many private insurers (mutuelles) reimburse part of the cost: you receive an invoice.": "بیمهٔ درمانی دولتی فرانسه (Assurance Maladie) آن را پوشش نمی‌دهد و کارت ویتال پذیرفته نمی‌شود. بسیاری از بیمه‌های تکمیلی (mutuelle) بخشی از هزینه را بازپرداخت می‌کنند و صورتحساب به شما داده می‌شود.",
  "Joint mobilization": "موبیلیزاسیون مفاصل",
@@ -68,7 +68,7 @@ FA = {
  "Sat · 9 am – 12 pm": "شنبه · ۹ تا ۱۲",
  "Monday": "دوشنبه",
  "More than 35 reviews left on Google by patients of the practice.": "بیش از ۳۵ نظر از بیماران مطب در گوگل.",
- "My approach": "رویکرد من",
+ "Her approach": "رویکرد او",
  "Myofascial release": "آزادسازی مایوفاشیال",
  "Online booking": "نوبت‌دهی آنلاین",
  "Opening hours": "ساعات کاری",
@@ -100,7 +100,7 @@ FA = {
  "Thursday": "پنجشنبه",
  "To regain mobility and ease of movement.": "برای بازیابی تحرک و راحتی حرکت.",
  "To release tension in muscles and soft tissue.": "برای رها کردن تنش عضلات و بافت‌های نرم.",
- "Trained at the Collège Ostéopathique de Strasbourg, I chose osteopathy to care for each patient with attentiveness and gentleness. My background in physical education and sports training, specializing in strength training and swimming, shapes how I look at movement, posture and recovery.": "در کالج استئوپاتی استراسبورگ آموزش دیده‌ام و استئوپاتی را انتخاب کردم تا با دقت و ملایمت از هر بیمار مراقبت کنم. تحصیلاتم در تربیت بدنی و مربیگری ورزشی، با گرایش بدنسازی و شنا، نگاه مرا به حرکت، وضعیت بدن و ریکاوری شکل داده است.",
+ "Trained at the Collège Ostéopathique de Strasbourg, she chose osteopathy to care for each patient with attentiveness and gentleness. Her background in physical education and sports training, specializing in strength training and swimming, shapes how she looks at movement, posture and recovery.": "او در کالج استئوپاتی استراسبورگ آموزش دیده و استئوپاتی را انتخاب کرده تا با دقت و ملایمت از هر بیمار مراقبت کند. تحصیلات او در تربیت بدنی و مربیگری ورزشی، با گرایش بدنسازی و شنا، نگاه او را به حرکت، وضعیت بدن و ریکاوری شکل داده است.",
  "Training and experience": "تحصیلات و تجربه",
  "Travel included within 15 km": "هزینهٔ رفت‌وآمد تا ۱۵ کیلومتر لحاظ شده است",
  "Treatment": "درمان",
@@ -113,11 +113,11 @@ FA = {
  "Visceral & craniosacral": "تکنیک‌های احشایی و کرانیوساکرال",
  "Visceral and craniosacral approaches, when appropriate": "روش‌های احشایی و کرانیوساکرال، در صورت لزوم",
  "Waiting room": "اتاق انتظار",
- "We discuss the reason for your visit, your medical history and your lifestyle.": "دربارهٔ علت مراجعه، سوابق پزشکی و سبک زندگی شما صحبت می‌کنیم.",
+ "She discusses with you the reason for your visit, your medical history and your lifestyle.": "او دربارهٔ علت مراجعه، سوابق پزشکی و سبک زندگی شما با شما صحبت می‌کند.",
  "Wednesday": "چهارشنبه",
  "What happens in a session?": "در یک جلسه چه اتفاقی می‌افتد؟",
  "What is osteopathy?": "استئوپاتی چیست؟",
- "What my patients say": "بیماران من چه می‌گویند",
+ "What her patients say": "بیماران او چه می‌گویند",
  "What to expect": "روند جلسه",
  "When appropriate, alongside the other approaches.": "در صورت لزوم، در کنار سایر روش‌ها.",
  "Which payment methods do you accept?": "چه روش‌های پرداختی پذیرفته می‌شود؟",
@@ -235,7 +235,7 @@ CARE_FA = {
    session="ارزیابی علاوه بر فک، گردن، جمجمه و وضعیت بدن را نیز شامل می‌شود، چون این نواحی به هم مرتبط‌اند. درمان با تکنیک‌های ملایم، داخل یا خارج دهان، انجام می‌شود و هر تکنیک پیش از اجرا توضیح داده می‌شود.",
    note="استئوپاتی مکمل کار دندانپزشک یا ارتودنتیست شماست و تشخیص دندانی بر عهدهٔ آن‌هاست.",
    faqs=[("آیا استئوپاتی به فشردن دندان‌ها کمک می‌کند؟","می‌تواند به رها شدن تنش‌های مرتبط کمک کند، در کنار نایت‌گارد در صورتی که دندانپزشک تجویز کرده باشد."),
-         ("به چند جلسه نیاز است؟","بستگی به شرایط شما دارد؛ در پایان جلسهٔ اول روند را بررسی می‌کنیم."),
+         ("به چند جلسه نیاز است؟","بستگی به شرایط شما دارد؛ در پایان جلسهٔ اول روند بررسی می‌شود."),
          ("آیا در دوران ارتودنسی می‌توان مراجعه کرد؟","بله، در کنار مراقبت‌های ارتودنتیست.")]),
 }
 
@@ -244,14 +244,14 @@ FAQ_GENERAL_FA = [
   ("هر جلسه چقدر طول می‌کشد؟","برای بزرگسالان حدود ۴۵ دقیقه تا ۱ ساعت و برای نوزادان کمی کوتاه‌تر."),
   ("چه چیزی همراه بیاورم؟","عکس‌ها و گزارش‌های پزشکی اخیر (رادیولوژی، MRI) و لباس راحت. پرداخت نقدی یا با چک است."),
   ("آیا هزینهٔ استئوپاتی بازپرداخت می‌شود؟","بیمهٔ درمانی دولتی فرانسه آن را پوشش نمی‌دهد، اما بسیاری از بیمه‌های تکمیلی (mutuelle) بخشی از هزینه را بازپرداخت می‌کنند. صورتحساب به شما داده می‌شود."),
-  ("به چند جلسه نیاز است؟","برای یک مشکل تازه اغلب یک تا سه جلسه. در پایان هر جلسه روند را بررسی می‌کنیم."),
+  ("به چند جلسه نیاز است؟","برای یک مشکل تازه اغلب یک تا سه جلسه. در پایان هر جلسه روند بررسی می‌شود."),
 ]
 
 
 # Homepage "My approach" section (Persian wording supplied by the family, 2026-11-29)
 APPROACH_FA = dict(
-  paras=["هر فرد شرایط، نیازها و تجربهٔ متفاوتی دارد. به همین دلیل، برای شناخت دقیق علت مراجعه، بررسی سوابق جسمی و درمانی و آشنایی با سبک زندگی شما، زمان کافی اختصاص می‌دهم.",
-         "رویکرد من نگاهی جامع به بدن دارد؛ به این معنا که در کنار توجه به ناحیهٔ دردناک، وضعیت کلی بدن، دامنهٔ حرکتی، الگوهای حرکتی و تنش‌هایی را نیز بررسی می‌کنم که ممکن است در ایجاد یا تداوم ناراحتی شما نقش داشته باشند.",
+  paras=["هر فرد شرایط، نیازها و تجربهٔ متفاوتی دارد. به همین دلیل، او برای شناخت دقیق علت مراجعه، بررسی سوابق جسمی و درمانی و آشنایی با سبک زندگی شما، زمان کافی اختصاص می‌دهد.",
+         "رویکرد او نگاهی جامع به بدن دارد؛ به این معنا که در کنار توجه به ناحیهٔ دردناک، وضعیت کلی بدن، دامنهٔ حرکتی، الگوهای حرکتی و تنش‌هایی را نیز بررسی می‌کند که ممکن است در ایجاد یا تداوم ناراحتی شما نقش داشته باشند.",
          "بسته به نیاز و شرایط هر فرد، از تکنیک‌های زیر استفاده می‌شود:"],
   items=["موبیلیزاسیون مفاصل", "تکنیک‌های آزادسازی مایوفاشیال", "تکنیک تیسولار", "تکنیک‌های احشایی و کرانیوساکرال"],
 )
