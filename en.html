@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghazal Zooashkiany – Osteopath D.O. in Bergheim, near Ribeauvillé</title>
+<meta name="description" content="Ghazal Zooashkiany, osteopath D.O. in Bergheim (Alsace), near Ribeauvillé. Babies, pregnancy, adults, athletes. Clinic and home visits. Consultations in English, French and Persian.">
+<link rel="alternate" hreflang="fr" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf7f3; --bg-alt:#f5e8df; --text:#33261f; --muted:#7a6a61;
+    --accent:#c0643f; --accent-dark:#9a4a2c; --line:#ecdccf; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:17px}
+  h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.2}
+  h2{font-size:clamp(2rem,4vw,2.6rem);margin-bottom:1rem}
+  h3{font-size:1.45rem;margin-bottom:.4rem}
+  a{color:var(--accent-dark)}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  section{padding:84px 0}
+  .alt{background:var(--bg-alt)}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--accent);font-weight:600;margin-bottom:.6rem}
+  .lead{color:var(--muted);max-width:640px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:14px 26px;border-radius:999px;font-weight:600;font-size:.95rem;transition:background .2s}
+  .btn:hover{background:var(--accent-dark)}
+  .btn.ghost{background:transparent;color:var(--accent-dark);border:1.5px solid var(--accent)}
+  .btn.ghost:hover{background:var(--accent);color:#fff}
+
+  /* header */
+  header{position:sticky;top:0;z-index:10;background:rgba(251,247,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-family:"Cormorant Garamond",serif;font-size:1.5rem;font-weight:600;text-decoration:none;color:var(--text)}
+  .logo small{display:block;font-family:Inter,sans-serif;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+  .nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+  .nav ul a{text-decoration:none;color:var(--text);font-size:.93rem}
+  .nav ul a:hover{color:var(--accent)}
+  .nav .btn{padding:10px 20px;color:#fff}
+  .burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--text)}
+
+  /* hero */
+  .hero{padding:72px 0 90px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(2.5rem,5.5vw,4rem);margin-bottom:1.2rem}
+  .hero p{color:var(--muted);font-size:1.1rem;margin-bottom:2rem;max-width:520px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-img{aspect-ratio:4/5;border-radius:200px 200px 16px 16px;overflow:hidden;background:linear-gradient(160deg,#e9c9b6,#f5e8df)}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .facts{display:flex;gap:32px;margin-top:2.4rem;flex-wrap:wrap}
+  .facts div{font-size:.9rem;color:var(--muted)}
+  .facts strong{display:block;color:var(--text);font-size:1rem}
+
+  /* cards */
+  .grid{display:grid;gap:22px;margin-top:2.6rem}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+  .card .ico{width:46px;height:46px;border-radius:50%;background:var(--bg-alt);display:grid;place-items:center;font-size:1.3rem;margin-bottom:14px}
+  .card p{color:var(--muted);font-size:.95rem}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+  .about-img{aspect-ratio:1;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#f5e8df,#e9c9b6)}
+  .about-img img{width:100%;height:100%;object-fit:cover}
+  .checks{list-style:none;margin-top:1.4rem}
+  .checks li{padding-left:28px;position:relative;margin-bottom:.5rem}
+  .checks li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+
+  /* steps */
+  .steps{counter-reset:s}
+  .steps .card{position:relative;padding-top:56px}
+  .steps .card::before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;top:20px;left:28px;font-family:"Cormorant Garamond",serif;font-size:1.8rem;color:var(--accent)}
+
+  /* tarifs */
+  .price-row{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);gap:16px}
+  .price-row span:last-child{font-weight:600;white-space:nowrap}
+  .note{font-size:.9rem;color:var(--muted);margin-top:1.2rem}
+
+  /* faq */
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::after{content:"+";color:var(--accent);font-size:1.3rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:.7rem}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;margin-top:2.4rem}
+  .info p{margin-bottom:1.1rem}
+  .info strong{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+  .map{border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:360px}
+  .map iframe{width:100%;height:100%;min-height:360px;border:0}
+
+  footer{background:#3a2a23;color:#e5d6cc;padding:40px 0;font-size:.88rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer a{color:#e5d6cc}
+
+  @media (max-width:900px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .hero-img{max-width:420px;margin:0 auto}
+    .g3,.g4{grid-template-columns:1fr 1fr}
+    .burger{display:block}
+    .nav ul{display:none;position:absolute;top:72px;left:0;right:0;background:var(--bg);flex-direction:column;padding:20px;border-bottom:1px solid var(--line)}
+    .nav ul.open{display:flex}
+  }
+  @media (max-width:560px){
+    section{padding:60px 0}
+    .g3,.g4{grid-template-columns:1fr}
+  }
+  .zone{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.2rem}
+  .zone span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem}
+  .disclaimer{font-size:.85rem;color:var(--muted);margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.4rem}
+  .tags span{background:var(--bg-alt);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--accent-dark)}
+  .review blockquote{font-family:"Cormorant Garamond",serif;font-size:1.3rem;line-height:1.45;color:var(--text)}
+  .review blockquote::before{content:"“";display:block;font-size:3rem;line-height:.6;color:var(--accent);margin-bottom:.4rem}
+  .review cite{display:block;margin-top:1rem;font-style:normal;font-size:.88rem;color:var(--muted)}
+  .g2{grid-template-columns:1fr 1fr}
+  @media (max-width:760px){.g2{grid-template-columns:1fr}}
+  .lang{font-size:.85rem;font-weight:600;letter-spacing:.05em;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  /* hide empty photo boxes until a real photo is added */
+  .hero-img:not(:has(img)),.about-img:not(:has(img)){display:none}
+  .hero-grid:not(:has(img)),.about-grid:not(:has(img)){grid-template-columns:1fr}
+  .about-img{max-width:420px}
+  .hero-img img{object-position:50% 25%}
+  .about-img{aspect-ratio:3/4}
+  .social{display:inline-flex;width:38px;height:38px;border-radius:50%;align-items:center;justify-content:center;border:1px solid var(--line);color:var(--accent-dark);text-decoration:none;transition:.2s}
+  .social:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .socials{display:flex;gap:10px;margin:.3rem 0 1.4rem}
+  .nav .socials-nav{display:flex;gap:8px}
+  footer .social{color:#e5d6cc;border-color:#5a463c}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:2.4rem}
+  .gallery img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+  @media (max-width:560px){.gallery{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="en.html" class="logo">Ghazal Zooashkiany<small>Osteopath D.O. · Bergheim</small></a>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('.nav ul').classList.toggle('open')">☰</button>
+    <ul onclick="this.classList.remove('open')">
+      <li><a href="#osteopathy">Osteopathy</a></li>
+      <li><a href="#who">Who is it for?</a></li>
+      <li><a href="#home">Home visits</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#fees">Fees</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="socials-nav"><a class="social" href="https://www.instagram.com/ghazalosteo/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a class="social" href="https://fr.linkedin.com/in/ghazal-zooashkiany" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></li>
+      <li><a class="lang" href="index.html" lang="fr" title="Version française">FR</a></li>
+      <li><a class="btn" href="https://www.doctolib.fr/osteopathe/bergheim/ghazal-zooashkiany" target="_blank" rel="noopener">Book now</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Osteopathy practice · Bergheim, near Ribeauvillé</p>
+      <h1>Attentive, gentle and personalised care</h1>
+      <p>Are you experiencing pain, tension or discomfort that gets in the way of daily life? I welcome you at my practice in Bergheim, or at home, for an osteopathy consultation tailored to your needs.</p>
+      <div class="hero-actions">
+        <a class="btn" href="https://www.doctolib.fr/osteopathe/bergheim/ghazal-zooashkiany" target="_blank" rel="noopener">Book online on Doctolib</a>
+        <a class="btn ghost" href="tel:+33624638602">+33 6 24 63 86 02</a>
+      </div>
+      <div class="facts">
+        <div><strong>Osteopath D.O.</strong>COS Europe, Strasbourg</div>
+        <div><strong>Mon – Sat</strong>8:30 am – 7:30 pm</div>
+        <div><strong>English · Français · فارسی</strong>Languages spoken</div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="portrait.jpg" alt="Ghazal Zooashkiany, osteopath D.O. in Bergheim">
+    </div>
+  </div>
+</section>
+
+<section id="osteopathy" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">My approach</p>
+    <h2>A whole-body approach</h2>
+    <p class="lead">Every patient is unique. I take the time to understand why you are coming, your medical history and your lifestyle. I look not only at the painful area, but also at posture, mobility and the tensions that may be contributing to your discomfort.</p>
+    <div class="grid g4">
+      <div class="card"><div class="ico">🦴</div><h3>Joint mobilisation</h3><p>To regain mobility and ease of movement.</p></div>
+      <div class="card"><div class="ico">🤲</div><h3>Myofascial release</h3><p>To release muscle and soft-tissue tension.</p></div>
+      <div class="card"><div class="ico">🌿</div><h3>Gentle techniques</h3><p>Adapted to everyone, including babies and pregnant women.</p></div>
+      <div class="card"><div class="ico">✨</div><h3>Visceral & craniosacral</h3><p>When appropriate, alongside the other approaches.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <p class="eyebrow">Who is it for?</p>
+    <h2>For every age and stage of life</h2>
+    <div class="grid g3">
+      <div class="card"><div class="ico">👶</div><h3>Babies & infants</h3><p>Care adapted to little ones, especially for discomfort or postural asymmetry, alongside paediatric follow-up.</p></div>
+      <div class="card"><div class="ico">🤰</div><h3>Pregnancy & new mothers</h3><p>Support for musculoskeletal tension and discomfort during pregnancy and after birth.</p></div>
+      <div class="card"><div class="ico">🧍</div><h3>Adults</h3><p>Back and neck pain, muscle tension, joint discomfort, strain from work or everyday movements.</p></div>
+      <div class="card"><div class="ico">🏃</div><h3>Athletes</h3><p>Support for mobility, tension and recovery as part of your sport.</p></div>
+      <div class="card"><div class="ico">😬</div><h3>Jaw (TMJ)</h3><p>Support for tension and functional discomfort in the temporomandibular joint.</p></div>
+      <div class="card"><div class="ico">🪑</div><h3>Prevention & posture</h3><p>Advice tailored to your lifestyle, posture and work environment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="alt">
+  <div class="wrap about-grid">
+    <div class="about-img">
+      <img src="salle-de-soin.jpg" alt="Treatment room at the Bergheim practice" loading="lazy">
+    </div>
+    <div>
+      <p class="eyebrow">About me</p>
+      <h2>Ghazal Zooashkiany</h2>
+      <p class="lead">An osteopath D.O. trained at the Collège Ostéopathique de Strasbourg (COS Europe), I help you improve your comfort, mobility and everyday well-being.</p>
+      <ul class="checks">
+        <li>Osteopathy diploma (D.O.) – COS Europe, Strasbourg (2025)</li>
+        <li>Clinical experience in Berrwiller (2025 – 2026)</li>
+        <li>Dissertation: "The health of osteopaths in France"</li>
+        <li>Consultations in English, French and Persian</li>
+        <li>RPPS no.: 10111124938</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">The consultation</p>
+    <h2>What happens in a session?</h2>
+    <div class="grid g3 steps">
+      <div class="card"><h3>Talking</h3><p>We go over why you are coming, your history and your lifestyle.</p></div>
+      <div class="card"><h3>Assessment</h3><p>I look at your posture and mobility to find areas of tension.</p></div>
+      <div class="card"><h3>Treatment</h3><p>Manual techniques adapted to your body, followed by personalised advice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="home" class="alt">
+  <div class="wrap" style="max-width:860px">
+    <p class="eyebrow">At the practice and at home</p>
+    <h2>I can also come to you</h2>
+    <p class="lead">Home visits are available in Bergheim and the surrounding area, with travel included within 15 km of the practice. Beyond that, a supplement may apply and will be agreed with you in advance.</p>
+    <div class="zone"><span>Bergheim</span><span>Ribeauvillé</span><span>Rodern</span><span>Rorschwihr</span><span>Mittelwihr</span><span>and nearby</span></div>
+    <div class="grid g3" style="margin-top:2rem">
+      <div class="card"><div class="ico">🏠</div><h3>Home visits</h3><p>Request by phone or text on <a href="tel:+33624638602">+33 6 24 63 86 02</a>.</p></div>
+      <div class="card"><div class="ico">☀️</div><h3>Sunday urgent care</h3><p>Slots may be available depending on my schedule, on request by phone.</p></div>
+      <div class="card"><div class="ico">📅</div><h3>At the practice</h3><p>See availability directly on <a href="https://www.doctolib.fr/osteopathe/bergheim/ghazal-zooashkiany" target="_blank" rel="noopener">Doctolib</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <p class="eyebrow">Patient reviews</p>
+    <h2>What my patients say</h2>
+    <p class="lead">More than 35 reviews left on Google by patients of the practice.</p>
+    <div class="tags"><span>Gentleness</span><span>Explains each technique</span><span>In-depth sessions</span><span>Urgent appointments</span></div>
+    <div class="grid g2">
+      <div class="card review"><blockquote>She's the best osteopath. She has a remarkable human touch. Thank you for taking such good care of our family. Thanks to her, we manage to resolve life's little and big aches.</blockquote><cite>Fred M. · Google review, November 2026 · translated from French</cite></div>
+      <div class="card review"><blockquote>What can I say other than SUBLIME! I've always enjoyed my osteopathy sessions, but this time I'm more than satisfied; it went beyond what I expected. If you're looking for an osteopath who stands out, go to her practice, you won't be disappointed, quite the opposite!</blockquote><cite>Aurore B. · Google review, November 2026 · translated from French</cite></div>
+    </div>
+    <p style="margin-top:2rem"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Ghazal+Zooashkiany+ost%C3%A9opathe+Bergheim" target="_blank" rel="noopener">Read all reviews on Google</a></p>
+  </div>
+</section>
+
+<section id="fees" class="alt">
+  <div class="wrap" style="max-width:760px">
+    <p class="eyebrow">Fees</p>
+    <h2>Consultation fees</h2>
+    <div class="price-row"><span>Consultation at the practice</span><span>€60</span></div>
+    <div class="price-row"><span>Urgent Sunday consultation</span><span>€70</span></div>
+    <div class="price-row"><span>Home visit (travel included, 15 km)</span><span>€75</span></div>
+    <p class="note"><strong>Payment by cash or cheque only</strong> (cards not accepted). Not reimbursed by the French national health insurance (Assurance Maladie); Carte Vitale not accepted. You will receive an invoice; check with your private health insurer (mutuelle).</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:800px">
+    <p class="eyebrow">Frequently asked questions</p>
+    <h2>FAQ</h2>
+    <details><summary>Do I need a prescription?</summary><p>No, you can see an osteopath directly, without a referral.</p></details>
+    <details><summary>Are you taking new patients?</summary><p>Yes. Book on Doctolib or call +33 6 24 63 86 02.</p></details>
+    <details><summary>What should I bring?</summary><p>Any recent scans or reports (X-rays, MRI) and comfortable clothing. Remember to bring cash or a cheque.</p></details>
+    <details><summary>Is the practice accessible?</summary><p>Yes, it is on the ground floor, with free parking nearby.</p></details>
+    <details><summary>Can I have my consultation in Persian? / مشاوره به فارسی؟</summary><p>Yes, consultations are available in Persian, English and French. بله، مشاوره به زبان فارسی نیز امکان‌پذیر است.</p></details>
+  </div>
+</section>
+
+<section id="contact" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Contact & directions</p>
+    <h2>Visiting the practice</h2>
+    <div class="gallery"><img src="salle-de-soin.jpg" alt="Treatment room" loading="lazy"><img src="salle-attente.jpg" alt="Waiting room" loading="lazy"></div>
+    <div class="contact-grid">
+      <div class="info">
+        <p><strong>Address</strong>1 Rue des Artisans<br>68750 Bergheim, France</p>
+        <p><strong>Phone / text</strong><a href="tel:+33624638602">+33 6 24 63 86 02</a></p>
+        <p><strong>Opening hours</strong>Monday to Saturday: 8:30 am – 7:30 pm<br>Sunday: urgent care on request by phone</p>
+        <p><strong>Access</strong>Ground floor · Free parking</p>
+        <p><strong>Follow me</strong></p><div class="socials"><a class="social" href="https://www.instagram.com/ghazalosteo/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a class="social" href="https://fr.linkedin.com/in/ghazal-zooashkiany" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></div>
+        <a class="btn" href="https://www.doctolib.fr/osteopathe/bergheim/ghazal-zooashkiany" target="_blank" rel="noopener">Book an appointment</a>
+      </div>
+      <div class="map">
+        <iframe loading="lazy" title="Map to the practice" src="https://maps.google.com/maps?q=1+Rue+des+Artisans,+68750+Bergheim&z=15&output=embed&hl=en"></iframe>
+      </div>
+    </div>
+    <p class="disclaimer">Osteopathy does not replace a medical diagnosis or necessary medical care. In a medical emergency, call 15 or 112.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> Ghazal Zooashkiany – Osteopath D.O. in Bergheim</span>
+    <span class="socials" style="margin:0;align-items:center"><a class="social" href="https://www.instagram.com/ghazalosteo/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a class="social" href="https://fr.linkedin.com/in/ghazal-zooashkiany" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>&nbsp; <a href="mentions-legales.html">Legal notice (French)</a></span>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
