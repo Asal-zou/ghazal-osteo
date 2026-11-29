@@ -2,7 +2,6 @@
 # FA maps each English inline phrase in build.py to its Persian version.
 
 FA = {
- "Osteopath D.O.": "استئوپات D.O.",
  "45 min to 1 hr sessions": "جلسات ۴۵ دقیقه تا ۱ ساعت",
  "Bergheim, near Ribeauvillé": "برگهایم، نزدیک ریبوویله",
  ", France": "، فرانسه",
@@ -71,7 +70,7 @@ FA = {
  "Myofascial release": "آزادسازی مایوفاشیال",
  "Online booking": "نوبت‌دهی آنلاین",
  "Opening hours": "ساعات کاری",
- "Osteopath D.O.": "استئوپات D.O.",
+ "Osteopath D.O.": "استئوپات <bdi dir=\"ltr\">D.O.</bdi>",
  "Osteopathy diploma (D.O.) – Collège Ostéopathique de Strasbourg (COS Europe), 2025": "دیپلم استئوپاتی (D.O.) – کالج استئوپاتی استراسبورگ (COS Europe)، ۲۰۲۵",
  "Osteopathy for every age and stage": "استئوپاتی برای هر سن و هر مرحله از زندگی",
  "Osteopathy is a hands-on approach legally recognised in France since 2002. It addresses functional problems: discomfort, pain or tension without serious injury, linked to reduced mobility of joints, muscles, fascia or organs.": "استئوپاتی روشی درمانی با دست است که از سال ۲۰۰۲ در فرانسه به‌طور قانونی به رسمیت شناخته شده است. این روش به مشکلات عملکردی می‌پردازد: ناراحتی، درد یا تنش بدون آسیب جدی، که به کاهش تحرک مفاصل، عضلات، فاسیا یا اندام‌های داخلی مربوط است.",
