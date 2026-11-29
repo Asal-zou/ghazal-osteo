@@ -12,6 +12,10 @@ UPDATED = "2026-11-29"
 DOCTOLIB = "https://www.doctolib.fr/osteopathe/bergheim/ghazal-zooashkiany"
 INSTAGRAM = "https://www.instagram.com/ghazalosteo/"
 LINKEDIN = "https://fr.linkedin.com/in/ghazal-zooashkiany"
+GOOGLE_G = ('<svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>'
+            '<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>'
+            '<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>'
+            '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>')
 REVIEW_URL = "https://g.page/r/Ca5F2pCWCbW5EBM/review"
 GOOGLE = "https://www.google.com/maps/search/?api=1&query=Ghazal+Zooashkiany+ost%C3%A9opathe+Bergheim"
 PHONE, PHONE_INTL, PHONE_HREF = "06 24 63 86 02", "+33 6 24 63 86 02", "tel:+33624638602"
@@ -152,7 +156,7 @@ T["fr"] = {
    title="Contact et accès – Cabinet d'ostéopathie, 1 Rue des Artisans, Bergheim",
    desc="Cabinet d'ostéopathie de Ghazal Zooashkiany : 1 Rue des Artisans, 68750 Bergheim. Tél. 06 24 63 86 02. Lun–ven 9h–19h, sam 9h–12h. Rez-de-chaussée, parking gratuit.",
    h1="Contact et accès au cabinet",
-   brief="Le cabinet se trouve au 1 Rue des Artisans, 68750 Bergheim, à moins d'1 km de la limite de Ribeauvillé (68150). Il est ouvert du lundi au vendredi de 9h à 19h et le samedi de 9h à 12h ; en dehors de ces horaires et le dimanche, urgences sur appel. Le cabinet est au rez-de-chaussée, avec un parking gratuit. Rendez-vous sur Doctolib ou au 06 24 63 86 02 (appel ou SMS)."),
+   brief="Le cabinet de Ghazal se trouve au 1 Rue des Artisans, 68750 Bergheim, à moins d'1 km de Ribeauvillé (68150), au rez-de-chaussée avec un parking gratuit."),
 }
 
 T["en"] = {
@@ -330,7 +334,7 @@ RIB = {
    access_t="Coming from Ribeauvillé",
    access=["Practice less than 1 km from the Ribeauvillé boundary","Street level, accessible","Free parking in front of the practice","Monday to Friday 9 am to 7 pm, Saturday 9 am to 12 pm"],
    home_t="Home visits in Ribeauvillé",
-   home="She offers home visits in Ribeauvillé and neighboring villages (Bergheim, Guémar, Ostheim, Rodern, Rorschwihr, Saint-Hippolyte…). A home visit costs €75, travel included. Ideal for new parents, people with reduced mobility and older patients.",
+   home="Ghazal offers home visits in Ribeauvillé and neighboring villages (Bergheim, Guémar, Ostheim, Rodern, Rorschwihr, Saint-Hippolyte…). A home visit costs €75, travel included. Ideal for new parents, people with reduced mobility and older patients.",
    care_t="Who is it for?",
    faqs=[("Is the practice far from Ribeauvillé?","No. The practice is at 1 Rue des Artisans in Bergheim, less than 1 km from the Ribeauvillé town boundary (68150), with free parking."),
          ("Do you do home visits in Ribeauvillé?","Yes. A home visit costs €75, travel included. Call or text +33 6 24 63 86 02."),
@@ -547,7 +551,7 @@ def body_index(lang):
       (L("C'est la meilleure ostéopathe. Elle a un côté humain remarquable. Merci à elle de s'occuper aussi bien de notre famille.", "She's the best osteopath. She has a remarkable human touch. Thank you for taking such good care of our family."), "Fred M."),
       (L("Si vous cherchez une ostéopathe qui sort du lot, allez à son cabinet, vous ne serez pas déçu, bien au contraire !", "If you're looking for an osteopath who stands out, go to her practice, you won't be disappointed, quite the opposite!"), "Aurore B."),
     ]
-    rv = "".join(f'<div class="card review"><blockquote>{q}</blockquote><cite>{n} · {L("Avis Google, novembre 2026", "Google review, November 2026 · translated from French")}</cite></div>' for q, n in reviews)
+    rv = "".join(f'<div class="card review"><blockquote>{q}</blockquote><cite>{GOOGLE_G}{n} · {L("Avis Google, novembre 2026", "Google review, November 2026 · translated from French")}</cite></div>' for q, n in reviews)
     tags = L(["Douceur", "Explications des manipulations", "Écoute active", "Rendez-vous d'urgence"], ["Gentleness", "Explains each technique", "Active listening", "Urgent appointments"])
     return f"""<section class="hero"><div class="wrap hero-grid">
   <div>
@@ -575,7 +579,7 @@ def body_index(lang):
 <section class="blush"><div class="wrap split">
   <img src="{up}assets/salle-de-soin.jpg" alt="{L('Salle de soin du cabinet d’ostéopathie à Bergheim', 'Treatment room at the Bergheim practice')}" loading="lazy">
   <div>
-    <p class="eyebrow">{L('Son approche', 'Her approach')}</p>
+    <p class="eyebrow">{L('Son approche', "Ghazal's approach")}</p>
     <h2>{L('L’écoute, la douceur et une prise en charge personnalisée', 'Listening, gentleness and personalized care')}</h2>
     {fa_approach() if lang == 'fa' else _approach_default}
     <div class="actions" style="margin-top:1.6rem"><a class="btn ghost" href="{rel(lang,'osteopathie',lang)}">{L('Découvrir l’ostéopathie', 'About osteopathy')} {ico('arrow')}</a></div>
@@ -584,11 +588,11 @@ def body_index(lang):
 
 <section><div class="wrap">
   {'' if lang == 'fa' else f'<p class="eyebrow">{L("Avis patients", "Patient reviews")}</p>'}
-  <h2>{L('Ce que disent ses patients', 'What her patients say')}</h2>
+  <h2>{L('Ce que disent ses patients', "What Ghazal's patients say")}</h2>
   <p class="lead">{L('Plus de 35 avis laissés sur Google par les patients du cabinet.', 'More than 35 reviews left on Google by patients of the practice.')}</p>
   <div class="tags">{''.join(f'<span>{x}</span>' for x in tags)}</div>
   <div class="grid g2">{rv}</div>
-  <div class="actions" style="margin-top:2rem"><a class="btn ghost" href="{GOOGLE}" target="_blank" rel="noopener">{ico('star')}{L('Lire tous les avis sur Google', 'Read all reviews on Google')}</a></div>
+  <div class="actions" style="margin-top:2rem"><a class="btn ghost" href="{GOOGLE}" target="_blank" rel="noopener">{GOOGLE_G}{L('Lire tous les avis sur Google', 'Read all reviews on Google')}</a></div>
   <div class="review-cta"><img class="qr" src="{up}assets/avis-google-qr.png" alt="{L('QR code pour laisser un avis Google', 'QR code to leave a Google review')}" width="132" height="132">
     <div><strong>{L('Vous avez consulté ? Laissez un avis', 'Been to see Ghazal? Leave a review')}</strong>
     <p>{L('Scannez le QR code ou utilisez le lien ci-dessous.', 'Scan the QR code or use the link below.')}</p>
@@ -622,7 +626,7 @@ def body_osteo(lang):
             ("leaf", L("Relâchement myofascial", "Myofascial release"), L("Pour relâcher les tensions des muscles et des tissus.", "To release tension in muscles and soft tissue.")),
             ("heart", L("Techniques douces", "Gentle techniques"), L("Adaptées à chacun, y compris aux tout-petits et aux femmes enceintes.", "Suitable for everyone, including babies and pregnant women.")),
             ("activity", L("Viscéral & crânio-sacré", "Visceral & craniosacral"), L("Lorsque cela est pertinent, en complément des autres approches.", "When appropriate, alongside the other approaches."))]
-    steps = (L([("L'échange","Elle fait le point avec vous sur votre motif de consultation, vos antécédents médicaux et vos habitudes de vie."),("Le bilan","Elle observe votre posture et teste la mobilité des différentes zones pour repérer les tensions."),("Le traitement","Un traitement adapté à votre corps et à vos besoins, suivi de conseils personnalisés pour votre quotidien.")], [("Case history","She discusses with you the reason for your visit, your medical history and your lifestyle."),("Assessment","She looks at your posture and tests the mobility of different areas to find tension."),("Treatment","A treatment tailored to your body and your needs, followed by personalized advice for everyday life.")]))
+    steps = (L([("L'échange","Elle fait le point avec vous sur votre motif de consultation, vos antécédents médicaux et vos habitudes de vie."),("Le bilan","Elle observe votre posture et teste la mobilité des différentes zones pour repérer les tensions."),("Le traitement","Un traitement adapté à votre corps et à vos besoins, suivi de conseils personnalisés pour votre quotidien.")], [("Case history","She discusses with you the reason for your visit, your medical history and your lifestyle."),("Assessment","Ghazal looks at your posture and tests the mobility of different areas to find tension."),("Treatment","A treatment tailored to your body and your needs, followed by personalized advice for everyday life.")]))
     faqs = FAQ_GENERAL[lang]
     return (f"""<section><div class="wrap">
   <div class="split"><div>
@@ -689,7 +693,7 @@ def body_fees(lang):
   <div class="note">{ico('info')}<span><strong>{UI[lang]['cash']}.</strong> {L('Cartes bancaires non acceptées. Consultation non remboursée par l’Assurance Maladie, Carte Vitale non acceptée. Facture remise pour votre mutuelle.', 'Cards not accepted. Not covered by French national health insurance; Carte Vitale not accepted. Invoice provided for your private insurer.')}</span></div>
 </div></section>
 <section class="blush"><div class="wrap narrow">
-  <p class="eyebrow">{L('À domicile', 'Home visits')}</p><h2>{L('Elle peut venir chez vous', 'She can come to you')}</h2>
+  <p class="eyebrow">{L('À domicile', 'Home visits')}</p><h2>{L('Elle peut venir chez vous', 'Ghazal can come to you')}</h2>
   <p>{L('Des consultations à domicile sont possibles dans un rayon de 15 km autour du cabinet, déplacement compris. Au-delà, un supplément peut s’appliquer et vous sera précisé au préalable. Idéal pour les jeunes parents, les personnes à mobilité réduite ou les seniors.', 'Home visits are available within 15 km of the practice, travel included. Beyond that, a supplement may apply and will be agreed in advance. Ideal for new parents, people with reduced mobility and older patients.')}</p>
   <div class="zone">{''.join(f'<span>{z}</span>' for z in zone)}</div>
   <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{PHONE_HREF}">{ico('phone')}{L('Demander une visite', 'Request a home visit')}</a></div>
@@ -703,7 +707,7 @@ def body_about(lang):
   <div class="hero-img" style="max-width:420px"><img src="{up}assets/portrait.jpg" alt="Ghazal Zooashkiany" loading="lazy"></div>
   <div>
     <p class="eyebrow">{L('Parcours', 'Background')}</p><h2>{L('Formation et expérience', 'Training and experience')}</h2>
-    <p>{L('Formée au Collège Ostéopathique de Strasbourg, elle a choisi l’ostéopathie pour accompagner chaque patient avec écoute et douceur. Son parcours en éducation physique et en entraînement sportif, spécialisé en musculation et en natation, nourrit son regard sur le mouvement, la posture et la récupération.', 'Trained at the Collège Ostéopathique de Strasbourg, she chose osteopathy to care for each patient with attentiveness and gentleness. Her background in physical education and sports training, specializing in strength training and swimming, shapes how she looks at movement, posture and recovery.')}</p>
+    <p>{L('Formée au Collège Ostéopathique de Strasbourg, elle a choisi l’ostéopathie pour accompagner chaque patient avec écoute et douceur. Son parcours en éducation physique et en entraînement sportif, spécialisé en musculation et en natation, nourrit son regard sur le mouvement, la posture et la récupération.', 'Trained at the Collège Ostéopathique de Strasbourg, Ghazal chose osteopathy to care for each patient with attentiveness and gentleness. Her background in physical education and sports training, specializing in strength training and swimming, shapes how she looks at movement, posture and recovery.')}</p>
     <ul class="checks">{''.join(f'<li>{x}</li>' for x in items)}</ul>
     <div style="margin-top:1.4rem">{SOCIAL}</div>
   </div>
