@@ -232,7 +232,7 @@ CARE_BODY = {
     session="Après un échange sur vos symptômes et vos habitudes, un bilan de posture et de mobilité permet de repérer les zones de tension. Le traitement associe différentes techniques manuelles, puis des conseils simples (posture, mouvements, pauses) vous sont proposés. Pour les adolescents, la séance est adaptée à leur âge et à leur croissance.",
     note="En cas de douleur après une chute importante, de fièvre, de perte de force dans une jambe, de troubles urinaires ou de douleur thoracique, consultez un médecin ou appelez le 15.",
     faqs=[("Combien de séances faut-il ?","Souvent une à trois séances suffisent pour une gêne récente. Un suivi plus espacé peut être proposé en prévention."),
-          ("Un adolescent peut-il venir seul ?","Pour un mineur, la présence d'un parent ou son accord écrit est demandé."),
+          ("Un adolescent peut-il venir seul ?","Oui, avec l'accord écrit d'un parent."),
           ("Faut-il une ordonnance ?","Non, vous pouvez consulter un ostéopathe directement."),
           ("Que dois-je apporter ?","Vos éventuels examens (radios, IRM) et une tenue confortable.")]),
   "sportifs": dict(
@@ -276,7 +276,7 @@ CARE_BODY = {
     session="After talking through your symptoms and habits, a posture and mobility assessment identifies areas of tension. Treatment combines several manual techniques, followed by simple advice on posture, movement and breaks. For teenagers, the session is adapted to their age and growth.",
     note="If you have pain after a serious fall, fever, loss of strength in a leg, urinary problems or chest pain, see a doctor or call 15.",
     faqs=[("How many sessions will I need?","One to three sessions are often enough for a recent problem. Less frequent follow-up can be suggested for prevention."),
-          ("Can a teenager come alone?","For under-18s, a parent must attend or give written consent."),
+          ("Can a teenager come alone?","Yes, with a parent's written consent."),
           ("Do I need a referral?","No, you can see an osteopath directly in France."),
           ("What should I bring?","Any recent scans (X-ray, MRI) and comfortable clothing.")]),
   "sportifs": dict(
@@ -638,7 +638,7 @@ def body_contact(lang):
     days = (L(["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"], ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]))
     wk, sat = L("9h – 19h", "9 am – 7 pm"), L("9h – 12h", "9 am – 12 pm")
     table = "".join(f"<tr><td>{d}</td><td>{wk}</td></tr>" for d in days[:5]) + f"<tr><td>{days[5]}</td><td>{sat}</td></tr>" + f"<tr><td>{L('Dimanche', 'Sunday')}</td><td>{L('Urgences uniquement', 'Urgent only')}</td></tr>"
-    table += f'<tr><td colspan="2" style="padding-top:8px;color:var(--muted);font-size:.9rem">{L("En dehors de ces horaires : urgences sur appel.", "Outside these hours: urgent appointments by phone.")}</td></tr>'
+    hours_note = f'<p class="hours-note">{L("En dehors de ces horaires : urgences sur appel.", "Outside these hours: urgent appointments by phone.")}</p>'
     row = lambda i, t, v: f'<div class="info-row"><div class="badge">{ico(i)}</div><div><strong>{t}</strong>{v}</div></div>'
     return f"""<section><div class="wrap">
   <div class="contact-grid" style="margin-top:0">
@@ -647,7 +647,7 @@ def body_contact(lang):
       {row('phone', L('Téléphone / SMS', 'Phone / text'), f'<a href="{PHONE_HREF}">{ph(lang)}</a>')}
       {row('calendar', L('Rendez-vous en ligne', 'Online booking'), f'<a href="{DOCTOLIB}" target="_blank" rel="noopener">Doctolib</a>')}
       {row('home', L('Accès', 'Access'), L('Rez-de-chaussée · Parking gratuit · ~5 min de Ribeauvillé', 'Ground floor · Free parking · ~5 min from Ribeauvillé'))}
-      {row('clock', L('Horaires', 'Opening hours'), f'<table class="hours">{table}</table>')}
+      {row('clock', L('Horaires', 'Opening hours'), f'<table class="hours">{table}</table>{hours_note}')}
       {row('globe', L('Langues', 'Languages'), 'Français · English · فارسی')}
       {SOCIAL}
     </div>

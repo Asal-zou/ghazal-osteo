@@ -216,3 +216,4 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
   [dir=rtl] .sub{padding:0 14px 0 0}
   [dir=rtl] .menu .btn,[dir=rtl] .lang{margin:8px 0 0}
 }
+.hours-note{margin-top:.6rem;color:var(--muted);font-size:.9rem}
