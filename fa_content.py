@@ -2,6 +2,10 @@
 # FA maps each English inline phrase in build.py to its Persian version.
 
 FA = {
+ "QR code to leave a Google review": "کد QR برای ثبت نظر در گوگل",
+ "Been to see Ghazal? Leave a review": "نزد غزل مراجعه کرده‌اید؟ نظر خود را ثبت کنید",
+ "Scan the QR code or use the link below.": "کد QR را اسکن کنید یا از لینک زیر استفاده کنید.",
+ "Leave a Google review": "ثبت نظر در گوگل",
  "Ghazal Zooashkiany treating a patient's shoulder": "غزل زوآشکیانی در حال درمان شانهٔ یک بیمار",
  "Ghazal Zooashkiany assessing a seated patient's shoulder mobility": "غزل زوآشکیانی در حال ارزیابی تحرک شانهٔ یک بیمار نشسته",
  "45 min to 1 hr sessions": "جلسات ۴۵ دقیقه تا ۱ ساعت",
@@ -34,7 +38,7 @@ FA = {
  "Directions": "مسیر دسترسی",
  "Discomfort and postural asymmetry, alongside pediatric care.": "ناراحتی و عدم تقارن وضعیتی، در کنار مراقبت‌های پزشک اطفال.",
  "Dissertation: “The health of osteopaths in France”": "پایان‌نامه: «سلامت استئوپات‌ها در فرانسه»",
- "Every patient is unique. She takes the time to understand the reason for your visit, your history and your lifestyle. Her approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.": "هر بیمار منحصربه‌فرد است. او برای درک علت مراجعه، سوابق و سبک زندگی شما وقت می‌گذارد. رویکرد او کل بدن را در نظر می‌گیرد: نه فقط ناحیهٔ دردناک، بلکه وضعیت بدن، تحرک و تنش‌هایی که ممکن است در ناراحتی شما نقش داشته باشند.",
+ "Ghazal takes the time to understand the reason for your visit, your history and your lifestyle because every patient is unique. Her approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.": "هر بیمار منحصربه‌فرد است. او برای درک علت مراجعه، سوابق و سبک زندگی شما وقت می‌گذارد. رویکرد او کل بدن را در نظر می‌گیرد: نه فقط ناحیهٔ دردناک، بلکه وضعیت بدن، تحرک و تنش‌هایی که ممکن است در ناراحتی شما نقش داشته باشند.",
  "Explains each technique": "توضیح هر تکنیک",
  "Fees": "هزینه‌ها",
  "For urgent needs, call +33 6 24 63 86 02. Slots may be offered depending on availability.": "برای موارد فوری با ‎+33 6 24 63 86 02‎ تماس بگیرید. بسته به زمان‌های خالی، وقت داده می‌شود.",
@@ -55,7 +59,7 @@ FA = {
  "She can come to you": "او می‌تواند به منزل شما بیاید",
  "She looks at your posture and tests the mobility of different areas to find tension.": "او وضعیت بدن شما را بررسی و تحرک نواحی مختلف را آزمایش می‌کند تا نقاط تنش را پیدا کند.",
  "Is the consultation reimbursed?": "آیا هزینهٔ ویزیت بازپرداخت می‌شود؟",
- "It is not covered by the French national health insurance (Assurance Maladie) and the Carte Vitale is not accepted. Many private insurers (mutuelles) reimburse part of the cost: you receive an invoice.": "بیمهٔ درمانی دولتی فرانسه (Assurance Maladie) آن را پوشش نمی‌دهد و کارت ویتال پذیرفته نمی‌شود. بسیاری از بیمه‌های تکمیلی (mutuelle) بخشی از هزینه را بازپرداخت می‌کنند و صورتحساب به شما داده می‌شود.",
+ "It is not covered by the French national health insurance (Assurance Maladie) and the Carte Vitale is not accepted. Many private insurers (mutuelles) will reimburse part of the cost: you will receive an invoice.": "بیمهٔ درمانی دولتی فرانسه (Assurance Maladie) آن را پوشش نمی‌دهد و کارت ویتال پذیرفته نمی‌شود. بسیاری از بیمه‌های تکمیلی (mutuelle) بخشی از هزینه را بازپرداخت می‌کنند و صورتحساب به شما داده می‌شود.",
  "Joint mobilization": "موبیلیزاسیون مفاصل",
  "Languages": "زبان‌ها",
  "Active listening": "گوش دادن فعال",
@@ -156,7 +160,7 @@ T_FA = {
    title="استئوپات نوزادان و کودکان در برگهایم – غزل زوآشکیانی",
    desc="استئوپاتی ملایم برای نوزادان و کودکان در برگهایم: ناراحتی و عدم تقارن وضعیتی، در کنار مراقبت پزشک اطفال. استئوپات فارسی‌زبان.",
    h1="استئوپاتی برای نوزادان و کودکان",
-   brief="غزل زوآشکیانی، استئوپات D.O. در برگهایم، با تکنیک‌های بسیار ملایم از نوزادان و کودکان مراقبت می‌کند، به‌ویژه در موارد ناراحتی یا عدم تقارن وضعیتی. استئوپاتی در کنار مراقبت‌های پزشک اطفال انجام می‌شود، نه به جای آن. طبق قانون فرانسه، برای نوزادان زیر ۶ ماه گواهی پزشک مبنی بر نبود منع درمان لازم است."),
+   brief="غزل زوآشکیانی، استئوپات D.O. در برگهایم، با تکنیک‌های بسیار ملایم از نوزادان و کودکان مراقبت می‌کند، به‌ویژه در موارد ناراحتی یا عدم تقارن وضعیتی. استئوپاتی در کنار مراقبت‌های پزشک اطفال انجام می‌شود، نه به جای آن.", brief_note="طبق قانون فرانسه، برای نوزادان زیر ۶ ماه گواهی پزشک مبنی بر نبود منع درمان لازم است."),
  "grossesse-post-partum": dict(nav="بارداری و پس از زایمان", icon="heart",
    title="استئوپات دوران بارداری و پس از زایمان در برگهایم – غزل زوآشکیانی",
    desc="استئوپاتی در دوران بارداری و پس از زایمان در برگهایم: ناراحتی کمر، لگن و عضلانی‌اسکلتی. استئوپات فارسی‌زبان.",

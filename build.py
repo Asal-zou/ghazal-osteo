@@ -12,6 +12,7 @@ UPDATED = "2026-11-29"
 DOCTOLIB = "https://www.doctolib.fr/osteopathe/bergheim/ghazal-zooashkiany"
 INSTAGRAM = "https://www.instagram.com/ghazalosteo/"
 LINKEDIN = "https://fr.linkedin.com/in/ghazal-zooashkiany"
+REVIEW_URL = "https://g.page/r/Ca5F2pCWCbW5EBM/review"
 GOOGLE = "https://www.google.com/maps/search/?api=1&query=Ghazal+Zooashkiany+ost%C3%A9opathe+Bergheim"
 PHONE, PHONE_INTL, PHONE_HREF = "06 24 63 86 02", "+33 6 24 63 86 02", "tel:+33624638602"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -86,7 +87,7 @@ UI = {
    hours_short="Mon – Fri 9 am – 7 pm · Sat 9 am – 12 pm", addr_short="1 Rue des Artisans, 68750 Bergheim",
    home="Home", forwho="Who is it for?", brief="In brief", updated="Updated November 29, 2026",
    cta_title="Book an appointment", cta_text="Book online on Doctolib, or call for a home visit or an urgent appointment.",
-   call="Call", f_about="Osteopathy practice in Bergheim (Alsace), near Ribeauvillé. Consultations at the practice and at home. English spoken.",
+   call="Call", f_about="Osteopathy practice in Bergheim (Alsace), near Ribeauvillé. Consultations at the practice and at home.",
    f_pages="The practice", f_care="Who is it for?", f_contact="Contact", legal="Legal notice (French)",
    faq="Frequently asked questions", more="Learn more", disclaimer="Osteopathy does not replace a medical diagnosis or necessary medical care. In a medical emergency, call 15 or 112.",
    langname="English", menu="Menu", cash="Payment by cash or check",
@@ -116,7 +117,7 @@ T["fr"] = {
    title="Ostéopathe pour nourrissons et enfants à Bergheim – Ghazal Zooashkiany",
    desc="Ostéopathie douce pour bébés et enfants à Bergheim, près de Ribeauvillé : inconforts, asymétries posturales, en complément du suivi pédiatrique. Ghazal Zooashkiany, ostéopathe D.O.",
    h1="Ostéopathie pour nourrissons et enfants",
-   brief="Ghazal Zooashkiany, ostéopathe D.O. à Bergheim, accompagne les nourrissons et les enfants avec des techniques très douces, notamment en cas d'inconfort ou d'asymétries posturales. L'ostéopathie intervient en complément du suivi pédiatrique. Pour un bébé de moins de 6 mois, un certificat médical de non contre-indication est demandé."),
+   brief="Ghazal Zooashkiany, ostéopathe D.O. à Bergheim, accompagne les nourrissons et les enfants avec des techniques très douces, notamment en cas d'inconfort ou d'asymétries posturales. L'ostéopathie intervient en complément du suivi pédiatrique.", brief_note="Pour un bébé de moins de 6 mois, un certificat médical de non contre-indication est demandé."),
  "grossesse-post-partum": dict(nav="Grossesse & post-partum", icon="heart",
    title="Ostéopathe femme enceinte et post-partum à Bergheim – Ghazal Zooashkiany",
    desc="Ostéopathie pendant la grossesse et après l'accouchement à Bergheim : tensions du dos, du bassin, inconforts musculo-squelettiques. Ghazal Zooashkiany, ostéopathe D.O.",
@@ -169,7 +170,7 @@ T["en"] = {
    title="Osteopath for babies and children in Bergheim – Ghazal Zooashkiany",
    desc="Gentle osteopathy for babies and children in Bergheim, near Ribeauvillé: discomfort and postural asymmetry, alongside pediatric care. English-speaking osteopath D.O.",
    h1="Osteopathy for babies and children",
-   brief="Ghazal Zooashkiany, osteopath D.O. in Bergheim, cares for babies and children using very gentle techniques, particularly for discomfort or postural asymmetry. Osteopathy works alongside pediatric follow-up, not instead of it. For babies under 6 months, French law requires a doctor's certificate confirming there is no contraindication."),
+   brief="Ghazal Zooashkiany, osteopath D.O. in Bergheim, cares for babies and children using very gentle techniques, particularly for discomfort or postural asymmetry. Osteopathy works alongside pediatric follow-up, and is not a replacement for it.", brief_note="For babies under 6 months, French law requires a doctor's certificate confirming there is no contraindication."),
  "grossesse-post-partum": dict(nav="Pregnancy & postpartum", icon="heart",
    title="Osteopath for pregnancy and postpartum in Bergheim – Ghazal Zooashkiany",
    desc="Osteopathy during pregnancy and after birth in Bergheim, Alsace: back, pelvis and musculoskeletal discomfort. English-speaking osteopath D.O.",
@@ -204,7 +205,7 @@ T["en"] = {
    title="Contact and directions – Osteopathy practice, 1 Rue des Artisans, Bergheim",
    desc="Ghazal Zooashkiany's osteopathy practice: 1 Rue des Artisans, 68750 Bergheim, France. Tel. +33 6 24 63 86 02. Mon–Fri 9 am–7 pm, Sat 9 am–12 pm. Street level, free parking.",
    h1="Contact and directions",
-   brief="The practice is at 1 Rue des Artisans, 68750 Bergheim, less than 1 km from the Ribeauvillé town boundary (68150). It is open Monday to Friday 9 am to 7 pm and Saturday 9 am to 12 pm; outside these hours and on Sundays, urgent appointments by phone. The practice is at street level with free parking. Book on Doctolib or call/text +33 6 24 63 86 02."),
+   brief="Ghazal's practice is at 1 Rue des Artisans, 68750 Bergheim, less than 1 km from Ribeauvillé (68150), at street level with free parking."),
 }
 
 # ---------------------------------------------------------------- per-page body content
@@ -258,15 +259,15 @@ CARE_BODY = {
   "nourrissons-enfants": dict(
     reasons_t="When to come",
     reasons=["Unsettled baby who is uncomfortable or cries a lot","Postural asymmetry: head always turned to one side","Discomfort when breastfeeding or bottle-feeding","After a long or assisted birth","Growing children: falls, posture, tension","Comfort check-up, alongside pediatric care"],
-    session="The session starts with a conversation with the parents about the pregnancy, the birth and the child's daily life. The techniques are very gentle and follow the baby's rhythm. Parents stay present throughout.",
-    note="For babies under 6 months, French regulations (decree no. 2007-435) require a doctor's certificate confirming there is no contraindication. If your baby has a fever, refuses to feed or shows any worrying sign, see your pediatrician or doctor first.",
+    session="Ghazal starts each session with a conversation with the parents about the pregnancy, the birth and the child's daily life. The techniques are very gentle and follow the baby's rhythm. Parents stay present throughout.",
+    note="For babies under 6 months, French regulations (decree no. 2007-435) require a doctor's certificate confirming there is no contraindication. If your baby has a fever, refuses to feed or shows any worrying signs, see your pediatrician or doctor first.",
     faqs=[("From what age can my baby be seen?","From the first weeks of life. Before 6 months, please bring a doctor's certificate of no contraindication."),
           ("How long does a baby session last?","About 30 to 45 minutes, depending on the baby's rhythm."),
           ("Does osteopathy replace the pediatrician?","No. Osteopathy works alongside medical and pediatric care.")]),
   "grossesse-post-partum": dict(
     reasons_t="When to come",
     reasons=["Back pain or tension during pregnancy","Discomfort in the pelvis, ribs or neck","Discomfort from changes in posture","Recovery after birth (postpartum)","Tension from carrying and breastfeeding your baby"],
-    session="Techniques are adapted to each trimester: comfortable positions (side-lying, seated), gentle mobilization and release of tension. After birth, a session can help you regain comfort and mobility, usually from a few weeks after delivery.",
+    session="Ghazal uses techniques that are adapted to each trimester: comfortable positions (side-lying, seated), gentle mobilization and release of tension. After birth, a session can help you regain comfort and mobility, usually from a few weeks after delivery.",
     note="Osteopathy supports pregnancy alongside your midwife or doctor, whom you should contact first in case of bleeding, contractions, fever or unusual pain.",
     faqs=[("Can I come at any stage of pregnancy?","Yes, techniques are adapted to each trimester. Please mention how far along you are when booking."),
           ("When should I come after giving birth?","Usually a few weeks after the birth, once you are settled at home."),
@@ -274,7 +275,7 @@ CARE_BODY = {
   "adultes-adolescents": dict(
     reasons_t="Common reasons",
     reasons=["Lower back and neck pain","Muscle tension and stiffness","Joint discomfort: shoulder, hip, knee","Strain from desk work or lifting","Teenagers: posture, growth, school bags, screens","Tension linked to stress or exam periods"],
-    session="After talking through your symptoms and habits, a posture and mobility assessment identifies areas of tension. Treatment is tailored to what the assessment shows, followed by simple advice on posture, movement and breaks. For teenagers, the session is adapted to their age and growth.",
+    session="After talking through your symptoms and habits, Ghazal will assess posture and mobility to identify areas of tension. Treatment is tailored to what the assessment shows, followed by simple advice on posture, movement and breaks. For teenagers, the session is adapted to their age and growth.",
     note="If you have pain after a serious fall, fever, loss of strength in a leg, urinary problems or chest pain, see a doctor or call 15.",
     faqs=[("How many sessions will I need?","One to three sessions are often enough for a recent problem. Less frequent follow-up can be suggested for prevention."),
           ("Can a teenager come alone?","Yes, with a parent's written consent."),
@@ -283,7 +284,7 @@ CARE_BODY = {
   "sportifs": dict(
     reasons_t="Common reasons",
     reasons=["Tension and stiffness from training","Support for joint mobility","Recovery after competition or long efforts","Prevention and season preparation","Discomfort after a sprain or awkward movement, once diagnosed by a doctor"],
-    session="The session takes into account your sport, training load and goals. The assessment looks at posture and movement patterns, then treatment aims to improve mobility and release tension.",
+    session="In your session Ghazal will take into account your sport, training load and goals. The assessment looks at posture and movement patterns, then treatment aims to improve mobility and release tension.",
     extra=("An osteopath with a sports background","Ghazal Zooashkiany holds a four-year degree (Bac +4) in physical education and sports training, specializing in strength training and swimming. She understands the demands of training, preparation and recovery from the inside."),
     note="After an injury (fall, impact, severe sprain), a medical opinion and any necessary imaging are needed before seeing an osteopath.",
     faqs=[("When should I come relative to a competition?","Ideally a few days before or after, rather than the day before."),
@@ -292,7 +293,7 @@ CARE_BODY = {
   "machoire-atm": dict(
     reasons_t="Common reasons",
     reasons=["Jaw tension, teeth clenching (bruxism)","Clicking or discomfort when opening the mouth","Related tension in the neck and shoulders","Support during orthodontic treatment"],
-    session="The assessment covers the jaw as well as the neck, skull and posture, because these areas are linked. Treatment uses gentle techniques, inside or outside the mouth, always explained before they are done.",
+    session="Ghazal’s assessment covers the jaw as well as the neck, skull and posture, because these areas are linked. Treatment uses gentle techniques, inside or outside the mouth, always explained before they are done.",
     note="Osteopathy complements your dentist or orthodontist, who remains responsible for dental diagnosis.",
     faqs=[("Can osteopathy help with teeth clenching?","It can help release related tension, alongside a night guard if your dentist prescribes one."),
           ("How many sessions?","It depends on your situation; progress is reviewed at the end of the first session."),
@@ -510,7 +511,7 @@ def pagehead(lang, slug, page, img=None):
     return f"""<section class="pagehead"><div class="wrap">
   <nav class="crumbs" aria-label="breadcrumb"><a href="{rel(lang, 'index', lang)}">{u['home']}</a> › {page['nav']}</nav>
   <h1>{page['h1']}</h1>
-  {'' if slug == 'consultations-tarifs' else f"<p class='intro'>{page['brief']}</p>" + facts_row(lang)}
+  {'' if slug == 'consultations-tarifs' else f"<p class='intro'>{page['brief']}</p>" + (f"<p class='intro-note'>{ico('info')}<span>{page['brief_note']}</span></p>" if page.get('brief_note') else '') + facts_row(lang)}
 </div></section>
 """
 
@@ -537,7 +538,7 @@ def care_cards(lang, exclude=None):
 # ---------------------------------------------------------------- page bodies
 def body_index(lang):
     fr = lang == "fr"
-    _approach_default = f"""<p>{L('Chaque patient est unique. Elle prend le temps de comprendre votre motif de consultation, vos antécédents et vos habitudes de vie. Son approche est globale : elle s’intéresse à la zone douloureuse, mais aussi à la posture, à la mobilité et aux tensions qui peuvent contribuer à votre inconfort.', 'Every patient is unique. She takes the time to understand the reason for your visit, your history and your lifestyle. Her approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.')}</p>
+    _approach_default = f"""<p>{L('Chaque patient est unique. Elle prend le temps de comprendre votre motif de consultation, vos antécédents et vos habitudes de vie. Son approche est globale : elle s’intéresse à la zone douloureuse, mais aussi à la posture, à la mobilité et aux tensions qui peuvent contribuer à votre inconfort.', 'Ghazal takes the time to understand the reason for your visit, your history and your lifestyle because every patient is unique. Her approach looks at the whole body: not just the painful area, but also posture, mobility and the tensions that may contribute to your discomfort.')}</p>
     <ul class="checks">{''.join(f'<li>{x}</li>' for x in (L(['Mobilisations articulaires','Relâchement myofascial','Techniques douces','Approches viscérales et crânio-sacrées, si pertinent'], ['Joint mobilization','Myofascial release','Gentle techniques','Visceral and craniosacral approaches, when appropriate'])))}</ul>"""
     t, u = T[lang]["index"], UI[lang]
     fr = lang == "fr"
@@ -588,6 +589,10 @@ def body_index(lang):
   <div class="tags">{''.join(f'<span>{x}</span>' for x in tags)}</div>
   <div class="grid g2">{rv}</div>
   <div class="actions" style="margin-top:2rem"><a class="btn ghost" href="{GOOGLE}" target="_blank" rel="noopener">{ico('star')}{L('Lire tous les avis sur Google', 'Read all reviews on Google')}</a></div>
+  <div class="review-cta"><img class="qr" src="{up}assets/avis-google-qr.png" alt="{L('QR code pour laisser un avis Google', 'QR code to leave a Google review')}" width="132" height="132">
+    <div><strong>{L('Vous avez consulté ? Laissez un avis', 'Been to see Ghazal? Leave a review')}</strong>
+    <p>{L('Scannez le QR code ou utilisez le lien ci-dessous.', 'Scan the QR code or use the link below.')}</p>
+    <a class="btn" href="{REVIEW_URL}" target="_blank" rel="noopener">{ico('star')}{L('Laisser un avis sur Google', 'Leave a Google review')}</a></div></div>
 </div></section>
 
 <section class="tint"><div class="wrap">
@@ -675,7 +680,7 @@ def body_fees(lang):
              ("La consultation est-elle remboursée ?","Elle n'est pas remboursée par l'Assurance Maladie et la Carte Vitale n'est pas acceptée. De nombreuses mutuelles remboursent une partie des séances : une facture vous est remise."),
              ("Comment demander une visite à domicile ?","Par téléphone ou SMS au 06 24 63 86 02, en précisant votre commune et le motif de consultation."),
              ("Comment obtenir un rendez-vous le dimanche ?","Pour une urgence, appelez le 06 24 63 86 02. Des créneaux peuvent être proposés selon les disponibilités.")], [("Which payment methods do you accept?","Cash and check only. Cards are not accepted."),
-             ("Is the consultation reimbursed?","It is not covered by the French national health insurance (Assurance Maladie) and the Carte Vitale is not accepted. Many private insurers (mutuelles) reimburse part of the cost: you receive an invoice."),
+             ("Is the consultation reimbursed?","It is not covered by the French national health insurance (Assurance Maladie) and the Carte Vitale is not accepted. Many private insurers (mutuelles) will reimburse part of the cost: you will receive an invoice."),
              ("How do I request a home visit?","Call or text +33 6 24 63 86 02 with your town and the reason for your visit."),
              ("How can I get a Sunday appointment?","For urgent needs, call +33 6 24 63 86 02. Slots may be offered depending on availability.")]))
     zone = ["Bergheim","Ribeauvillé","Rodern","Rorschwihr","Mittelwihr","Saint-Hippolyte","Guémar","Ostheim"] + (L([ "et environs"], ["and nearby"]))

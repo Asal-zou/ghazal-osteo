@@ -248,3 +248,15 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
 .photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:2.4rem}
 .photo-pair img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
 @media (max-width:600px){.photo-pair{grid-template-columns:1fr}}
+
+/* softer note under a page intro (e.g. the under-6-months certificate) */
+.intro-note{display:flex;gap:8px;align-items:flex-start;max-width:720px;margin-top:.9rem;font-size:.88rem;line-height:1.6;color:var(--muted)}
+.intro-note .ico{width:16px;height:16px;margin-top:3px;color:var(--terra-500)}
+
+/* leave-a-review box with QR code */
+.review-cta{display:flex;gap:22px;align-items:center;margin-top:2rem;padding:20px 24px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);max-width:620px}
+.review-cta .qr{width:132px;height:132px;flex:none;image-rendering:pixelated}
+.review-cta strong{display:block;font-family:"Cormorant Garamond",serif;font-size:1.3rem;color:var(--terra-950)}
+.review-cta p{color:var(--muted);font-size:.92rem;margin:.2rem 0 .8rem}
+[dir=rtl] .review-cta strong{font-family:Vazirmatn,sans-serif;font-size:1.05rem}
+@media (max-width:600px){.review-cta .qr{display:none}}
