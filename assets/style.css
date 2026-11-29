@@ -236,3 +236,7 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
   .lang{padding:6px 10px}
   .menu .btn{padding:10px 16px}
 }
+
+/* cards in a row share rows: titles, text and links line up even when one title wraps */
+.grid>.card:has(>.badge){display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0;align-content:start}
+.grid>.card>.more{align-self:end;justify-self:start}
