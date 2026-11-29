@@ -184,7 +184,7 @@ T["en"] = {
    title="Osteopath for adults and teenagers in Bergheim – Ghazal Zooashkiany",
    desc="Osteopathy for adults and teenagers in Bergheim, near Ribeauvillé and Colmar: back, neck, muscle tension, posture, growth and stress. English-speaking osteopath D.O.",
    h1="Osteopathy for adults and teenagers",
-   brief="Ghazal sees adults and teenagers for back or neck pain, muscle tension, joint discomfort or posture problems, often linked to work, school bags, screens or sport. Sessions combine a mobility assessment, a tailored treatment and practical advice for daily life."),
+   brief="Ghazal helps adults and teenagers with back or neck pain, muscle tension, joint discomfort or posture problems, often linked to work, school bags, screens or sport. Sessions combine a mobility assessment, a tailored treatment and practical advice for daily life."),
  "sportifs": dict(nav="Athletes", icon="activity",
    title="Sports osteopath in Bergheim, Alsace – Ghazal Zooashkiany",
    desc="Osteopathy for athletes in Bergheim: mobility, tension, recovery and prevention. English-speaking osteopath D.O. near Ribeauvillé and Sélestat.",
