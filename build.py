@@ -731,7 +731,7 @@ def body_contact(lang):
     days = (L(["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"], ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]))
     wk, sat = L("9h – 19h", "9 am – 7 pm"), L("9h – 12h", "9 am – 12 pm")
     table = "".join(f"<tr><td>{d}</td><td>{wk}</td></tr>" for d in days[:5]) + f"<tr><td>{days[5]}</td><td>{sat}</td></tr>" + f"<tr><td>{L('Dimanche', 'Sunday')}</td><td>{L('Urgences uniquement', 'Urgent only')}</td></tr>"
-    hours_note = f'<p class="hours-note">{L("Urgences sur appel en dehors de ces horaires.", "Urgent appointments are possible outside these hours, by phone.")}</p>'
+    hours_note = f'<p class="hours-note">{L("Des rendez-vous d'urgence sont possibles en dehors de ces horaires, sur appel.", "Urgent appointments are possible outside these hours, by phone.")}</p>'
     row = lambda i, t, v: f'<div class="info-row"><div class="badge">{ico(i)}</div><div><strong>{t}</strong>{v}</div></div>'
     return f"""<section><div class="wrap">
   <div class="contact-grid" style="margin-top:0">
