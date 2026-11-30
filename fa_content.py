@@ -26,7 +26,7 @@ FA = {
  "9 am – 7 pm": "۹ تا ۱۹",
  "9 am – 12 pm": "۹ تا ۱۲",
  "Urgent only": "فقط موارد فوری",
- "Urgent appointments by phone outside these hours.": "موارد فوری با تماس تلفنی، خارج از این ساعات.",
+ "Urgent appointments are possible outside these hours, by phone.": "موارد فوری با تماس تلفنی، خارج از این ساعات.",
  "A hands-on therapy focused on mobility": "درمانی دستی با تمرکز بر تحرک بدن",
  "About osteopathy": "دربارهٔ استئوپاتی",
  "Access": "دسترسی",
