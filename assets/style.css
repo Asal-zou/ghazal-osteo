@@ -300,3 +300,20 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
 .rv-qr img{width:132px;height:132px;image-rendering:pixelated;margin:0 auto}
 .rv-qr figcaption{font-size:.76rem;color:var(--muted);margin-top:6px;max-width:140px}
 @media (max-width:700px){.rv-qr{display:none}.rv-ask{padding:24px}}
+
+/* Mobile homepage: headline, photo, buttons and badges first; intro text moves below */
+@media (max-width:700px){
+  .hero{padding:26px 0 44px}
+  .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .hero-grid>div:first-child{display:contents}
+  .hero .eyebrow{order:1;font-size:.7rem;margin-bottom:.5rem}
+  .hero h1{order:2;margin-bottom:0}
+  .hero-img{order:3;width:68%;max-width:270px;margin:22px auto 24px;border-width:5px}
+  .hero .actions{order:4;display:grid;grid-template-columns:1fr;gap:10px;margin:0}
+  .hero .actions .btn{justify-content:center;width:100%;padding:15px 20px;font-size:1rem}
+  .hero .facts{order:5;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;padding:0;border:0}
+  .hero .fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 12px;font-size:.8rem}
+  .hero .fact strong{font-size:.86rem}
+  .hero .fact:nth-child(2){grid-column:1 / -1;order:-1}
+  .hero p.lead{order:6;margin:30px 0 0;padding-top:26px;border-top:1px solid var(--terra-200);font-size:1.02rem}
+}
