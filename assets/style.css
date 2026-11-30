@@ -360,3 +360,7 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
   .gallery.scroller::-webkit-scrollbar{display:none}
   .gallery.scroller img{flex:0 0 84%;scroll-snap-align:center}
 }
+
+/* subpages: less empty space between the page intro and the first section */
+.pagehead{padding-bottom:36px}
+.pagehead+section{padding-top:40px}

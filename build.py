@@ -649,7 +649,7 @@ def body_osteo(lang):
     steps = (L([("L'échange","Ghazal fait le point avec vous sur votre motif de consultation, vos antécédents médicaux et vos habitudes de vie."),("Le bilan","Elle observe votre posture et teste la mobilité des différentes zones pour repérer les tensions."),("Le traitement","Un traitement adapté à votre corps et à vos besoins, suivi de conseils personnalisés pour votre quotidien.")], [("Case history","Ghazal discusses with you the reason for your visit, your medical history and your lifestyle."),("Assessment","She looks at your posture and tests the mobility of different areas to find tension."),("Treatment","A treatment tailored to your body and your needs, followed by personalized advice for everyday life.")]))
     faqs = FAQ_GENERAL[lang]
     return (f"""<section><div class="wrap">
-  <div class="split"><div>
+  <div class="split" style="align-items:start"><div>
     {fa_whatis() if lang == 'fa' else _whatis_default}
   </div><img src="{up}assets/salle-de-soin.jpg" alt="{L('Salle de soin', 'Treatment room')}" loading="lazy"></div>
 </div></section>
