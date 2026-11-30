@@ -164,11 +164,11 @@ table.hours td:last-child{text-align:right;font-weight:500}
 .social .ico{width:18px;height:18px}
 
 /* CTA band + footer */
-.cta{background:var(--terra-700);background:linear-gradient(135deg,var(--terra-700),var(--terra-900));color:#fff;padding:52px 0}
+.cta{background:var(--terra-700);background:linear-gradient(135deg,var(--terra-700),var(--terra-900));color:#fff;padding:44px 0}
 .cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
 .cta h2{color:#fff;margin-bottom:.3rem}
 .cta p{color:var(--terra-100)}
-footer.site{background:var(--terra-950);color:#e7d5ca;padding:56px 0 28px;font-size:.92rem}
+footer.site{background:var(--terra-950);color:#e7d5ca;padding:40px 0 28px;font-size:.92rem}
 footer.site a{color:#e7d5ca;text-decoration:none}
 footer.site a:hover{color:#fff;text-decoration:underline}
 .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
@@ -303,7 +303,7 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
 
 /* Mobile homepage: headline, photo, buttons and badges first; intro text moves below */
 @media (max-width:700px){
-  .hero{padding:26px 0 44px}
+  .hero{padding:26px 0 34px}
   .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
   .hero-grid>div:first-child{display:contents}
   .hero-img{order:1;width:42%;max-width:170px;margin:0 auto 22px;border-width:4px}
@@ -384,3 +384,6 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
   .fees-top{padding-bottom:20px}
   .blush.fees-home{padding-top:30px}
 }
+
+/* phones: booking band and footer as tight as the other sections */
+@media (max-width:600px){.cta{padding:34px 0}footer.site{padding-top:34px}}
