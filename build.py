@@ -669,7 +669,7 @@ FAQ_GENERAL = {
  "en": [("Do I need a referral to see an osteopath?","No, osteopaths in France are first-contact practitioners: you can book directly."),
         ("How long does a session last?","About 45 minutes to 1 hour for adults, a little less for babies."),
         ("What should I bring?","Any recent scans or reports (X-ray, MRI) and comfortable clothing. Payment is by cash or check."),
-        ("Is osteopathy reimbursed?","It is not covered by the French national health insurance, but many private insurers (mutuelles) reimburse part of the cost. You receive an invoice."),
+        ("Is osteopathy covered by insurance?","It is not covered by the French national health insurance, but many private insurers (mutuelles) reimburse part of the cost. You receive an invoice."),
         ("How many sessions will I need?","Often one to three sessions for a recent problem. Progress is reviewed at the end of each session.")],
 }
 
