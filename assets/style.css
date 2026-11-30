@@ -72,8 +72,8 @@ header.site{position:sticky;top:0;z-index:20;background:rgba(251,247,242,.96);ba
 .hero-img{aspect-ratio:4/5;border-radius:220px 220px 18px 18px;overflow:hidden;background:var(--terra-200);box-shadow:var(--shadow);border:6px solid #fff}
 .hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .facts{display:grid;grid-template-columns:repeat(3,auto);gap:12px 28px;margin-top:2.2rem;justify-content:start}
-.fact{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--muted)}
-.fact .ico{color:var(--terra-600);margin-top:2px}
+.fact{display:flex;gap:10px;align-items:center;font-size:.88rem;color:var(--muted)}
+.fact .ico{color:var(--terra-600)}
 .fact strong{display:block;color:var(--ink);font-size:.95rem}
 
 /* page head */
@@ -147,7 +147,7 @@ a.card:hover{border-color:var(--terra-300);box-shadow:var(--shadow);transform:tr
 /* contact */
 .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;margin-top:2rem}
 .info-row{display:flex;gap:14px;margin-bottom:1.3rem}
-.info-row .badge{width:44px;height:44px;margin:0}
+.info-row .badge{width:44px;height:44px;margin:0;flex:none}
 .info-row strong{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.12em;color:var(--terra-600)}
 .map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:380px}
 .map iframe{width:100%;height:100%;min-height:380px;border:0}
@@ -306,14 +306,57 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
   .hero{padding:26px 0 44px}
   .hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
   .hero-grid>div:first-child{display:contents}
-  .hero .eyebrow{order:1;font-size:.7rem;margin-bottom:.5rem}
-  .hero h1{order:2;margin-bottom:0}
-  .hero-img{order:3;width:68%;max-width:270px;margin:22px auto 24px;border-width:5px}
-  .hero .actions{order:4;display:grid;grid-template-columns:1fr;gap:10px;margin:0}
-  .hero .actions .btn{justify-content:center;width:100%;padding:15px 20px;font-size:1rem}
-  .hero .facts{order:5;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;padding:0;border:0}
-  .hero .fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 12px;font-size:.8rem}
+  .hero-img{order:1;width:42%;max-width:170px;margin:0 auto 22px;border-width:4px}
+  .hero h1{order:2;margin-bottom:20px}
+  .hero .actions{order:3;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+  .hero .actions .btn{justify-content:center;width:100%;padding:14px 10px;font-size:.92rem;white-space:nowrap}
+  .hero .actions .lg{display:none}
+  .hero .facts{order:4;display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px;padding:0;border:0}
+  .hero .fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.8rem}
   .hero .fact strong{font-size:.86rem}
-  .hero .fact:nth-child(2){grid-column:1 / -1;order:-1}
-  .hero p.lead{order:6;margin:30px 0 0;padding-top:26px;border-top:1px solid var(--terra-200);font-size:1.02rem}
+  .hero p.lead{order:5;margin:30px 0 0;padding-top:26px;border-top:1px solid var(--terra-200);font-size:1.02rem}
+}
+
+.hero .actions .sm{display:none}
+@media (max-width:700px){.hero .actions .sm{display:inline}}
+
+/* "Who is it for?" arrow only on desktop, where it opens a dropdown */
+@media (max-width:1180px){.has-sub .caret{display:none}}
+
+/* phone menu: slides down, page behind it does not scroll */
+@media (max-width:1180px){
+  .menu{display:flex;visibility:hidden;opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s;box-shadow:0 18px 30px -20px rgba(74,36,22,.45);overscroll-behavior:contain}
+  .menu.open{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .22s ease,transform .22s ease,visibility 0s}
+  html.menu-open,html.menu-open body{overflow:hidden}
+}
+.burger{-webkit-tap-highlight-color:transparent}
+
+/* FAQ: no grey flash on tap */
+.faq summary{-webkit-tap-highlight-color:transparent}
+.faq summary:focus{outline:none}
+.faq summary:focus-visible{outline:2px solid var(--terra-300);outline-offset:4px;border-radius:6px}
+
+/* note under a page intro (e.g. the under-6-months certificate) sits on a light card */
+.intro-note{background:#fff;border:1px solid var(--terra-200);border-radius:12px;padding:12px 16px}
+
+/* pages without an intro (fees): less space between title and content */
+.pagehead.short{padding-bottom:12px}
+.pagehead.short h1{margin-bottom:0}
+
+/* about page: photo at the top */
+.about-head .wrap{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center}
+.about-img{aspect-ratio:4/5;border-radius:120px 120px 14px 14px;overflow:hidden;border:5px solid #fff;box-shadow:var(--shadow);background:var(--terra-200)}
+.about-img img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.about-head{padding-bottom:16px}
+.about-body{padding-top:28px}
+@media (max-width:700px){
+  .about-head .wrap{grid-template-columns:1fr;gap:18px}
+  .about-img{width:42%;max-width:170px;margin:0 auto}
+}
+
+/* contact page photos: swipe sideways on phones */
+@media (max-width:600px){
+  .gallery.scroller{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:-20px;margin-right:-20px;padding:0 20px 6px;scrollbar-width:none}
+  .gallery.scroller::-webkit-scrollbar{display:none}
+  .gallery.scroller img{flex:0 0 84%;scroll-snap-align:center}
 }

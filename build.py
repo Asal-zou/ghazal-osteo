@@ -86,7 +86,7 @@ UI = {
    call="Appeler", f_about="Cabinet d'ostéopathie à Bergheim (Haut-Rhin), près de Ribeauvillé. Consultations au cabinet et à domicile.",
    f_pages="Le cabinet", f_care="Pour qui ?", f_contact="Contact", legal="Mentions légales",
    faq="Questions fréquentes", more="En savoir plus", disclaimer="L'ostéopathie ne se substitue pas à un diagnostic médical ni à une prise en charge médicale nécessaire. En cas d'urgence médicale, appelez le 15 ou le 112.",
-   langname="Français", menu="Menu", cash="Paiement en espèces ou par chèque",
+   langname="Français", menu="Menu", cash="Paiement en espèces ou par chèque", contact_me="Me contacter",
  ),
  "en": dict(
    tagline="Osteopath D.O. · Bergheim", book="Book an appointment", book_short="Book now",
@@ -96,7 +96,7 @@ UI = {
    call="Call", f_about="Osteopathy practice in Bergheim (Alsace), near Ribeauvillé. Consultations at the practice and at home.",
    f_pages="The practice", f_care="Who is it for?", f_contact="Contact", legal="Legal notice (French)",
    faq="Frequently asked questions", more="Learn more", disclaimer="Osteopathy does not replace a medical diagnosis or necessary medical care. In a medical emergency, call 15 or 112.",
-   langname="English", menu="Menu", cash="Payment by cash or check",
+   langname="English", menu="Menu", cash="Payment by cash or check", contact_me="Contact me",
  ),
 }
 
@@ -165,7 +165,7 @@ T["en"] = {
  "index": dict(nav="Home", icon="home",
    title="Ghazal Zooashkiany – English-speaking Osteopath D.O. in Bergheim, near Ribeauvillé",
    desc="Ghazal Zooashkiany, English-speaking osteopath D.O. in Bergheim (Alsace), less than 1 km from Ribeauvillé (68150), near Colmar. Babies, pregnancy, adults, athletes, jaw. Practice and home visits.",
-   h1="English-speaking osteopath in Bergheim, Alsace",
+   h1="Osteopath in Bergheim, Alsace",
    brief="Ghazal Zooashkiany is an osteopath D.O., trained at COS Europe Strasbourg, practicing at 1 Rue des Artisans in Bergheim (68750), near Ribeauvillé. Ghazal sees babies, pregnant women, adults and athletes, Monday to Friday 9 am to 7 pm and Saturday 9 am to 12 pm, and offers home visits nearby. Consultations in English, French and Persian."),
  "osteopathie": dict(nav="Osteopathy", icon="hand",
    title="Osteopathy: approach and what happens in a session – Ghazal Zooashkiany, Bergheim",
@@ -463,17 +463,17 @@ def header(lang, slug):
         f'<b class="lang current" lang="{l}" aria-current="true">{names[l]}</b>' if l == lang else
         f'<a class="lang" href="{rel(l, slug, lang)}" hreflang="{l}" lang="{l}">{names[l]}</a>' for l in LANGS)
     return f"""<div class="topbar"><div class="wrap">
-  <a href="{PHONE_HREF}">{ico('phone')}{ph(lang)}</a>
+  <a href="{PHONE_HREF}" aria-label="{u['contact_me']} ({PHONE_INTL})">{ico('phone')}{u['contact_me']}</a>
   <span class="hide-sm">{ico('clock')}{u['hours_short']}</span>
   <span class="hide-sm">{ico('pin')}{u['addr_short']}</span>
   <nav class="langs" aria-label="Language">{switch}</nav>
 </div></div>
 <header class="site"><div class="wrap nav">
   <a class="logo" href="{rel(lang, 'index', lang)}"><span class="mark">G</span><span><b>Ghazal Zooashkiany</b><small>{u['tagline']}</small></span></a>
-  <button class="burger" aria-label="{u['menu']}" onclick="document.querySelector('.menu').classList.toggle('open')">{ico('menu')}</button>
+  <button class="burger" aria-label="{u['menu']}" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.querySelector('.menu').classList.toggle('open'));document.documentElement.classList.toggle('menu-open')">{ico('menu')}</button>
   <ul class="menu">
     <li>{a('osteopathie')}</li>
-    <li class="has-sub"><a class="link{forwho_active}" href="{rel(lang, 'index', lang)}#pour-qui">{u['forwho']} ▾</a><ul class="sub">{sub}</ul></li>
+    <li class="has-sub"><a class="link{forwho_active}" href="{rel(lang, 'index', lang)}#pour-qui">{u['forwho']}<span class="caret" aria-hidden="true"> ▾</span></a><ul class="sub">{sub}</ul></li>
     <li>{a('consultations-tarifs')}</li>
     <li>{a('a-propos')}</li>
     <li>{a('contact')}</li>
@@ -482,6 +482,11 @@ def header(lang, slug):
 </div></header>
 <main>
 """
+
+# FAQ answers open and close smoothly
+FAQ_JS = "<script>document.querySelectorAll('.faq details').forEach(d=>{const s=d.querySelector('summary');s.addEventListener('click',e=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();if(d._a)return;const c=getComputedStyle(d),from=d.offsetHeight,opening=!d.open;if(opening)d.open=true;const to=opening?d.offsetHeight:s.offsetHeight+parseFloat(c.paddingTop)+parseFloat(c.paddingBottom)+parseFloat(c.borderTopWidth)+parseFloat(c.borderBottomWidth);d.style.overflow='hidden';d._a=d.animate({height:[from+'px',to+'px']},{duration:280,easing:'cubic-bezier(.4,0,.2,1)'});d._a.onfinish=()=>{if(!opening)d.open=false;d.style.overflow='';d._a=null}})})</script>"
+# closing the phone menu when a link is tapped
+MENU_JS = "<script>document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>{document.querySelector('.menu').classList.remove('open');document.documentElement.classList.remove('menu-open')}))</script>"
 
 def footer(lang, slug=None):
     u, t = UI[lang], T[lang]
@@ -492,7 +497,7 @@ def footer(lang, slug=None):
 <section class="cta"><div class="wrap">
   <div><h2>{u['cta_title']}</h2><p>{u['cta_text']}</p></div>
   <div class="actions"><a class="btn light" href="{DOCTOLIB}" target="_blank" rel="noopener">{ico('calendar')}Doctolib</a>
-  <a class="btn outline-light" href="{PHONE_HREF}">{ico('phone')}{ph(lang)}</a></div>
+  <a class="btn outline-light" href="{PHONE_HREF}">{ico('phone')}{u['contact_me']}</a></div>
 </div></section>
 <footer class="site"><div class="wrap">
   <div class="fgrid">
@@ -504,21 +509,27 @@ def footer(lang, slug=None):
   <div class="fbottom"><span>© {UPDATED[:4]} Ghazal Zooashkiany – {u['tagline']}</span><a href="{up}mentions-legales.html">{u['legal']}</a></div>
 </div></footer>
 {'<script src="' + up + 'assets/reviews.js" defer></script>' if slug == 'index' else ''}
-<script>document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.menu').classList.remove('open')))</script>
+{FAQ_JS}
+{MENU_JS}
 </body>
 </html>
 """
 
 def facts_row(lang):
-    items = [("award", L("Ostéopathe D.O.", "Osteopath D.O.")),
-             ("clock", L("Séance de 45 min à 1 h", "45 min to 1 hr sessions")),
-             ("pin", L("Bergheim, près de Ribeauvillé", "Bergheim, near Ribeauvillé")),
-             ("globe", "Français · English · فارسی")]
+    items = [("clock", L("Séance de 45 min à 1 h", "45 min to 1 hr sessions"))]
     return '<ul class="facts">' + "".join(f"<li>{ico(i)}<span>{t}</span></li>" for i, t in items) + "</ul>"
 
 def pagehead(lang, slug, page, img=None):
     u = UI[lang]
-    return f"""<section class="pagehead"><div class="wrap">
+    up = "" if lang == "fr" else "../"
+    if slug == "a-propos":
+        return f"""<section class="pagehead about-head"><div class="wrap">
+  <div class="about-img"><img src="{up}assets/portrait.jpg" alt="Ghazal Zooashkiany" width="700" height="1244"></div>
+  <div><nav class="crumbs" aria-label="breadcrumb"><a href="{rel(lang, 'index', lang)}">{u['home']}</a> › {page['nav']}</nav>
+  <h1>{page['h1']}</h1></div>
+</div></section>
+"""
+    return f"""<section class="pagehead{' short' if slug == 'consultations-tarifs' else ''}"><div class="wrap">
   <nav class="crumbs" aria-label="breadcrumb"><a href="{rel(lang, 'index', lang)}">{u['home']}</a> › {page['nav']}</nav>
   <h1>{page['h1']}</h1>
   {'' if slug in ('consultations-tarifs', 'contact') else f"<p class='intro'>{page['brief']}</p>" + (f"<p class='intro-note'>{ico('info')}<span>{page['brief_note']}</span></p>" if page.get('brief_note') else '') + ('' if slug == 'contact' else facts_row(lang))}
@@ -527,7 +538,7 @@ def pagehead(lang, slug, page, img=None):
 
 def faq_html(lang, faqs):
     items = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
-    return f'<section class="tint"><div class="wrap narrow faq"><p class="eyebrow">FAQ</p><h2>{UI[lang]["faq"]}</h2>{items}</div></section>\n'
+    return f'<section class="tint"><div class="wrap narrow faq"><h2>{UI[lang]["faq"]}</h2>{items}</div></section>\n'
 
 def care_cards(lang, exclude=None):
     t = T[lang]
@@ -562,22 +573,19 @@ def body_index(lang):
     tags = L(["Douceur", "Explications des manipulations", "Écoute active", "Rendez-vous d'urgence"], ["Gentleness", "Explains each technique", "Active listening", "Urgent appointments"])
     return f"""<section class="hero"><div class="wrap hero-grid">
   <div>
-    <p class="eyebrow">{L('Cabinet d’ostéopathie · Bergheim · Haut-Rhin', 'Osteopathy practice · Bergheim · Alsace')}</p>
     <h1>{t['h1']}</h1>
     <p class="lead">{t['brief']}</p>
-    <div class="actions"><a class="btn" href="{DOCTOLIB}" target="_blank" rel="noopener">{ico('calendar')}{u['book']}</a>
-    <a class="btn ghost" href="{PHONE_HREF}">{ico('phone')}{ph(lang)}</a></div>
+    <div class="actions"><a class="btn" href="{DOCTOLIB}" target="_blank" rel="noopener">{ico('calendar')}<span class="lg">{u['book']}</span><span class="sm">{u['book_short']}</span></a>
+    <a class="btn ghost" href="{PHONE_HREF}">{ico('phone')}{u['contact_me']}</a></div>
     <div class="facts">
       <div class="fact">{ico('award')}<span><strong>{L('Ostéopathe D.O.', 'Osteopath D.O.')}</strong>COS Europe</span></div>
       <div class="fact">{ico('clock')}<span><strong>{L('Lun – Ven · 9h – 19h', 'Mon – Fri · 9 am – 7 pm')}</strong>{L('Sam · 9h – 12h', 'Sat · 9 am – 12 pm')}</span></div>
-      <div class="fact">{ico('globe')}<span><strong>FR · EN · فارسی</strong>{L('Langues', 'Languages')}</span></div>
     </div>
   </div>
   <div class="hero-img"><img src="{up}assets/portrait.jpg" alt="{L('Ghazal Zooashkiany, ostéopathe D.O. à Bergheim', 'Ghazal Zooashkiany, osteopath D.O. in Bergheim')}" width="700" height="1244"></div>
 </div></section>
 
 <section id="pour-qui"><div class="wrap">
-  <p class="eyebrow">{u['forwho']}</p>
   <h2>{L('Une ostéopathie adaptée à chaque âge', 'Osteopathy for every age and stage')}</h2>
   <p class="lead">{L('Choisissez votre situation pour découvrir comment se déroule la prise en charge.', 'Choose your situation to see how care works.')}</p>
   <div class="grid g3">{care_cards(lang)}</div>
@@ -613,9 +621,9 @@ def body_index(lang):
 
 <section class="tint"><div class="wrap">
   <div class="grid g3" style="margin-top:0">
-    <div class="card"><div class="badge">{ico('pin')}</div><h3>{L('Au cabinet', 'At the practice')}</h3><p>{L('1 Rue des Artisans, Bergheim. Rez-de-chaussée, parking gratuit.', '1 Rue des Artisans, Bergheim. Street level, free parking.')}</p><a class="more" href="{rel(lang,'contact',lang)}">{L('Plan d’accès', 'Directions')} {ico('arrow')}</a></div>
+    <div class="card"><div class="badge">{ico('pin')}</div><h3>{L('Adresse du cabinet', 'Practice location')}</h3><p>{L('1 Rue des Artisans, Bergheim. Rez-de-chaussée, parking gratuit.', '1 Rue des Artisans, Bergheim. Street level, free parking.')}</p><a class="more" href="{rel(lang,'contact',lang)}">{L('Plan d’accès', 'Directions')} {ico('arrow')}</a></div>
     <div class="card"><div class="badge">{ico('home')}</div><h3>{L('À domicile', 'Home visits')}</h3><p>{L('Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr et environs.', 'Bergheim, Ribeauvillé, Rodern, Rorschwihr, Mittelwihr and nearby.')}</p><a class="more" href="{rel(lang,'consultations-tarifs',lang)}">{L('Tarifs', 'Fees')} {ico('arrow')}</a></div>
-    <div class="card"><div class="badge">{ico('sun')}</div><h3>{L('Urgences', 'Urgent care')}</h3><p>{L('En dehors des horaires et le dimanche, appelez pour une consultation urgente.', 'Outside opening hours and on Sundays, call for an urgent appointment.')}</p><a class="more" href="{PHONE_HREF}">{ph(lang)} {ico('arrow')}</a></div>
+    <div class="card"><div class="badge">{ico('sun')}</div><h3>{L('Urgences', 'Urgent care')}</h3><p>{L('En dehors des horaires et le dimanche, appelez pour une consultation urgente.', 'Outside opening hours and on Sundays, call for an urgent appointment.')}</p><a class="more" href="{PHONE_HREF}">{u['contact_me']} {ico('arrow')}</a></div>
   </div>
 </div></section>
 """
@@ -642,12 +650,11 @@ def body_osteo(lang):
     faqs = FAQ_GENERAL[lang]
     return (f"""<section><div class="wrap">
   <div class="split"><div>
-    <p class="eyebrow">{L('Qu’est-ce que l’ostéopathie ?', 'What is osteopathy?')}</p>
     {fa_whatis() if lang == 'fa' else _whatis_default}
   </div><img src="{up}assets/salle-de-soin.jpg" alt="{L('Salle de soin', 'Treatment room')}" loading="lazy"></div>
 </div></section>
 <section class="blush"><div class="wrap">
-  <p class="eyebrow">{L('Les techniques', 'Techniques')}</p><h2>{L('Des techniques adaptées à chaque patient', 'Techniques adapted to each patient')}</h2>
+  <h2>{L('Des techniques adaptées à chaque patient', 'Techniques adapted to each patient')}</h2>
   <div class="grid g4">{''.join(f'<div class="card"><div class="badge">{ico(i)}</div><h3>{h}</h3><p>{p}</p></div>' for i, h, p in tech)}</div>
   <div class="photo-pair">
     <img src="{up}assets/traitement-epaule.jpg" alt="{L("Ghazal Zooashkiany traitant l'épaule d'un patient", "Ghazal Zooashkiany treating a patient's shoulder")}" loading="lazy">
@@ -655,7 +662,7 @@ def body_osteo(lang):
   </div>
 </div></section>
 <section><div class="wrap">
-  <p class="eyebrow">{L('La consultation', 'The consultation')}</p><h2>{L('Comment se déroule une séance ?', 'What happens in a session?')}</h2>
+  <h2>{L('Comment se déroule une séance ?', 'What happens in a session?')}</h2>
   <div class="grid g3 steps">{''.join(f'<div class="card"><h3>{h}</h3><p>{p}</p></div>' for h, p in steps)}</div>
 </div></section>
 """ + faq_html(lang, faqs)), faqs
@@ -681,12 +688,12 @@ def extra_html(c):
 def body_care(lang, slug):
     c = CARE_BODY[lang][slug]; fr = lang == "fr"
     return (f"""<section><div class="wrap split" style="align-items:start">
-  <div><p class="eyebrow">{T[lang][slug]['nav']}</p><h2>{c['reasons_t']}</h2><ul class="checks">{''.join(f'<li>{r}</li>' for r in c['reasons'])}</ul></div>
-  <div><p class="eyebrow">{L('La séance', 'The session')}</p><h2>{L('Comment ça se passe ?', 'What to expect')}</h2><p>{c['session']}</p>
+  <div><h2>{c['reasons_t']}</h2><ul class="checks">{''.join(f'<li>{r}</li>' for r in c['reasons'])}</ul></div>
+  <div><h2>{L('Comment ça se passe ?', 'What to expect')}</h2><p>{c['session']}</p>
   {extra_html(c)}<div class="note">{ico('info')}<span><strong>{L('Bon à savoir', 'Good to know')} : </strong>{c['note']}</span></div>
   <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{DOCTOLIB}" target="_blank" rel="noopener">{ico('calendar')}{UI[lang]['book']}</a></div></div>
 </div></section>
-""" + faq_html(lang, c["faqs"]) + f"""<section><div class="wrap"><p class="eyebrow">{L('Voir aussi', 'See also')}</p><h2>{L('Autres consultations', 'Other consultations')}</h2><div class="grid g3">{care_cards(lang, exclude=slug)}</div></div></section>
+""" + faq_html(lang, c["faqs"]) + f"""<section><div class="wrap"><h2>{L('Autres consultations', 'Other consultations')}</h2><div class="grid g3">{care_cards(lang, exclude=slug)}</div></div></section>
 """), c["faqs"]
 
 def body_fees(lang):
@@ -705,7 +712,7 @@ def body_fees(lang):
   <div class="note">{ico('info')}<span><strong>{UI[lang]['cash']}.</strong> {L('Cartes bancaires non acceptées. Consultation non remboursée par l’Assurance Maladie, Carte Vitale non acceptée. Facture remise pour votre mutuelle.', 'Cards not accepted. Not covered by French national health insurance; Carte Vitale not accepted. Invoice provided for your private insurer.')}</span></div>
 </div></section>
 <section class="blush"><div class="wrap narrow">
-  <p class="eyebrow">{L('À domicile', 'Home visits')}</p><h2>{L('Ghazal peut venir chez vous', 'Ghazal can come to you')}</h2>
+  <h2>{L('Ghazal peut venir chez vous', 'Ghazal can come to you')}</h2>
   <p>{L('Des consultations à domicile sont possibles dans un rayon de 15 km autour du cabinet, déplacement compris. Au-delà, un supplément peut s’appliquer et vous sera précisé au préalable. Idéal pour les jeunes parents, les personnes à mobilité réduite ou les seniors.', 'Home visits are available within 15 km of the practice, travel included. Beyond that, a supplement may apply and will be agreed in advance. Ideal for new parents, people with reduced mobility and older patients.')}</p>
   <div class="zone">{''.join(f'<span>{z}</span>' for z in zone)}</div>
   <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{PHONE_HREF}">{ico('phone')}{L('Demander une visite', 'Request a home visit')}</a></div>
@@ -715,10 +722,9 @@ def body_fees(lang):
 def body_about(lang):
     fr = lang == "fr"; up = "" if fr else "../"
     items = (L(["Diplôme d'Ostéopathe D.O. – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Expérience en cabinet à Berrwiller (2025 – 2026)","Mémoire : « Santé des ostéopathes en France »","Bac +4 en éducation physique et entraînement sportif, spécialisée en musculation et natation","Consultations en français, anglais et persan","N° RPPS : 10111124938"], ["Osteopathy diploma (D.O.) – Collège Ostéopathique de Strasbourg (COS Europe), 2025","Clinical practice in Berrwiller (2025 – 2026)","Dissertation: “The health of osteopaths in France”","Bac +4 in physical education and sports training, specializing in strength training and swimming","Consultations in English, French and Persian","RPPS no.: 10111124938"]))
-    return f"""<section><div class="wrap split">
-  <div class="hero-img" style="max-width:420px"><img src="{up}assets/portrait.jpg" alt="Ghazal Zooashkiany" loading="lazy"></div>
+    return f"""<section class="about-body"><div class="wrap narrow">
   <div>
-    <p class="eyebrow">{L('Parcours', 'Background')}</p><h2>{L('Formation et expérience', 'Training and experience')}</h2>
+    <h2>{L('Formation et expérience', 'Training and experience')}</h2>
     <p>{L('Formée au Collège Ostéopathique de Strasbourg, elle a choisi l’ostéopathie pour accompagner chaque patient avec écoute et douceur. Son parcours en éducation physique et en entraînement sportif, spécialisé en musculation et en natation, nourrit son regard sur le mouvement, la posture et la récupération.', 'Trained at the Collège Ostéopathique de Strasbourg, Ghazal chose osteopathy to care for each patient with attentiveness and gentleness. Her background in physical education and sports training, specializing in strength training and swimming, shapes how she looks at movement, posture and recovery.')}</p>
     <ul class="checks">{''.join(f'<li>{x}</li>' for x in items)}</ul>
     <div style="margin-top:1.4rem">{SOCIAL}</div>
@@ -745,7 +751,7 @@ def body_contact(lang):
     </div>
     <div class="map"><iframe loading="lazy" title="{L('Plan d’accès', 'Map')}" src="https://maps.google.com/maps?q=1+Rue+des+Artisans,+68750+Bergheim&z=15&output=embed&hl={lang}"></iframe></div>
   </div>
-  <div class="gallery"><img src="{up}assets/salle-attente.jpg" alt="{L('Salle d’attente du cabinet', 'Waiting room')}" loading="lazy"><img src="{up}assets/salle-de-soin.jpg" alt="{L('Salle de soin', 'Treatment room')}" loading="lazy"></div>
+  <div class="gallery scroller"><img src="{up}assets/salle-attente.jpg" alt="{L('Salle d’attente du cabinet', 'Waiting room')}" loading="lazy"><img src="{up}assets/salle-de-soin.jpg" alt="{L('Salle de soin', 'Treatment room')}" loading="lazy"></div>
   <p class="disclaimer">{UI[lang]['disclaimer']}</p>
 </div></section>
 """
@@ -754,7 +760,7 @@ def body_ribeauville(lang):
     r = RIB[lang]
     return f"""<section><div class="wrap split">
   <div>
-    <p class="eyebrow">Ribeauvillé · 68150</p><h2>{r['access_t']}</h2>
+    <h2>{r['access_t']}</h2>
     <ul class="checks">{''.join(f'<li>{x}</li>' for x in r['access'])}</ul>
     <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{DOCTOLIB}" target="_blank" rel="noopener">{ico('calendar')}{UI[lang]['book_short']}</a><a class="btn ghost" href="{rel(lang, 'contact', lang)}">{ico('pin')}{T[lang]['contact']['nav']}</a></div>
   </div>
@@ -762,7 +768,7 @@ def body_ribeauville(lang):
 </div></section>
 <section class="blush"><div class="wrap narrow">
   <h2>{r['home_t']}</h2><p>{r['home']}</p>
-  <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{PHONE_HREF}">{ico('phone')}{ph(lang)}</a></div>
+  <div class="actions" style="margin-top:1.6rem"><a class="btn" href="{PHONE_HREF}">{ico('phone')}{UI[lang]['contact_me']}</a></div>
 </div></section>
 <section><div class="wrap"><h2>{r['care_t']}</h2><div class="grid g3">{care_cards(lang)}</div></div></section>
 """ + faq_html(lang, r["faqs"]), r["faqs"]
