@@ -366,4 +366,4 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
 .pagehead+section{padding-top:40px}
 
 /* phones: tighter space after the page intro */
-@media (max-width:600px){.split,.contact-grid{gap:28px}.pagehead{padding-bottom:26px}.pagehead+section{padding-top:28px}.about-body{padding-top:20px}}
+@media (max-width:600px){.pagehead{padding-bottom:26px}.pagehead+section{padding-top:28px}.about-body{padding-top:20px}}
