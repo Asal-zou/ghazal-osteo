@@ -664,7 +664,7 @@ FAQ_GENERAL = {
  "fr": [("Faut-il une ordonnance pour consulter un ostéopathe ?","Non, l'ostéopathe est un professionnel de premier contact : vous pouvez consulter directement."),
         ("Combien de temps dure une séance ?","Environ 45 minutes à 1 heure pour un adulte, un peu moins pour un bébé."),
         ("Que dois-je apporter ?","Vos éventuels examens (radios, IRM, comptes-rendus) et une tenue confortable. Le paiement se fait en espèces ou par chèque."),
-        ("L'ostéopathie est-elle remboursée ?","Elle n'est pas remboursée par l'Assurance Maladie, mais de nombreuses mutuelles prennent en charge une partie des séances. Une facture vous est remise."),
+        ("L'ostéopathie est-elle prise en charge par l'assurance ?","Elle n'est pas remboursée par l'Assurance Maladie, mais de nombreuses mutuelles prennent en charge une partie des séances. Une facture vous est remise."),
         ("Combien de séances sont nécessaires ?","Souvent une à trois séances pour une gêne récente. Un point est fait à la fin de chaque séance.")],
  "en": [("Do I need a referral to see an osteopath?","No, osteopaths in France are first-contact practitioners: you can book directly."),
         ("How long does a session last?","About 45 minutes to 1 hour for adults, a little less for babies."),
