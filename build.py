@@ -5,7 +5,7 @@ Edit text here, then run:  python3 build.py
 FR pages go to the root, other languages to /<lang>/.
 To switch to a custom domain later, change BASE (and add a CNAME file).
 """
-import json, os, html, hashlib
+import json, os, re, html, hashlib
 
 BASE = "https://asal-zou.github.io/ghazal-osteo/"
 UPDATED = "2026-11-29"
@@ -779,7 +779,12 @@ def build_page(lang, slug):
     elif slug == "contact": body = body_contact(lang)
     elif slug in LOCAL: body, faqs = body_ribeauville(lang)
     ph = "" if slug == "index" else pagehead(lang, slug, page)
-    out = head(lang, slug, page, faqs) + header(lang, slug) + ph + body + footer(lang, slug)
+    visible = header(lang, slug) + ph + body + footer(lang, slug)
+    if lang == "fa":
+        # keep Latin runs (D.O., street address) in left-to-right order inside Persian text, outside tags only
+        for latin in ("D.O.", "1 Rue des Artisans", "68750 Bergheim"):
+            visible = re.sub(re.escape(latin) + r'(?![^<]*>)', f'<bdi dir="ltr">{latin}</bdi>', visible)
+    out = head(lang, slug, page, faqs) + visible
     path = os.path.join(ROOT, slug + ".html") if lang == "fr" else os.path.join(ROOT, lang, slug + ".html")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write(out)
