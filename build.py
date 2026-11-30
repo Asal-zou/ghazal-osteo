@@ -707,11 +707,11 @@ def body_fees(lang):
              ("How do I request a home visit?","Call or text +33 6 24 63 86 02 with your town and the reason for your visit."),
              ("How can I get a Sunday appointment?","For urgent needs, call +33 6 24 63 86 02. Slots may be offered depending on availability.")]))
     zone = ["Bergheim","Ribeauvillé","Rodern","Rorschwihr","Mittelwihr","Saint-Hippolyte","Guémar","Ostheim"] + (L([ "et environs"], ["and nearby"]))
-    return (f"""<section style="padding-top:8px"><div class="wrap narrow">
+    return (f"""<section style="padding:8px 0 40px"><div class="wrap narrow">
   <div class="prices" style="margin-top:0">{''.join(f'<div class="price-row"><span>{a}<small>{b}</small></span><span class="amt">{c}</span></div>' for a, b, c in rows)}</div>
   <div class="note">{ico('info')}<span><strong>{UI[lang]['cash']}.</strong> {L('Cartes bancaires non acceptées. Consultation non remboursée par l’Assurance Maladie, Carte Vitale non acceptée. Facture remise pour votre mutuelle.', 'Cards not accepted. Not covered by French national health insurance; Carte Vitale not accepted. Invoice provided for your private insurer.')}</span></div>
 </div></section>
-<section class="blush"><div class="wrap narrow">
+<section class="blush" style="padding-top:52px"><div class="wrap narrow">
   <h2>{L('Ghazal peut venir chez vous', 'Ghazal can come to you')}</h2>
   <p>{L('Des consultations à domicile sont possibles dans un rayon de 15 km autour du cabinet, déplacement compris. Au-delà, un supplément peut s’appliquer et vous sera précisé au préalable. Idéal pour les jeunes parents, les personnes à mobilité réduite ou les seniors.', 'Home visits are available within 15 km of the practice, travel included. Beyond that, a supplement may apply and will be agreed in advance. Ideal for new parents, people with reduced mobility and older patients.')}</p>
   <div class="zone">{''.join(f'<span>{z}</span>' for z in zone)}</div>
