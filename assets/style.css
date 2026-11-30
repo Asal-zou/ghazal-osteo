@@ -193,7 +193,7 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
   .topbar .hide-sm{display:none}
 }
 @media (max-width:600px){
-  section{padding:44px 0}
+  section{padding:34px 0}
   .g2,.g3,.g4,.gallery,.fgrid{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr}
   .topbar .wrap{justify-content:center}
@@ -364,3 +364,6 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
 /* subpages: less empty space between the page intro and the first section */
 .pagehead{padding-bottom:36px}
 .pagehead+section{padding-top:40px}
+
+/* phones: tighter space after the page intro */
+@media (max-width:600px){.split,.contact-grid{gap:28px}.pagehead{padding-bottom:26px}.pagehead+section{padding-top:28px}.about-body{padding-top:20px}}
