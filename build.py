@@ -529,7 +529,7 @@ def pagehead(lang, slug, page, img=None):
   <h1>{page['h1']}</h1></div>
 </div></section>
 """
-    return f"""<section class="pagehead{' short' if slug == 'consultations-tarifs' else ''}"><div class="wrap">
+    return f"""<section class="pagehead{' short' if slug in ('consultations-tarifs', 'contact') else ''}"><div class="wrap">
   <nav class="crumbs" aria-label="breadcrumb"><a href="{rel(lang, 'index', lang)}">{u['home']}</a> › {page['nav']}</nav>
   <h1>{page['h1']}</h1>
   {'' if slug in ('consultations-tarifs', 'contact') else f"<p class='intro'>{page['brief']}</p>" + (f"<p class='intro-note'>{ico('info')}<span>{page['brief_note']}</span></p>" if page.get('brief_note') else '') + ('' if slug == 'contact' else facts_row(lang))}
@@ -707,11 +707,11 @@ def body_fees(lang):
              ("How do I request a home visit?","Call or text +33 6 24 63 86 02 with your town and the reason for your visit."),
              ("How can I get a Sunday appointment?","For urgent needs, call +33 6 24 63 86 02. Slots may be offered depending on availability.")]))
     zone = ["Bergheim","Ribeauvillé","Rodern","Rorschwihr","Mittelwihr","Saint-Hippolyte","Guémar","Ostheim"] + (L([ "et environs"], ["and nearby"]))
-    return (f"""<section style="padding:8px 0 40px"><div class="wrap narrow">
+    return (f"""<section class="fees-top"><div class="wrap narrow">
   <div class="prices" style="margin-top:0">{''.join(f'<div class="price-row"><span>{a}<small>{b}</small></span><span class="amt">{c}</span></div>' for a, b, c in rows)}</div>
   <div class="note">{ico('info')}<span><strong>{UI[lang]['cash']}.</strong> {L('Cartes bancaires non acceptées. Consultation non remboursée par l’Assurance Maladie, Carte Vitale non acceptée. Facture remise pour votre mutuelle.', 'Cards not accepted. Not covered by French national health insurance; Carte Vitale not accepted. Invoice provided for your private insurer.')}</span></div>
 </div></section>
-<section class="blush" style="padding-top:52px"><div class="wrap narrow">
+<section class="blush fees-home"><div class="wrap narrow">
   <h2>{L('Ghazal peut venir chez vous', 'Ghazal can come to you')}</h2>
   <p>{L('Des consultations à domicile sont possibles dans un rayon de 15 km autour du cabinet, déplacement compris. Au-delà, un supplément peut s’appliquer et vous sera précisé au préalable. Idéal pour les jeunes parents, les personnes à mobilité réduite ou les seniors.', 'Home visits are available within 15 km of the practice, travel included. Beyond that, a supplement may apply and will be agreed in advance. Ideal for new parents, people with reduced mobility and older patients.')}</p>
   <div class="zone">{''.join(f'<span>{z}</span>' for z in zone)}</div>

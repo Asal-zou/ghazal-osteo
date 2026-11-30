@@ -367,3 +367,20 @@ footer .social:hover{background:var(--terra-500);border-color:var(--terra-500)}
 
 /* phones: tighter space after the page intro */
 @media (max-width:600px){.pagehead{padding-bottom:26px}.pagehead+section{padding-top:28px}.about-body{padding-top:20px}}
+
+/* pages with only a title (fees, contact, about): content starts close under it */
+.fees-top{padding:8px 0 40px}
+.pagehead+section.fees-top{padding-top:8px}
+.blush.fees-home{padding-top:52px}
+.pagehead.about-head{padding-bottom:12px}
+.about-head h1{margin-bottom:0}
+.pagehead+section.about-body{padding-top:32px}
+@media (max-width:600px){
+  .pagehead{padding-bottom:14px}
+  .pagehead+section{padding-top:16px}
+  .pagehead.short,.pagehead.about-head{padding-bottom:8px}
+  .pagehead+section.about-body{padding-top:20px}
+  .pagehead+section.fees-top{padding-top:8px}
+  .fees-top{padding-bottom:20px}
+  .blush.fees-home{padding-top:30px}
+}
